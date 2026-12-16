@@ -1,0 +1,901 @@
+/* Headroom's one stylesheet, for all four pages, drawn in the Headroom design
+   system: mostly paper and ink, colour for data.
+   Every colour and font is a token below; the page templates hold no colour of their own.
+   Nothing loads from the internet: the three fonts are bundled in static/fonts/ (SIL Open Font
+   Licence, beside them), and the stacks fall back to the system fonts. */
+
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/host-grotesk-400.woff2") format("woff2"); }
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/host-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/geist-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/geist-mono-500.woff2") format("woff2"); }
+
+:root {
+  /* 01 Colour: neutral surfaces and ink are about 90% of any screen. */
+  --ink: #161616;           /* text, primary buttons, dark sections */
+  --paper: #F3F4F1;         /* page ground, text on dark */
+  --stone: #D8D8D2;         /* borders and dividers */
+  --graphite: #6B6B66;      /* secondary text (4.9:1 on Paper) */
+  --blue: #2B4C8C;          /* links, focus, the one accent */
+  --green: #1F6B5C;         /* room left, positive change */
+  --raised: #FBFBF9;        /* cards, panels */
+  --sunken: #E9EAE5;        /* wells, bar tracks */
+  --blue-deep: #213B6E;     /* hover, pressed */
+  --blue-wash: #E3E8F1;     /* selected rows */
+  --blue-on-dark: #8FAFE6;  /* the logo's bar on Ink (the app icon) */
+  --green-wash: #DFEAE6;    /* positive notes */
+  --panel: #222221;         /* raised on Ink */
+  --line-dark: #333331;     /* borders on Ink */
+  --muted-on-dark: #A8A8A2; /* secondary text on Ink */
+
+  /* Status, always with a word. */
+  --room: #1F6B5C;          /* plenty of context left */
+  --tight: #8A5A00;         /* running low: text, on --tight-wash */
+  --tight-fill: #C98A1B;
+  --tight-wash: #F3E8D0;
+  --clip: #A63D2B;          /* at the limit: text, on --clip-wash; field errors */
+  --clip-wash: #F3E0DA;
+
+  /* Data series, in this order, in charts only: dark and light alternate. */
+  --data-1: #2B4C8C;        /* blue */
+  --data-2: #C98A1B;        /* ochre */
+  --data-3: #1F6B5C;        /* green */
+  --data-4: #6E9AD0;        /* sky */
+  --data-5: #A63D2B;        /* rust */
+  --data-6: #A891C9;        /* lilac */
+
+  /* 02 Type: a wide grotesque for headlines, Inter for everything you read. */
+  --font-display: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-text: Inter, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --text-display: 500 72px/76px var(--font-display);
+  --text-h1: 500 48px/52px var(--font-display);
+  --text-h2: 500 32px/38px var(--font-display);
+  --text-h3: 600 22px/28px var(--font-text);
+  --text-body-lg: 400 18px/28px var(--font-text);
+  --text-body: 400 16px/24px var(--font-text);
+  --text-small: 400 14px/20px var(--font-text);
+  --text-label: 600 12px/16px var(--font-text);
+  --text-data: 400 13px/20px var(--font-mono);
+  --track-display: -0.03em;
+  --track-h1: -0.025em;
+  --track-h2: -0.02em;
+  --track-h3: -0.01em;
+  --track-label: 0.08em;
+
+  /* 03 Space and shape: steps of 4; 8 inside a control, 16 inside a card, 24 between cards,
+     48 between sections. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-tag: 4px; --radius-control: 8px; --radius-card: 12px; --radius-pill: 999px;
+  --border: 1px solid var(--stone);
+  --shadow-raised: 0 1px 2px rgba(22, 22, 22, 0.06);
+  --shadow-overlay: 0 12px 32px rgba(22, 22, 22, 0.12);
+  --focus-ring: 2px solid var(--blue);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body);
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* The skip link: the first stop for Tab on every page (base.html). Hidden as
+   .visually-hidden until it has focus, then a Paper chip top left with the Blue ring, above the
+   demo banner and Home's loader. Enter moves focus to <main id="main">, which needs no ring. */
+.skip-link:focus {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 60;
+  width: auto; height: auto; margin: 0; padding: var(--space-2) var(--space-4); overflow: visible; clip: auto;
+  background: var(--paper); color: var(--blue); border-radius: var(--radius-control); box-shadow: var(--shadow-overlay);
+  font: 600 15px/20px var(--font-text); text-decoration: none;
+}
+#main:focus { outline: none; }
+
+/* The page gutter (design system, Grid): 64 on desktop, 32 on a tablet (under 1024), 16 on a
+   phone (under 640). Only the sides: the header and footer set their own top and bottom. */
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--space-8); }
+@media (max-width: 1023px) {
+  .wrap { padding-inline: var(--space-6); }
+}
+@media (max-width: 639px) {
+  .wrap { padding-inline: var(--space-4); }
+}
+
+/* ---------- nav ---------- */
+/* The mark and name, then the four pages (design system, Nav). The links are drawn as the
+   tabs: the current one 600 Ink with a 2px Ink underline, the others 500 Graphite. Every link
+   carries a clear 2px bottom border so marking one shifts nothing. Under 640 (the phone grid) the
+   nav takes its own row under the brand. */
+.site-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3) var(--space-6); padding-top: var(--space-5); padding-bottom: var(--space-5);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  text-decoration: none; color: var(--ink);
+  font: 500 20px/24px var(--font-display); letter-spacing: var(--track-h2);
+}
+/* The Headroom lockup: 28px high in the nav; the bar in Blue, the "h" and the word in
+   the brand link's colour. The tab icon (static/favicon.svg) is the app icon: Ink square, a light
+   Blue bar (--blue-on-dark) and a Paper "h"; a file can't read tokens, so it holds the same values. */
+.logo { display: block; height: 28px; width: auto; }
+.logo-bar { fill: var(--blue); }
+.logo-ink { fill: currentColor; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none; color: var(--graphite); font: 500 15px/20px var(--font-text);
+}
+/* Hover: Ink text and a Stone underline, as the range switch and tiles hover in Stone; the
+   current page keeps its Ink underline. */
+.site-nav a:hover:not([aria-current="page"]) { color: var(--ink); border-bottom-color: var(--stone); }
+.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+@media (max-width: 639px) {
+  .site-nav { flex-basis: 100%; }
+  /* One row on a phone: 14px links 12 apart fit at 375; narrower, the row scrolls
+     sideways and starts on the current page. A 4px padding, taken back by the margin, keeps the
+     focus ring inside the scrolling row. */
+  .site-nav {
+    flex-wrap: nowrap; gap: var(--space-3); overflow-x: auto; scrollbar-width: none;
+    flex-basis: calc(100% + 2 * var(--space-1)); margin: calc(-1 * var(--space-1)); padding: var(--space-1);
+  }
+  .site-nav a { flex: none; white-space: nowrap; font-size: 14px; }
+  .site-nav a[aria-current="page"] { scroll-initial-target: nearest; }
+}
+
+/* ---------- type ---------- */
+h1 { margin: 0; font: var(--text-h1); letter-spacing: var(--track-h1); text-wrap: balance; }
+h2 { margin: 0; font: var(--text-h2); letter-spacing: var(--track-h2); }
+h3 { margin: 0; font: var(--text-h3); letter-spacing: var(--track-h3); }
+p { margin: 0; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--graphite); max-width: 720px; }
+.muted { color: var(--graphite); }
+.small { font-size: 15px; }
+.label { font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
+code { font-family: var(--font-mono); font-size: 0.9em; }
+.page-head { display: flex; flex-direction: column; gap: 14px; padding: 24px 0 36px; }
+
+/* ---------- footer ---------- */
+/* The makers side by side under a Stone divider: the name in H3, then the GitHub
+   username and, when there is one, LinkedIn, as Blue links. Nothing else sits in the footer.
+   Under 640 (the phone grid) the makers stack. */
+.site-foot {
+  padding-top: var(--space-7); padding-bottom: var(--space-7);
+  display: flex; flex-direction: column; gap: var(--space-5);
+}
+.makers {
+  margin: 0; padding: var(--space-5) 0 0; list-style: none; border-top: var(--border);
+  display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-5) var(--space-8);
+}
+.maker { display: flex; flex-direction: column; align-items: flex-start; }
+.maker-name { margin-bottom: var(--space-1); font: var(--text-h3); letter-spacing: var(--track-h3); color: var(--ink); }
+.maker-link {
+  display: inline-block; min-height: 44px; padding-block: 10px;
+  color: var(--blue); font: var(--text-body); text-underline-offset: 3px;
+}
+.maker-link:hover { color: var(--blue-deep); }
+@media (max-width: 639px) {
+  .makers { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- shared blocks (the Advisor page) ---------- */
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.section { padding: 28px 0; }
+
+/* The Advisor page: its advice is a grid of light Cards (design system, Card): Raised, a
+   1px Stone border, 12 radius, 16 inside, Ink text. Two columns, one under 1024; cards keep their
+   own height. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+@media (max-width: 1023px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4);
+  background: var(--raised); color: var(--ink); border: var(--border); border-radius: var(--radius-card);
+}
+
+/* Advice cards: the headline with the tokens at stake top right, one reason, one action. */
+.adv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.adv-step { font: var(--text-body); color: var(--ink); }
+.adv-stake { flex: none; display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; text-align: right; }
+.adv-stake-value { font: var(--text-h3); font-family: var(--font-mono); color: var(--ink); }
+.adv-stake-note { font: var(--text-small); color: var(--graphite); }
+
+/* "No data yet" and "not built yet": the same quiet box everywhere. */
+.empty-state { border: 1.5px dashed var(--ink); border-radius: 20px; padding: clamp(24px, 4vw, 48px); text-align: center; }
+.empty-state p { color: var(--graphite); max-width: 620px; margin: 8px auto 0; }
+
+/* ---------- Analytics ----------
+   A Vercel/Plausible-style screen: the title and tabs; a range pill (left) and a filter button
+   (right); a row of metric toggles; one wide chart on the page itself; the tab's cards in two
+   columns. Cards are light: Raised, a 1px Stone border, Ink text, Graphite notes; colour is for data
+   (--blue for the first series, --data-1 ... in the cards). */
+.an { display: flex; flex-direction: column; gap: var(--space-5); padding-top: var(--space-5); }
+.an-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.an-head h1 { font: var(--text-h2); letter-spacing: var(--track-h2); }
+
+/* Tabs (design system): links 15/20, padding 10 0; the current one 600 Ink with a 2px Ink
+   bottom border; the others 500 Graphite. They sit on a Stone rule. */
+.an-tabs { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); border-bottom: var(--border); }
+.an-tabs a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 0; margin-bottom: -1px;
+  border-bottom: 2px solid transparent; text-decoration: none; color: var(--graphite); font: 500 15px/20px var(--font-text);
+}
+.an-tabs a:hover { color: var(--ink); }
+.an-tabs a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+/* The bar: the range pill, the filter chip, the filter button. Popovers are Raised with the
+   overlay shadow (design system). */
+.an-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.an-range, .an-filter { position: relative; }
+.an-filter { margin-left: auto; }
+.an-pill {
+  display: inline-flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 var(--space-3) 0 14px;
+  background: var(--raised); color: var(--ink); border: var(--border); border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-raised); font: 600 14px/20px var(--font-text); cursor: pointer;
+}
+.an-pill:hover, .an-icon-button:hover { border-color: var(--graphite); }
+.an-chev, .an-icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.an-pop {
+  position: absolute; z-index: 6; top: calc(100% + var(--space-2)); min-width: 180px;
+  padding: var(--space-1); background: var(--raised); color: var(--ink);
+  border: var(--border); border-radius: var(--radius-control); box-shadow: var(--shadow-overlay);
+}
+.an-pop[hidden] { display: none; }
+.range.an-pop { left: 0; flex-direction: column; gap: 2px; }
+.range.an-pop:not([hidden]) { display: flex; }
+.range button {
+  height: 36px; padding: 0 var(--space-3); border: 0; border-radius: 6px; text-align: left;
+  background: transparent; color: var(--ink); font: 500 14px/20px var(--font-text); cursor: pointer;
+}
+.range button:hover { background: var(--sunken); }
+.range button[aria-pressed="true"] { background: var(--blue-wash); color: var(--blue); font-weight: 600; }
+.an-icon-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+  background: var(--raised); color: var(--ink); border: var(--border); border-radius: var(--radius-control); cursor: pointer;
+}
+.an-icon-button[aria-expanded="true"] { border-color: var(--ink); }
+.an-filter-pop { right: 0; width: min(280px, calc(100vw - 32px)); flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
+.an-filter-pop:not([hidden]) { display: flex; }
+.an-kinds { display: flex; gap: var(--space-1); padding: var(--space-1); background: var(--sunken); border-radius: var(--radius-control); }
+.an-kinds button {
+  flex: 1; height: 32px; border: 1px solid transparent; border-radius: 6px; background: transparent;
+  color: var(--ink); font: 500 14px/20px var(--font-text); cursor: pointer;
+}
+.an-kinds button[aria-pressed="true"] { background: var(--raised); border-color: var(--stone); font-weight: 600; box-shadow: var(--shadow-raised); }
+#filter-search {
+  height: 44px; padding: 0 var(--space-3); border: var(--border); border-radius: var(--radius-control);
+  background: var(--raised); color: var(--ink); font: 400 14px/20px var(--font-text);
+}
+.an-options { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.an-option {
+  width: 100%; min-height: 36px; padding: 0 var(--space-2); border: 0; border-radius: 6px; text-align: left;
+  background: transparent; color: var(--ink); font: 500 14px/20px var(--font-text); cursor: pointer; overflow-wrap: anywhere;
+}
+.an-option:hover, .an-option:focus-visible { background: var(--sunken); }
+.an-options .an-none { padding: var(--space-2); }
+.an-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.an-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--space-1) 0 var(--space-3);
+  background: var(--blue-wash); color: var(--blue); border-radius: var(--radius-pill); font: 500 13px/18px var(--font-text);
+}
+.an-chip b { font-weight: 600; }
+.an-chip-x {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--blue); font: 600 16px/1 var(--font-text); cursor: pointer;
+}
+.an-chip-x:hover { background: var(--raised); }
+
+/* The metric toggles (inline metrics, not boxed tiles): a dot in the series colour
+   and the label (Label style), the number (Host Grotesk 500), a change badge (Green tint up, Red
+   tint down). Off: a hollow dot and Graphite text. */
+.an-metrics { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.an-metrics[hidden] { display: none; }
+#tiles .tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1);
+  padding: var(--space-2) var(--space-1); margin: 0 calc(-1 * var(--space-1)); border: 0; border-radius: var(--radius-control);
+  background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer;
+}
+#tiles .tile:hover { background: var(--sunken); }
+#tiles .tile[aria-pressed="false"] { color: var(--graphite); }
+.tile-label { display: inline-flex; align-items: center; gap: 6px; font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; }
+.tile-label .an-dot { margin: 0; border: 1.5px solid var(--graphite); background: transparent; }
+.tile-value { font: 500 32px/38px var(--font-display); letter-spacing: var(--track-h2); white-space: nowrap; }
+.an-badge { display: inline-flex; padding: 2px 6px; border-radius: var(--radius-tag); background: var(--sunken); color: var(--graphite); font: 500 12px/16px var(--font-mono); }
+.an-badge.up { background: var(--green-wash); color: var(--green); }
+.an-badge.down { background: var(--clip-wash); color: var(--clip); }
+.an-badge.flat { background: var(--sunken); color: var(--graphite); }
+@media (max-width: 639px) {
+  .an-metrics { gap: var(--space-2) var(--space-5); }
+  .tile-value { font-size: 24px; line-height: 30px; }
+}
+
+/* The chart: on the page, edge to edge, no card border, no gridlines and
+   no axis. Smooth lines: the first series Blue with a faint fill fading down; the others Graphite
+   or Stone, lighter and dashed. The start date bottom left, the end date in a Sunken pill bottom
+   right. A thin Ink guide; a Raised tooltip with the overlay shadow. */
+.an-chart-area { display: flex; flex-direction: column; gap: var(--space-2); }
+#view { display: flex; flex-direction: column; gap: var(--space-4); }
+.an-chart { display: flex; flex-direction: column; gap: var(--space-2); }
+.an-plot { position: relative; height: 280px; }
+.an-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; }
+.an-plot svg:focus { outline: none; }
+.an-plot svg:focus-visible { outline: var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-control); }
+.an-chart .an-curve { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.an-chart .an-s0 { stroke: var(--blue); fill: var(--blue); }
+.an-chart .an-s1 { stroke: var(--graphite); fill: var(--graphite); opacity: 0.8; }
+.an-chart .an-s2 { stroke: var(--graphite); fill: var(--graphite); opacity: 0.6; stroke-dasharray: 6 4; }
+.an-chart .an-s3 { stroke: var(--stone); fill: var(--stone); stroke-dasharray: 2 4; }
+.an-chart .an-curve.an-s0, .an-chart .an-curve.an-s1, .an-chart .an-curve.an-s2, .an-chart .an-curve.an-s3 { fill: none; }
+.an-chart .an-area { stroke: none; }
+.an-chart .an-fade-top { stop-color: var(--blue); stop-opacity: 0.14; }
+.an-chart .an-fade-bottom { stop-color: var(--blue); stop-opacity: 0; }
+.an-chart .an-guide { stroke: var(--ink); stroke-width: 1; opacity: 0.35; }
+.an-chart .an-hot { visibility: hidden; stroke: var(--raised); stroke-width: 2; opacity: 1; stroke-dasharray: none; }
+.an-chart .an-hot.on { visibility: visible; }
+.an-dates { display: flex; justify-content: space-between; align-items: center; font: var(--text-small); color: var(--graphite); }
+.an-end { padding: 2px var(--space-2); background: var(--sunken); color: var(--ink); border-radius: var(--radius-pill); }
+.an-line-tip {
+  position: absolute; z-index: 2; top: 0; left: 0; min-width: 180px; max-width: 260px; pointer-events: none;
+  display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) var(--space-3);
+  background: var(--raised); color: var(--ink); border: var(--border); border-radius: var(--radius-control);
+  box-shadow: var(--shadow-overlay); opacity: 0; visibility: hidden;
+}
+.an-line-tip.on { opacity: 1; visibility: visible; }
+.an-line-tip b { font: 600 13px/18px var(--font-text); }
+.an-line-tip > span { display: flex; justify-content: space-between; gap: var(--space-4); font: var(--text-small); color: var(--graphite); }
+.an-line-tip > span > span { display: inline-flex; align-items: center; gap: 6px; }
+.an-line-tip .an-line-value { font: var(--text-data); color: var(--ink); }
+.an-dot.an-s0 { background: var(--blue); border-color: var(--blue); }
+.an-dot.an-s1 { background: var(--graphite); border-color: var(--graphite); }
+.an-dot.an-s2 { background: var(--graphite); border-color: var(--graphite); opacity: 0.6; }
+.an-dot.an-s3 { background: var(--stone); border-color: var(--stone); }
+@media (prefers-reduced-motion: no-preference) {
+  .an-line-tip { transition: opacity 120ms ease-out, visibility 120ms; }
+}
+@media (max-width: 639px) { .an-plot { height: 200px; } }
+.an-notes:empty { display: none; }
+.an-notes .an-note { margin-top: var(--space-2); }  /* a plain note under the tip box */
+
+/* Cards (design system, Card): Raised, 1px Stone border, 12 radius, 16 inside. Under the chart
+   in two columns; each has its heading on the left and small text tabs (views) on the right. */
+.an-card {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-4); background: var(--raised); color: var(--ink);
+  border: var(--border); border-radius: var(--radius-card);
+}
+.an-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+.an-cards:empty { display: none; }
+@media (max-width: 1023px) { .an-cards { grid-template-columns: minmax(0, 1fr); } }
+.an-card-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.an-small-title { font: 600 15px/20px var(--font-text); }
+.an-views { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.an-view {
+  padding: 2px 0; border: 0; border-bottom: 1px solid transparent; background: transparent;
+  color: var(--graphite); font: 500 13px/18px var(--font-text); cursor: pointer;
+}
+.an-view:hover { color: var(--ink); }
+.an-view[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+/* 32 px tall for a thumb at 600 px and under; the underline moves down with the edge, as in the nav. */
+@media (max-width: 600px) {
+  .an-view { min-height: 32px; }
+}
+.an-small-body { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* The list: a soft Sunken bar behind each label, as wide as its share. */
+.an-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.an-list li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 36px; padding: var(--space-1) var(--space-2); }
+.an-list-bar { position: absolute; inset: 0 auto 0 0; background: var(--sunken); border-radius: 6px; }
+.an-list-name, .an-list-count { position: relative; }
+.an-list-name { display: flex; flex-direction: column; font: 500 15px/20px var(--font-text); overflow-wrap: anywhere; }
+.an-list-name small { font: var(--text-small); color: var(--graphite); }
+.an-list-count { flex: none; font: var(--text-data); }
+
+/* What the cards draw with (window.Headroom in analytics.html). */
+.an-note, .an-none { font: var(--text-small); color: var(--graphite); }
+.an-empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); text-align: center; }
+.an-empty h3 { font: var(--text-h3); letter-spacing: var(--track-h3); }
+.an-lead { font: var(--text-body); color: var(--ink); }
+.an-figure { font: 500 32px/38px var(--font-display); letter-spacing: var(--track-h2); overflow-wrap: anywhere; }
+.an-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: var(--text-small); color: var(--ink); }
+.an-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--radius-pill); vertical-align: 0; }
+.an-bars, .an-legend, .an-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.an-bar-top, .an-legend li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font: 500 15px/20px var(--font-text); }
+.an-bar-name { overflow-wrap: anywhere; }
+.an-bar-value { flex: none; font: var(--text-data); white-space: nowrap; }
+.an-track { display: flex; height: 8px; margin-top: var(--space-1); overflow: hidden; border-radius: var(--radius-pill); background: var(--sunken); }
+.an-track i { display: block; height: 100%; }
+.an-split { height: 12px; }
+.an-rows > li { padding-top: var(--space-3); border-top: var(--border); }
+.an-rows > li:first-child { padding-top: 0; border-top: 0; }
+.an-row-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font: 500 15px/20px var(--font-text); }
+.an-try { padding: var(--space-3) var(--space-4); background: var(--sunken); border-radius: var(--radius-control); font: var(--text-small); color: var(--ink); }
+.an-try p + p { margin-top: var(--space-1); }
+.an-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-tag); background: var(--sunken); color: var(--ink); font: 600 13px/18px var(--font-text); white-space: nowrap; }
+.an-tag::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-pill); background: currentColor; }
+.an-tag.good { background: var(--green-wash); color: var(--green); }
+#view a, #small a { color: var(--blue); }
+
+/* The cards' hover tooltip (design system, Chart tooltip): Ink with the overlay shadow; the name
+   13/18 600, the values Geist Mono 12/18 in Muted on dark. */
+#tip {
+  position: fixed; z-index: 5; display: none; max-width: 280px; pointer-events: none;
+  padding: var(--space-2) var(--space-3); background: var(--ink); color: var(--paper);
+  border: 1px solid var(--line-dark); border-radius: var(--radius-control); box-shadow: var(--shadow-overlay);
+}
+#tip b { display: block; font: 600 13px/18px var(--font-text); }
+#tip span { display: block; font: 400 12px/18px var(--font-mono); color: var(--muted-on-dark); }
+
+/* Chart motion ("Spotlight"). Only stroke-dashoffset, opacity,
+   clip-path and visibility move, in one easing. The spotlight: every line, the fill and the lone
+   points dim to 0.28 but for a window around the point, where each line's lit twin (clipped by
+   .an-window) shows. It carries information, so it stays under reduced motion; only its fade
+   (120ms) goes. The twins show only in the spotlight, so a line at rest looks as before. */
+.an-chart .an-lit { visibility: hidden; }
+.an-spot .an-lit { visibility: visible; }
+.an-spot .an-curve:not(.an-lit), .an-spot .an-area, .an-spot .an-pt:not(.an-lit) { opacity: 0.28; }
+@keyframes an-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes an-fade {
+  from { opacity: 0; }
+}
+@keyframes an-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+}
+/* The draw-in: on a tab opened the solid lines (Blue, and Cached in Graphite) trace left to right in
+   700ms and the fill, the guide and its dot fade in after them (300ms from 450ms); on a range,
+   filter or metric change the same in 300ms (the fades 130ms from 190ms, scaled). The dashed lines
+   keep their dashes and fade in, with the lone points. On a tab opened the list cards' bars reveal
+   from the left, 40ms apart. Reduced motion: all at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .an-chart .an-curve, .an-chart .an-area, .an-chart .an-pt { transition: opacity 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .an-chart .an-lit { transition: visibility 120ms; }
+  .an-enter-open .an-curve.an-s0, .an-enter-open .an-curve.an-s1 {
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+    animation: an-draw 700ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  .an-enter-open .an-curve:not(.an-s0):not(.an-s1), .an-enter-open .an-pt { animation: an-fade 700ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .an-enter-open .an-area, .an-enter-open .an-guide, .an-enter-open .an-hot { animation: an-fade 300ms cubic-bezier(0.23, 1, 0.32, 1) 450ms both; }
+  .an-enter-change .an-curve.an-s0, .an-enter-change .an-curve.an-s1 {
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+    animation: an-draw 300ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  .an-enter-change .an-curve:not(.an-s0):not(.an-s1), .an-enter-change .an-pt { animation: an-fade 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .an-enter-change .an-area, .an-enter-change .an-guide, .an-enter-change .an-hot { animation: an-fade 130ms cubic-bezier(0.23, 1, 0.32, 1) 190ms both; }
+  .an-enter-open .an-list-bar { animation: an-reveal 400ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i) * 40ms) both; }
+}
+
+/* ---------- Profile ---------- */
+/* The Profile page, in the design system: a modest title (Heading 2), then a
+   grid of two columns of Cards (Raised, 1px Stone, 12 radius, 16 inside; 24 between) and "What is
+   kept" across both. Under 1024 it is one column in page order. Rows are the design system's data
+   rows: names 15/20 500, numbers Geist Mono 13/20, notes 13/18 Graphite. "Save details" is the one
+   Blue button; View, Export, Delete and Pause collecting are secondary (Delete keeps its confirm). */
+.pf-title { margin: var(--space-5) 0; font: var(--text-h2); letter-spacing: var(--track-h2); text-wrap: balance; }
+.pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+.pf-card {
+  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4);
+  background: var(--raised); color: var(--ink); border: var(--border); border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
+.pf-card-wide { margin-top: var(--space-5); }
+.pf-card-title { margin-bottom: var(--space-1); font: var(--text-h3); letter-spacing: var(--track-h3); scroll-margin-top: var(--space-5); }
+.pf-label { margin-top: var(--space-2); font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
+.pf-text { font: var(--text-body); }
+.pf-note, .pf-empty { font: var(--text-small); color: var(--graphite); }
+.pf-hint { font: 400 13px/18px var(--font-text); color: var(--graphite); }
+.pf-example { font: 400 13px/18px var(--font-text); color: var(--ink); }
+.pf-data, .pf-code { font: var(--text-data); }
+.pf-row-title.pf-code { font: 500 15px/20px var(--font-mono); }
+.pf-card a:not(.pf-btn) { color: var(--blue); text-underline-offset: 3px; }
+
+/* Data rows: a number Tag, the name and its note, then the numbers or buttons at the end; Stone
+   dividers between rows. On a phone the end drops under the name. */
+.pf-list { list-style: none; margin: 0; padding: 0; }
+.pf-row {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--space-2) var(--space-3);
+  align-items: start; padding: var(--space-3) 0; border-top: var(--border);
+}
+.pf-list > .pf-row:first-child { border-top: 0; }
+.pf-row-plain { grid-template-columns: minmax(0, 1fr); }
+.pf-num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: var(--radius-tag); background: var(--sunken); color: var(--ink); font: 500 13px/18px var(--font-mono);
+}
+.pf-row-text { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+.pf-row-title { margin: 0; font: 500 15px/20px var(--font-text); letter-spacing: 0; }
+.pf-row-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); padding-top: 4px; text-align: right; }
+.pf-row-end.pf-text { font: var(--text-small); }
+
+/* "Show all" and "more with fewer than 10 tasks": a quiet Blue line that opens the rest. */
+.pf-more summary {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-1);
+  border-radius: var(--radius-control); color: var(--blue); font: 600 14px/20px var(--font-text); cursor: pointer;
+}
+.pf-more summary::marker { content: ""; }
+.pf-more summary::-webkit-details-marker { display: none; }
+.pf-more summary::before { content: "+"; font: 500 15px/20px var(--font-mono); }
+.pf-more[open] summary::before { content: "\2212"; }
+.pf-more summary:hover { color: var(--blue-deep); }
+.pf-more summary:focus-visible, .pf-view:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+/* Buttons (design system): 44 tall, 8 radius, 15px Inter 600, padding 0 18. Primary here is
+   the Blue fill with Paper text, Blue deep on hover, for Save details alone. Secondary: Raised
+   fill, Stone border, Ink text. Quiet: Blue text, no fill or border. Small: 36 tall, 0 14, 14px.
+   Disabled: Sunken fill, Stone border, Graphite text. */
+.pf-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border: var(--border); border-radius: var(--radius-control); background: var(--raised); color: var(--ink);
+  font: 600 15px/20px var(--font-text); text-decoration: none; text-align: center; cursor: pointer;
+}
+.pf-btn-secondary:hover { border-color: var(--graphite); }
+.pf-btn-primary { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.pf-btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.pf-btn-quiet { padding: 0 12px; border-color: transparent; background: transparent; color: var(--blue); }
+.pf-btn-quiet:hover { color: var(--blue-deep); }
+.pf-btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.pf-btn:disabled, .pf-btn[aria-disabled="true"] {
+  background: var(--sunken); border-color: var(--stone); color: var(--graphite); cursor: not-allowed; pointer-events: none;
+}
+.pf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+/* Fields (design system): label Inter 600 14/20 above, input 44 tall, padding 0 12, 8 radius,
+   Stone border, Raised fill; 16px text so a phone does not zoom in; the hint 13/18 Graphite under it. */
+.pf-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.pf-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.pf-field-label { font: 600 14px/20px var(--font-text); }
+.pf-input {
+  width: 100%; min-height: 44px; padding: 0 12px;
+  border: var(--border); border-radius: var(--radius-control); background: var(--raised); color: var(--ink);
+  font: 400 16px/24px var(--font-text);
+}
+.pf-input:hover { border-color: var(--graphite); }
+
+/* What is kept: the collecting line and its buttons, then one row per kind; View opens the raw
+   content in a Sunken well across the row. */
+.pf-collect { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--sunken); border-radius: var(--radius-control); }
+.pf-kept-row .pf-row-end { flex-wrap: nowrap; }
+.pf-view {
+  grid-column: 1 / -1; margin: 0; padding: var(--space-3); max-height: 320px; overflow: auto;
+  background: var(--sunken); color: var(--ink); border-radius: var(--radius-control);
+  font: var(--text-data); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.pf-view[hidden] { display: none; }
+
+@media (max-width: 1023px) {
+  .pf-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .pf-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .pf-row-end, .pf-kept-row .pf-row-end { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; text-align: left; padding-top: 0; }
+  .pf-row-plain { grid-template-columns: minmax(0, 1fr); }  /* no number tag: one column */
+}
+
+/* ---------- Plan and write ---------- */
+/* The Plan and write split screen, in the design system: a modest title (Heading 2), then
+   a grid of three columns: the steps across two (the optional draft, then the seven step cards, one
+   open at a time) and the live score in the third, staying in view. Under 1024 it is one column in
+   page order, steps then score, so Tab follows the screen. Cards are Raised with a 1px Stone border, 12 radius, 16 inside; colour is for
+   data: the point bars in Data 1 on Sunken, the ticks in Blue; Copy is the one Blue button. */
+.plan-title { margin: var(--space-5) 0 var(--space-2); font: var(--text-h2); letter-spacing: var(--track-h2); }
+.plan-sub { margin-bottom: var(--space-5); font: var(--text-body); color: var(--graphite); }
+.plan-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+.plan-steps { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-3); }
+.plan-card, .step-card, .latest-item {
+  padding: var(--space-4); background: var(--raised); color: var(--ink);
+  border: var(--border); border-radius: var(--radius-card);
+}
+.plan-label { font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
+.plan-hint { font: 400 13px/18px var(--font-text); color: var(--graphite); }
+.plan-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Buttons (design system): 44 tall, 8 radius, 15px Inter 600, padding 0 18. Accent: Blue fill,
+   Paper text, Blue deep on hover, for Copy alone. Secondary: Raised fill, Stone border, Ink text. */
+.plan-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border: var(--border); border-radius: var(--radius-control); background: var(--raised); color: var(--ink);
+  font: 600 15px/20px var(--font-text); text-decoration: none; cursor: pointer;
+}
+.plan-btn-secondary:hover { border-color: var(--graphite); }
+.plan-btn-primary { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.plan-btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.plan-btn-small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+
+/* Fields (design system): label Inter 600 14/20 above, Raised fill, Stone border, 8 radius,
+   padding 12; 16px text so a phone does not zoom in; the hint 13/18 Graphite under it. */
+.plan-draft { display: flex; flex-direction: column; gap: var(--space-2); }
+.plan-field-label { font: 600 14px/20px var(--font-text); }
+.plan-field {
+  width: 100%; min-height: 88px; padding: var(--space-3); resize: vertical;
+  border: var(--border); border-radius: var(--radius-control); background: var(--raised); color: var(--ink);
+  font-size: 16px; font-family: var(--font-text); line-height: 24px;
+}
+.plan-field::placeholder { color: var(--graphite); }
+.plan-field:hover { border-color: var(--graphite); }
+
+/* A step card: closed, one line (its number, its name, a Blue tick when met); open, its lines,
+   its field, what the score found and the Next step button. */
+.step-card { scroll-margin-top: var(--space-5); }
+.step-card.open { box-shadow: var(--shadow-raised); }
+.step-head { font: inherit; letter-spacing: 0; }
+.step-toggle {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 0;
+  border: 0; border-radius: var(--radius-control); background: none; color: var(--ink); text-align: left; cursor: pointer;
+  font: 600 16px/24px var(--font-text);
+}
+.step-num {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: var(--radius-tag); background: var(--sunken); color: var(--ink); font: 500 13px/18px var(--font-mono);
+}
+.step-title { flex: 1; }
+.step-tick { position: relative; flex: none; width: 18px; height: 18px; border: 1px solid var(--graphite); border-radius: var(--radius-tag); }
+.step-card.met .step-tick { background: var(--blue); border-color: var(--blue); }
+.step-card.met .step-tick::after {
+  content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px;
+  border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.step-body { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); }
+.step-body[hidden] { display: none; }
+.step-lines { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-3); margin: 0; }
+.step-lines dt { padding-top: 2px; font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
+.step-lines dd { margin: 0; font: var(--text-small); color: var(--ink); }
+.step-state { font: 400 13px/18px var(--font-text); color: var(--graphite); }
+.step-card.met .step-state { color: var(--green); }
+
+/* The live score: a Card that stays in view (and scrolls inside itself when it is taller than the
+   window); the score in the Stat tile's Host Grotesk 500 40/44. */
+.plan-score {
+  grid-column: 3; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4);
+  background: var(--raised); border: var(--border); border-radius: var(--radius-card);
+}
+/* Scrolling inside itself, the panel can take keyboard focus: the same Blue ring as the controls. */
+.plan-score:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.plan-score > * { flex-shrink: 0; }  /* when it scrolls inside itself, nothing in it is squeezed */
+.plan-score-value { font: 500 40px/44px var(--font-display); letter-spacing: var(--track-h2); white-space: nowrap; }
+.plan-score-unit { font: var(--text-small); letter-spacing: 0; color: var(--graphite); }
+
+/* The seven point bars, numbered like the steps: a Sunken track, filled in Data 1 from the bottom
+   by the point's bars (0 to 5; the page's script sets --fill from 0 to 1). */
+.cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
+.cell {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; height: 76px;
+  font: var(--text-data); color: var(--graphite);
+}
+.cell::before, .cell::after { content: ""; position: absolute; left: 0; right: 0; bottom: 24px; border-radius: var(--radius-tag); }
+.cell::before { top: 0; background: var(--sunken); }
+.cell::after { height: calc(52px * var(--fill, 0)); background: var(--data-1); }
+.cell.met { color: var(--ink); }
+
+.plan-prompt {
+  margin: 0; padding: var(--space-3); max-height: 200px; overflow: auto;
+  background: var(--sunken); color: var(--ink); border-radius: var(--radius-control);
+  font: var(--text-data); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+/* Copy and Save stay pinned to the panel's foot while it scrolls inside itself. */
+.plan-panel-actions {
+  position: sticky; bottom: calc(-1 * var(--space-4)); z-index: 1;
+  margin: 0 calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--raised);
+}
+.plan-panel-actions .plan-btn { flex: 1 1 auto; }
+.plan-score .plan-prompt { max-height: 160px; }
+/* A prompt well that scrolls can take keyboard focus; it gets the same Blue ring as the controls. */
+.plan-prompt:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+/* Your latest prompts: a Card each, the score as a neutral Tag, Copy as a small secondary button. */
+.plan-latest { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-7); }
+.plan-section-title { font: var(--text-h3); letter-spacing: var(--track-h3); }
+.latest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.latest-item { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); }
+.latest-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.plan-tag { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: var(--radius-tag); background: var(--sunken); color: var(--ink); font: 600 13px/18px var(--font-text); }
+
+@media (max-width: 1023px) {
+  .plan-layout { grid-template-columns: minmax(0, 1fr); }
+  .plan-steps { grid-column: auto; }
+  .plan-score { grid-column: auto; position: static; max-height: none; overflow: visible; }
+  .plan-panel-actions { position: static; margin: 0; padding: 0; background: none; }
+  .latest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .step-lines { grid-template-columns: minmax(0, 1fr); }
+  .step-lines dd { margin-bottom: var(--space-2); }
+  .latest { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The checklist under the live score, one line per step. A line ticks when the rubric engine finds
+   its point: the 18 by 18 box fills with Blue from the middle, the check pops in and a ring ripples
+   out. Checkbox adapted from Uiverse.io by MattiaCode-IT (MIT). */
+.checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.check-line {
+  display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; padding: var(--space-2);
+  border: 0; border-radius: var(--radius-control); background: none; color: var(--graphite);
+  font: var(--text-small); text-align: left; cursor: pointer;
+}
+.check-line:hover { background: var(--sunken); }
+.check-line:hover .checkbox-text { color: var(--ink); }
+.check-line b { color: var(--ink); font-weight: 600; }
+.checked .check-line { color: var(--ink); }
+/* Under a ticked line, what the engine matched: muted, as a hint, on a ticked or hovered line too. */
+.check-evidence { display: block; margin-top: var(--space-1); font: 400 13px/18px var(--font-text); color: var(--graphite); overflow-wrap: anywhere; }
+.checkbox-box { position: relative; flex: none; width: 18px; height: 18px; margin-top: 1px; border: 1px solid var(--graphite); border-radius: var(--radius-tag); overflow: visible; }
+.checkbox-fill { position: absolute; inset: -1px; border-radius: var(--radius-tag); background: var(--blue); transform: scale(0); }
+.checkmark { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(0) rotate(-45deg); }
+.check-icon { width: 14px; height: 14px; fill: var(--paper); }
+.success-ripple { position: absolute; inset: -1px; border-radius: var(--radius-tag); border: 2px solid var(--blue); opacity: 0; pointer-events: none; }
+.checked .checkbox-box { border-color: var(--blue); }
+.checked .checkbox-fill { transform: scale(1); }
+.checked .checkmark { opacity: 1; transform: scale(1) rotate(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .checkbox-fill { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .checkmark { transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .checked .checkmark { transition-delay: 0.12s; }
+  .checked .success-ripple { animation: check-ripple 0.6s ease-out 0.1s; }
+}
+@keyframes check-ripple {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+/* ---------- Home: a dashboard of five cards ----------
+   A modest "Home" title (Heading 2), then two columns of cards: the point you miss most | the
+   latest prompt score, usage limits | tokens this week, and Plan and write across both. Each card
+   is the design system's Card (Raised, 1px Stone, 12 radius, 16 inside) and, as a link, raised;
+   inside it a Stat tile: the label, the number (or a point's name) in Host Grotesk 500 40/44,
+   -0.02em, and a 13/18 note. The cards are written in reading order, so the grid places them
+   itself; under 640 (the phone grid) they stack in that same order, so Tab follows the screen. */
+.home-title { margin: var(--space-5) 0; font: var(--text-h2); letter-spacing: var(--track-h2); }
+.home-note { margin: 0 0 var(--space-5); font: var(--text-small); color: var(--graphite); }
+.home-note a { color: var(--blue); text-underline-offset: 3px; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.dash-card {
+  display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4);
+  background: var(--raised); border: var(--border); border-radius: var(--radius-card);
+  color: var(--ink); text-decoration: none;
+}
+a.dash-card { box-shadow: var(--shadow-raised); }
+a.dash-card:hover { border-color: var(--graphite); }
+.stat-label { font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
+.stat-value {
+  font: 500 clamp(32px, 9vw, 40px)/44px var(--font-display); letter-spacing: var(--track-h2);
+  overflow-wrap: anywhere;
+}
+.stat-word {
+  font: 500 clamp(28px, 7vw, 40px)/1.1 var(--font-display); letter-spacing: var(--track-h2);
+  overflow-wrap: anywhere;
+}
+.stat-unit { font: var(--text-small); letter-spacing: 0; color: var(--graphite); }
+.stat-note { font: 500 13px/18px var(--font-text); color: var(--graphite); }
+.stat-note.good { color: var(--green); }
+.stat-empty { font: var(--text-small); color: var(--graphite); }
+
+/* Tokens this week: a small 7-day line, one bar per day, new (Blue, data 1) on cached (Sky, data 4). */
+.spark {
+  display: flex; align-items: flex-end; gap: var(--space-1); height: 48px; margin-top: var(--space-2);
+  border-bottom: var(--border);
+}
+.spark-day { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.spark-day i { display: block; }
+.spark-new { background: var(--data-1); }
+.spark-cached { background: var(--data-4); }
+.spark-key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font: var(--text-data); color: var(--graphite); }
+.spark-key i { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); border-radius: var(--radius-tag); }
+
+/* Plan and write: text on the left, the one Blue button on the right. */
+.dash-plan { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-5); }
+.dash-plan-text { display: flex; flex-direction: column; gap: var(--space-1); }
+.dash-plan-title { font: var(--text-h3); letter-spacing: var(--track-h3); }
+.dash-plan-lead { font: var(--text-body); color: var(--graphite); }
+.home-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--blue); border-radius: var(--radius-control); background: var(--blue); color: var(--paper);
+  font: 600 15px/20px var(--font-text); text-decoration: none;
+}
+.home-button:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+
+@media (max-width: 639px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash-plan { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Home's loading page ----------
+   The speeding figure is "longfazers" from Uiverse.io by anand_4957 (MIT); only its markup was
+   pasted, so this CSS is written for Headroom and every rule sits under .page-loader. It covers
+   the page while Home reads new chats and is hidden by a rule home.html sends after its numbers.
+   It fades in only after 0.4 s, so a quick Home never flashes it. */
+.page-loader {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: var(--paper); color: var(--ink);
+  opacity: 0; animation: page-loader-in 0.3s ease-out 0.4s forwards;
+}
+@keyframes page-loader-in { to { opacity: 1; } }
+.page-loader-stage { position: relative; width: min(400px, 68vw); height: 110px; overflow: hidden; scale: 1.4; }
+.page-loader-note { margin: 0; font-family: var(--font-mono); font-size: 15px; color: var(--graphite); letter-spacing: 0.02em; }
+
+/* The figure: a wedge body, a round head with a visor, and a scarf of short lines behind it. */
+.page-loader .loader { position: absolute; top: 50%; left: 50%; margin: 0 0 0 -60px; animation: page-loader-shake 0.4s linear infinite; }
+.page-loader .loader > span { position: absolute; top: -19px; left: 60px; width: 35px; height: 5px; background: var(--ink); border-radius: 2px 10px 1px 0; }
+.page-loader .loader > span > span { position: absolute; width: 30px; height: 1px; background: var(--ink); }
+.page-loader .loader > span > span:nth-child(1) { animation: page-loader-trail-a 0.2s linear infinite; }
+.page-loader .loader > span > span:nth-child(2) { top: 3px; animation: page-loader-trail-b 0.4s linear infinite; }
+.page-loader .loader > span > span:nth-child(3) { top: 1px; animation: page-loader-trail-c 0.4s linear -1s infinite; }
+.page-loader .loader > span > span:nth-child(4) { top: 4px; animation: page-loader-trail-d 1s linear -1s infinite; }
+.page-loader .base span {
+  position: absolute; width: 0; height: 0;
+  border-top: 6px solid transparent; border-right: 100px solid var(--ink); border-bottom: 6px solid transparent;
+}
+.page-loader .base span::before {
+  content: ""; position: absolute; top: -16px; right: -110px;
+  width: 22px; height: 22px; border-radius: 50%; background: var(--ink);
+}
+.page-loader .base span::after {
+  content: ""; position: absolute; top: -16px; right: -98px; width: 0; height: 0;
+  border-top: 0 solid transparent; border-right: 55px solid var(--ink); border-bottom: 16px solid transparent;
+}
+.page-loader .face {
+  position: absolute; top: -15px; right: -125px; width: 20px; height: 12px;
+  background: var(--blue); border-radius: 20px 20px 0 0; transform: rotate(-40deg);
+}
+.page-loader .face::after {
+  content: ""; position: absolute; top: 7px; right: 4px; width: 12px; height: 12px;
+  background: var(--blue); border-radius: 0 0 0 2px; transform: rotate(40deg);
+}
+
+/* The long speed lines rushing past. */
+.page-loader .longfazers { position: absolute; inset: 0; }
+.page-loader .longfazers span { position: absolute; height: 2px; width: 20%; background: var(--graphite); }
+.page-loader .longfazers span:nth-child(1) { top: 20%; animation: page-loader-rush-a 0.6s linear -5s infinite; }
+.page-loader .longfazers span:nth-child(2) { top: 40%; animation: page-loader-rush-b 0.8s linear -1s infinite; }
+.page-loader .longfazers span:nth-child(3) { top: 60%; animation: page-loader-rush-c 0.6s linear infinite; }
+.page-loader .longfazers span:nth-child(4) { top: 80%; animation: page-loader-rush-d 0.5s linear -3s infinite; }
+
+@keyframes page-loader-shake {
+  0% { transform: translate(2px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -3px) rotate(-1deg); }
+  20% { transform: translate(-2px, 0) rotate(1deg); }
+  30% { transform: translate(1px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 3px) rotate(-1deg); }
+  60% { transform: translate(-1px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-2px, -1px) rotate(1deg); }
+  90% { transform: translate(2px, 1px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+@keyframes page-loader-trail-a { from { left: 0; } to { left: -80px; opacity: 0; } }
+@keyframes page-loader-trail-b { from { left: 0; } to { left: -100px; opacity: 0; } }
+@keyframes page-loader-trail-c { from { left: 0; } to { left: -50px; opacity: 0; } }
+@keyframes page-loader-trail-d { from { left: 0; } to { left: -150px; opacity: 0; } }
+@keyframes page-loader-rush-a { from { left: 200%; } to { left: -200%; opacity: 0; } }
+@keyframes page-loader-rush-b { from { left: 200%; } to { left: -200%; opacity: 0; } }
+@keyframes page-loader-rush-c { from { left: 200%; } to { left: -100%; opacity: 0; } }
+@keyframes page-loader-rush-d { from { left: 200%; } to { left: -100%; opacity: 0; } }
+
+/* Reduced motion: the figure stands still and the words carry the message. */
+@media (prefers-reduced-motion: reduce) {
+  .page-loader, .page-loader * { animation: none !important; }
+  .page-loader { opacity: 1; }
+  .page-loader .longfazers span:nth-child(odd) { left: 8%; }
+  .page-loader .longfazers span:nth-child(even) { left: 72%; }
+}
+
+/* Demo mode only (web/templates/base.html shows it when the app runs on made-up data). */
+.demo-banner { position: sticky; top: 0; z-index: 10; padding: 8px 24px; background: var(--blue-wash); color: var(--ink);
+  font-size: 14px; text-align: center; border-bottom: 1px solid var(--stone); }
+.demo-banner span { margin-left: 6px; }
+.demo-note { margin: 8px 0 0; }
+button:disabled, .pf-btn[disabled], .plan-btn[disabled] { opacity: .5; cursor: not-allowed; }

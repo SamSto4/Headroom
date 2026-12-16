@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "calibrated": false,
+  "note": "PLACEHOLDER weights and thresholds, UNCALIBRATED: chosen by hand to pass tests/fixtures/router_cases.jsonl, not measured on real history. Design 8b: replay the router over the user's own history before claiming it helps. Patterns are Python regular expressions (case-insensitive).",
+  "thresholds": {
+    "min_words": 4,
+    "answer_max_words": 14,
+    "consider": 0.5,
+    "delegate": 0.75,
+    "confidence_base": 0.3,
+    "confidence_per_point": 0.15,
+    "context_bonus": 0.15,
+    "context_big_tokens": 150000,
+    "min_top_points": 2,
+    "non_english_letters_share": 0.3,
+    "non_english_min_words": 6,
+    "non_english_stopword_share": 0.12,
+    "non_english_foreign_share": 0.2
+  },
+  "points": {
+    "small_action": 3,
+    "small_sweep": 3,
+    "small_question": 1,
+    "small_single_file": 1,
+    "build_verb": 2,
+    "fix_verb": 2,
+    "reduced_build_verb": 1,
+    "tests_named": 1,
+    "tests_in_repo": 1,
+    "error_trace": 1,
+    "two_files": 1,
+    "three_plus_files": 2,
+    "several_steps": 1
+  },
+  "large_classes": {
+    "design": {"points": 4, "label": "design or architecture work", "patterns": ["\\bdesign(ing)? (the|a|an)( \\w+){0,2} (system|architecture|api|schema|data model|database)\\b", "\\barchitect(ure|ing)?\\b", "\\bblueprint\\b"]},
+    "migrate": {"points": 4, "label": "a migration", "patterns": ["\\bmigrat(e|es|ing)\\b", "\\bdata migrations?\\b", "\\bmigrations? (of|across|between|from) (the |all |our )?(data|database|db|system|systems|services?)\\b", "\\bport (it|this|the)\\b.* to\\b"]},
+    "security": {"points": 3, "label": "security- or auth-sensitive work", "patterns": ["\\bsecurity\\b", "\\bvulnerab\\w*", "\\bauth(entication|orization|orisation)?\\b", "\\bsecrets?\\b", "\\bcredentials?\\b", "\\bpermissions?\\b", "\\bencrypt\\w*", "\\bexploit\\w*", "\\bsanitis\\w*|\\bsanitiz\\w*"]},
+    "concurrency": {"points": 3, "label": "concurrency, async or race conditions", "patterns": ["\\bconcurren\\w*", "\\basync\\w*", "\\brace conditions?\\b", "\\bdeadlock\\w*", "\\bthreads?\\b", "\\bthread-?safe\\w*", "\\bmutex\\b", "\\bparallel\\w*"]},
+    "unknown_cause": {"points": 3, "label": "a bug whose cause is unknown", "patterns": ["\\bno (idea|clue)\\b", "\\broot cause\\b", "\\bintermittent\\w*", "\\bsometimes (fails?|crash\\w*|hangs?|breaks?)\\b", "\\bcan'?t (reproduce|figure out)\\b", "\\bmemory leak\\w*", "\\bflaky\\b", "\\bunknown cause\\b", "\\bheisenbug\\b"]},
+    "rewrite": {"points": 3, "label": "a rewrite", "patterns": ["\\brewrite\\b", "\\bfrom scratch\\b", "\\boverhaul\\w*"]}
+  },
+  "large_class_cap": 6,
+  "patterns": {
+    "small_action": ["\\brename\\b", "\\btypos?\\b", "\\bre-?format\\b", "\\bformat\\b", "\\bexplain\\b", "\\bdocstrings?\\b", "\\bsummari[sz]e\\b", "\\bwhat (does|is|are)\\b", "\\bhow (does|do|is)\\b", "\\bwhy (does|do|is|are)\\b", "\\bwalk me through\\b", "\\bdescribe\\b", "\\bwhat'?s the difference\\b"],
+    "small_sweep": ["\\bfind where\\b", "\\bwhere (is|are)\\b", "\\bwho calls\\b", "\\blist (all|every)\\b", "\\bgrep\\b", "\\bwhich files?\\b", "\\bsearch (for|the repo)\\b"],
+    "build_verb": ["\\badd\\b", "\\bimplement\\w*", "\\bwrite\\b", "\\bcreate\\b", "\\bbuild\\b", "\\bupdate\\b", "\\bchange\\b", "\\brefactor\\w*", "\\bmake\\b", "\\bextend\\b", "\\bsupport\\b", "\\bconvert\\b", "\\bremove\\b", "\\bwire\\b"],
+    "fix_verb": ["\\bfix\\w*", "\\bdebug\\w*", "\\brepair\\b", "\\bresolve\\b", "\\bcrash(es|ing)?\\b", "\\bbroken\\b", "\\bfails?\\b", "\\bfailing\\b", "\\bbug\\b", "\\bsubmits twice\\b"],
+    "tests_named": ["\\btests?\\b", "\\bpytest\\b", "\\bunit tests?\\b"],
+    "question_start": ["^(what|why|how|when|where|who|which|does|do|is|are|was|were)\\b"],
+    "visual": ["\\blooks? (off|wrong|weird|odd|bad|broken|ugly)\\b", "\\bscreenshot\\b", "\\bdoesn'?t look\\b", "\\bmisaligned\\b", "\\bnot (centered|centred|aligned)\\b", "\\bpixel\\w*"],
+    "sequencer": ["\\bthen\\b", "\\bafter that\\b", "\\balso\\b", "\\bnext,"],
+    "named_model": ["\\b(use|using|with|on|via|switch to|try|run (this )?(on|with)|prefer)\\s+(the\\s+)?(opus|sonnet|haiku)\\b", "\\b(opus|sonnet|haiku)\\s+(model|for this|please)\\b", "\\bmodel\\s*[:=]?\\s*(opus|sonnet|haiku)\\b", "\\b(opus|sonnet|haiku)\\b"],
+    "named_effort": ["\\b(with|use|using|at|on)\\s+(low|medium|high|xhigh|max)\\s+(effort|thinking)\\b", "\\beffort\\s*[:=]?\\s*(low|medium|high|xhigh|max)\\b", "\\bthink (hard|harder|deeply)\\b", "\\bultrathink\\b"],
+    "approval": ["^((ok(ay)?|yes|yep|yeah|yup|sure|go|go ahead|do it|thanks?|thank you|thx|continue|proceed|lgtm|looks good|sounds good|perfect|great|nice|no|nope|y|n|please|and|it|that|now|the plan|plan|ahead|for it|with it)[\\s,.!]*)+$"],
+    "skill_message": ["^base directory for this skill:", "^\\[request interrupted", "^caveat: the messages below"],
+    "trace_line": ["^traceback \\(most recent call last\\)", "^\\s*file \".*\", line \\d+", "^\\s+at .+\\(.*:\\d+(:\\d+)?\\)", "^\\s*at .+:\\d+", "^\\d{4}-\\d\\d-\\d\\d[ t]\\d\\d:\\d\\d", "^\\s*[\\w.]*(error|exception)\\b[^\\n]*:", "^\\s*caused by:"]
+  },
+  "english_stopwords": ["the", "a", "an", "to", "in", "of", "and", "is", "it", "this", "that", "for", "with", "on", "as", "be", "we", "i", "you", "my", "are", "not", "do", "does", "how", "what", "why", "so", "when", "all", "me", "can", "if", "there", "from", "or", "at", "by", "one", "up", "out", "then", "also"],
+  "foreign_stopwords": ["de", "la", "el", "los", "las", "que", "por", "para", "con", "del", "una", "pero", "sin", "como", "más", "mas", "der", "das", "und", "ist", "nicht", "ein", "eine", "mit", "für", "fuer", "auf", "den", "dem", "zu", "ich", "wir", "bitte", "keine", "dass", "le", "les", "des", "du", "pas", "pour", "une", "et", "dans", "qui", "sur", "vous", "aux", "não", "os", "uma", "com", "il", "della", "che", "sono", "voor", "het", "niet", "een", "van"],
+  "skill_hints": {
+    "small": "small-task",
+    "unknown_cause": "debug-loop",
+    "several_steps": "scope-lock"
+  }
+}

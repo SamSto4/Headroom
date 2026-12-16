@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block loader %}{% include "_loader.html" %}{% endblock %}
+{% block main %}
+{#- Read new chats only now, after the loader has gone out; a failed read gives "no data yet". -#}
+{% set home = load_home() %}
+<style>.page-loader{display:none}</style>
+{#- A dashboard of five cards. The markup runs in the reading order:
+    the point | the score, usage limits | tokens, then Plan and write across both columns; phones
+    stack the cards in this same order, so Tab follows the screen. Each part
+    is read on its own, so a missing part shows "No data yet" on its card alone. -#}
+{% set w = home.week or {} %}
+{% set top = (home.most_missed or [none])|first %}
+{% set task = (home.latest or [none])|first %}
+{% set scored = home.status == "ok" %}
+{#- Nothing read at all yet: said once, on the first card. Never in the demo. -#}
+{% set nothing_read = not demo and (home.setup or {}).any_prompt is sameas false %}
+{#- These messages, in one place. -#}
+{% set say = {"nothing_read": "No data yet: 0 prompts read so far. Type a task in Claude Code, then open Home again.",
+              "last_scored": "Last scored: {} / 10, {}"} %}
+<h1 class="home-title">Home</h1>
+{% if home.paused %}
+<p class="home-note" id="paused-note">Collecting is paused, so nothing new is read. Turn it back on in <a href="/profile#kept-title">Profile</a>.</p>
+{% endif %}
+<div class="home-grid">
+  <a class="dash-card" data-card="point" href="/plan{% if top %}#step-{{ top.point }}{% endif %}">
+    <span class="stat-label">The point you miss most</span>
+    {% if top %}
+    <span class="stat-word">{{ top.label }}</span>
+    {% if top.meaning %}<span class="stat-note">{{ top.meaning }}</span>{% endif %}
+    <span class="stat-note">Missed in {{ top.missed }} of {{ home.tasks }} task{{ "" if home.tasks == 1 else "s" }}</span>
+    {% elif scored %}
+    <span class="stat-word">None</span>
+    <span class="stat-note">Every task met all seven points.</span>
+    {% elif nothing_read %}
+    <span class="stat-empty" data-empty>{{ say.nothing_read }}</span>
+    {% else %}
+    <span class="stat-empty" data-empty>No data yet. Type a few tasks in Claude Code, then open Home again.</span>
+    {% endif %}
+  </a>
+
+  <a class="dash-card" data-card="score" href="/profile">
+    <span class="stat-label">Latest prompt score</span>
+    {% if task and task.verdict == "Small task" %}
+    {#- A small task is not scored on the seven points: no number, only the verdict. -#}
+    <span class="stat-note">Small task, too small to score on the seven points</span>
+    {% if home.last_scored %}<span class="stat-note" data-last-scored>{{ say.last_scored.format(home.last_scored.score, home.last_scored.day) }}</span>{% endif %}
+    {% elif task %}
+    <span class="stat-value"><span data-score>{{ task.score }}</span><span class="stat-unit"> / 10</span></span>
+    <span class="stat-note">
+      {%- if task.missed %}{{ task.verdict }}, missed: {{ task.missed.title }}
+      {%- else %}{{ task.verdict }}, all seven points met{% endif -%}
+    </span>
+    {% else %}
+    <span class="stat-empty" data-empty>No data yet. Type a task in Claude Code and Headroom scores it out of 10.</span>
+    {% endif %}
+  </a>
+
+  {#- No limit hits and no reply at all this week means nothing to count yet, not "0 hits". -#}
+  {% set hits = w.limits.hits if w.limits else none %}
+  <a class="dash-card" data-card="limits" href="/analytics?tab=habits">
+    <span class="stat-label">Usage limits</span>
+    {% if hits is not none and (hits or w.tokens) %}
+    <span class="stat-value">{{ hits }}<span class="stat-unit"> limit hit{{ "" if hits == 1 else "s" }}</span></span>
+    <span class="stat-note">This week.
+      {%- if w.nudges and w.nudges.shown %} Nudges helped {{ w.nudges.accepted }} of {{ w.nudges.shown }} time{{ "" if w.nudges.shown == 1 else "s" }}.
+      {%- elif w.nudges %} No nudge shown yet.{% endif -%}
+    </span>
+    {% else %}
+    <span class="stat-empty" data-empty>No data yet. Use Claude Code this week; Headroom counts each usage limit reached.</span>
+    {% endif %}
+  </a>
+
+  {% set t = w.tokens %}
+  <a class="dash-card" data-card="tokens" href="/analytics?tab=tokens">
+    <span class="stat-label">Tokens this week</span>
+    {% if t %}
+    <span class="stat-value" title="{{ '{:,}'.format(t.total) }} tokens">{{ t.total_short }}</span>
+    {#- The words and the Green "good" mark both go by the rounded change. -#}
+    {% set pct = t.change_pct|round|int if t.change_pct is not none else none %}
+    <span class="stat-note{% if pct is not none and pct < 0 %} good{% endif %}">
+      {%- if pct is none %}No week before to compare with
+      {%- elif pct == 0 %}Same as last week
+      {%- else %}{{ pct|abs }}% {{ "fewer" if pct < 0 else "more" }} than last week{% endif -%}
+    </span>
+    {#- The week's line, the Analytics chart's days: one bar per day, new on cached, scaled to the
+        busiest day. The first is a part day (from the 7 x 24 hours' start), so the bars add up to
+        the total. -#}
+    {% set ns = namespace(peak=1) %}{% for d in t.days %}{% set ns.peak = [ns.peak, d.cached + d.new]|max %}{% endfor %}
+    <span class="spark" role="img" aria-label="Tokens per day, the last 7 days: {% for d in t.days %}{{ d.label }}{% if d.since %} from {{ d.since }}{% endif %} {{ short(d.cached + d.new) }}{{ ", " if not loop.last }}{% endfor %}">
+      {%- for d in t.days %}<span class="spark-day" title="{{ d.label }}{% if d.since %} from {{ d.since }}{% endif %}: {{ short(d.cached) }} cached, {{ short(d.new) }} new"><i class="spark-new" style="height: {{ (100 * d.new / ns.peak)|round(1) }}%"></i><i class="spark-cached" style="height: {{ (100 * d.cached / ns.peak)|round(1) }}%"></i></span>{% endfor -%}
+    </span>
+    {% if t.cached_share is not none %}
+    <span class="spark-key"><span><i class="spark-cached"></i>{{ t.cached_share }}% cached</span><span><i class="spark-new"></i>{{ 100 - t.cached_share }}% new</span></span>
+    {% endif %}
+    <span class="stat-note" data-scope>Last 7 days, each reply counted once</span>
+    {% else %}
+    <span class="stat-empty" data-empty>No data yet. Use Claude Code; Headroom adds up each day's tokens, cached and new.</span>
+    {% endif %}
+  </a>
+
+  <section class="dash-card dash-plan" data-card="plan" aria-labelledby="plan-card-title">
+    <div class="dash-plan-text">
+      <h2 id="plan-card-title" class="dash-plan-title">Plan and write</h2>
+      <p class="dash-plan-lead">Build the next prompt step by step.</p>
+    </div>
+    <a class="home-button" href="/plan">Plan and write a prompt</a>
+  </section>
+</div><!-- home-grid -->
+{% endblock %}

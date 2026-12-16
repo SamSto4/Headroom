@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Advisor{% endblock %}
+{% block main %}
+<section class="page-head">
+  <span class="label">Advisor</span>
+  <h1>Habits worth changing.</h1>
+  <p class="lead">Each card: one habit that wastes tokens or leaves out what Claude needs, and one thing to change.</p>
+</section>
+
+<section class="section stack" aria-labelledby="advice-title">
+  <h2 id="advice-title">Advice</h2>
+  {% if demo %}<p class="small muted demo-note" data-demo-note>{{ ai_note }} This advice comes from fixed templates over the made-up history.</p>{% endif %}
+  <p class="muted" id="advice-note" aria-live="polite">Reading Claude Code history…</p>
+  <div class="grid" id="advice" data-count="0"></div>
+  <div class="empty-state" id="advice-empty" data-empty hidden>
+    <h3>Nothing to advise yet</h3>
+    <p id="advice-empty-note"></p>
+  </div>
+</section>
+
+<script nonce="{{ csp_nonce }}">
+{% raw %}
+// A big count at a glance (fmt.short in headroom/advisor/fmt.py): 950, 12.4k, 110k, 1.2M. Halves
+// round up, as in Python: Math.round on whole tenths, never toFixed on a float (12.35 is 12.4k).
+function short(n) {
+  const units = [[1e9, "B"], [1e6, "M"], [1e3, "k"]];
+  n = Math.round(n);
+  const tenths = (size) => { const t = Math.round(n * 10 / size); return t % 10 === 0 ? String(t / 10) : (t / 10).toFixed(1); };
+  for (let i = 0; i < units.length; i++) {
+    const [size, unit] = units[i];
+    if (Math.abs(n) < size) continue;
+    const text = n / size >= 100 ? String(Math.round(n / size)) : tenths(size);
+    if (Number(text) >= 1000 && i > 0) return tenths(units[i - 1][0]) + units[i - 1][1];
+    return text + unit;
+  }
+  return String(n);
+}
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function show(body) {
+  const list = document.getElementById("advice");
+  const note = document.getElementById("advice-note");
+  const empty = document.getElementById("advice-empty");
+  list.replaceChildren();
+  const advice = Array.isArray(body.advice) ? body.advice : [];
+  list.dataset.count = String(advice.length);
+  if (!advice.length) {
+    note.hidden = true;
+    document.getElementById("advice-empty-note").textContent = body.note || "No data yet.";
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  note.hidden = false;
+  note.textContent = body.note || "";
+  advice.forEach((item) => {
+    const card = el("article", "card");
+    card.dataset.rule = item.rule_id;
+    // Headline and, when known, the tokens at stake with its caption as its label (none for a
+    // missed point, never "0"). It is a total, so it can differ from the per-chat number in the why.
+    const head = el("div", "adv-head");
+    head.appendChild(el("h3", "", item.headline));
+    if (typeof item.tokens_at_stake === "number" && item.tokens_at_stake > 0) {
+      const stake = el("span", "adv-stake");
+      stake.appendChild(el("span", "adv-stake-value", short(item.tokens_at_stake)));
+      stake.appendChild(el("span", "adv-stake-note", "re-read in total"));
+      head.appendChild(stake);
+    }
+    card.appendChild(head);
+    card.appendChild(el("p", "", item.why));
+    card.appendChild(el("p", "adv-step", "→ " + item.next_step));
+    list.appendChild(card);
+  });
+}
+fetch("/api/advisor")
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad"))))
+  .then((body) => (body.status === "no data" ? show({ advice: [], note: body.message }) : show(body)))
+  .catch(() => show({ advice: [], note: "Could not read the history. Run headroom advise." }));
+{% endraw %}
+</script>
+{% endblock %}

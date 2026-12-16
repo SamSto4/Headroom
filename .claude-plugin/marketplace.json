@@ -1,0 +1,12 @@
+{
+  "name": "headroom",
+  "description": "Headroom: token optimisation and better prompts for Claude Code.",
+  "owner": { "name": "Sammy Stokar and Yoshi Briones" },
+  "plugins": [
+    {
+      "name": "headroom",
+      "source": "./mod",
+      "description": "Headroom prompt coach: scores a build prompt on 7 points at Enter, holds a weak one once and shows what to add."
+    }
+  ]
+}

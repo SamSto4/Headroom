@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "headroom"
+version = "0.0.1"
+description = "Token optimization and better prompts for Claude Code: a mod plus a local dashboard."
+readme = "README.md"
+# 3.12 and 3.13 only: fastembed does not install on newer Pythons.
+requires-python = ">=3.12,<3.14"
+# Flask: the platform's one local web app (src/headroom/web/app.py), on 127.0.0.1 only.
+dependencies = ["flask>=3.0"]
+
+[project.optional-dependencies]
+# Meaning search over past prompts (memory/search.py): BGE-small through fastembed. Without it,
+# search uses keywords only. fastembed installs on Python 3.12 and 3.13.
+memory = ["fastembed>=0.9"]
+
+[project.scripts]
+headroom = "headroom.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/headroom"]
+
+# The Claude Code mod travels inside the package, so `headroom mod install` works
+# without a copy of the repository. So does `skills/`: the nudge catalog every ingest copies to
+# the data folder for the mod (src/headroom/memory/nudges.py), and the skill folders
+# `headroom skills install` copies to Claude Code.
+[tool.hatch.build.targets.wheel.force-include]
+".claude-plugin/marketplace.json" = "headroom/_marketplace/.claude-plugin/marketplace.json"
+"mod" = "headroom/_marketplace/mod"
+"skills" = "headroom/_skills"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

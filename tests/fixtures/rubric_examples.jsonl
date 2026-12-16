@@ -1,0 +1,105 @@
+{"id": "goal-good-1", "point": "goal", "tier": "good", "text": "I want to build a dashboard that tracks monthly expenses and visualizes spending trends.", "notes": "Labelled example: good for goal."}
+{"id": "goal-good-2", "point": "goal", "tier": "good", "text": "Help me identify and resolve the three biggest performance bottlenecks in my application.", "notes": "Labelled example: good for goal."}
+{"id": "goal-good-3", "point": "goal", "tier": "good", "text": "Create a low-volume workout routine focused on improving my bench press.", "notes": "Labelled example: good for goal."}
+{"id": "goal-good-4", "point": "goal", "tier": "good", "text": "Compare these two approaches and recommend the more efficient solution.", "notes": "Labelled example: good for goal."}
+{"id": "goal-good-5", "point": "goal", "tier": "good", "text": "Develop a system that categorizes my AI prompts and identifies areas for improvement.", "notes": "Labelled example: good for goal."}
+{"id": "goal-alright-1", "point": "goal", "tier": "alright", "text": "I want to create a dashboard for tracking finances.", "notes": "Labelled example: alright for goal."}
+{"id": "goal-alright-2", "point": "goal", "tier": "alright", "text": "Help me improve my application's performance.", "notes": "Labelled example: alright for goal."}
+{"id": "goal-alright-3", "point": "goal", "tier": "alright", "text": "Create a workout routine for strength.", "notes": "Labelled example: alright for goal."}
+{"id": "goal-alright-4", "point": "goal", "tier": "alright", "text": "Compare these two approaches.", "notes": "Labelled example: alright for goal."}
+{"id": "goal-alright-5", "point": "goal", "tier": "alright", "text": "Help me analyze my AI usage.", "notes": "Labelled example: alright for goal."}
+{"id": "goal-bad-1", "point": "goal", "tier": "bad", "text": "I want to make something cool.", "notes": "Labelled example: bad for goal."}
+{"id": "goal-bad-2", "point": "goal", "tier": "bad", "text": "Make my application better.", "notes": "Labelled example: bad for goal."}
+{"id": "goal-bad-3", "point": "goal", "tier": "bad", "text": "Help me with my fitness.", "notes": "Labelled example: bad for goal."}
+{"id": "goal-bad-4", "point": "goal", "tier": "bad", "text": "Do something useful with this information.", "notes": "Labelled example: bad for goal."}
+{"id": "goal-bad-5", "point": "goal", "tier": "bad", "text": "I want to improve things.", "notes": "Labelled example: bad for goal."}
+{"id": "where-good-1", "point": "where", "tier": "good", "text": "Make changes exclusively within `src/components/dashboard`.", "notes": "Labelled example: good for where."}
+{"id": "where-good-2", "point": "where", "tier": "good", "text": "Update the existing landing page without modifying other pages.", "notes": "Labelled example: good for where."}
+{"id": "where-good-3", "point": "where", "tier": "good", "text": "Use the existing authentication workflow in the backend.", "notes": "Labelled example: good for where."}
+{"id": "where-good-4", "point": "where", "tier": "good", "text": "Reference the attached spreadsheet when calculating the results.", "notes": "Labelled example: good for where."}
+{"id": "where-good-5", "point": "where", "tier": "good", "text": "Implement the new functionality within the existing React component.", "notes": "Labelled example: good for where."}
+{"id": "where-alright-1", "point": "where", "tier": "alright", "text": "Work within the frontend components.", "notes": "Labelled example: alright for where."}
+{"id": "where-alright-2", "point": "where", "tier": "alright", "text": "Make changes to the landing page.", "notes": "Labelled example: alright for where."}
+{"id": "where-alright-3", "point": "where", "tier": "alright", "text": "Use the existing backend.", "notes": "Labelled example: alright for where."}
+{"id": "where-alright-4", "point": "where", "tier": "alright", "text": "Look at the attached spreadsheet.", "notes": "Labelled example: alright for where."}
+{"id": "where-alright-5", "point": "where", "tier": "alright", "text": "Add the functionality to the React application.", "notes": "Labelled example: alright for where."}
+{"id": "where-bad-1", "point": "where", "tier": "bad", "text": "Work somewhere in the project.", "notes": "Labelled example: bad for where."}
+{"id": "where-bad-2", "point": "where", "tier": "bad", "text": "Change whatever files you need.", "notes": "Labelled example: bad for where."}
+{"id": "where-bad-3", "point": "where", "tier": "bad", "text": "Use the relevant code.", "notes": "Labelled example: bad for where."}
+{"id": "where-bad-4", "point": "where", "tier": "bad", "text": "Look around and figure it out.", "notes": "Labelled example: bad for where."}
+{"id": "where-bad-5", "point": "where", "tier": "bad", "text": "Put it wherever you think it belongs.", "notes": "Labelled example: bad for where."}
+{"id": "context-good-1", "point": "context", "tier": "good", "text": "The application currently uses Next.js and Tailwind CSS, and authentication has already been implemented.", "notes": "Labelled example: good for context."}
+{"id": "context-good-2", "point": "context", "tier": "good", "text": "The intended audience is beginners with no programming experience.", "notes": "Labelled example: good for context."}
+{"id": "context-good-3", "point": "context", "tier": "good", "text": "I've already attempted to optimize the database, but query performance remains slow.", "notes": "Labelled example: good for context."}
+{"id": "context-good-4", "point": "context", "tier": "good", "text": "This project is designed to help users understand and improve their AI usage.", "notes": "Labelled example: good for context."}
+{"id": "context-good-5", "point": "context", "tier": "good", "text": "The current implementation struggles with large datasets, particularly when generating reports.", "notes": "Labelled example: good for context."}
+{"id": "context-alright-1", "point": "context", "tier": "alright", "text": "The application is built using Next.js.", "notes": "Labelled example: alright for context."}
+{"id": "context-alright-2", "point": "context", "tier": "alright", "text": "This project is intended for beginners.", "notes": "Labelled example: alright for context."}
+{"id": "context-alright-3", "point": "context", "tier": "alright", "text": "I've already tried optimizing the database.", "notes": "Labelled example: alright for context."}
+{"id": "context-alright-4", "point": "context", "tier": "alright", "text": "The project focuses on AI usage.", "notes": "Labelled example: alright for context."}
+{"id": "context-alright-5", "point": "context", "tier": "alright", "text": "The application has some performance issues.", "notes": "Labelled example: alright for context."}
+{"id": "context-bad-1", "point": "context", "tier": "bad", "text": "This is for a project I'm working on.", "notes": "Labelled example: bad for context."}
+{"id": "context-bad-2", "point": "context", "tier": "bad", "text": "Just use the information you have.", "notes": "Labelled example: bad for context."}
+{"id": "context-bad-3", "point": "context", "tier": "bad", "text": "It's supposed to be easy to use.", "notes": "Labelled example: bad for context."}
+{"id": "context-bad-4", "point": "context", "tier": "bad", "text": "I have some code already.", "notes": "Labelled example: bad for context."}
+{"id": "context-bad-5", "point": "context", "tier": "bad", "text": "Make sure you understand everything.", "notes": "Labelled example: bad for context."}
+{"id": "done-good-1", "point": "done", "tier": "good", "text": "The dashboard should display three interactive charts, a monthly spending summary, and responsive layouts for desktop and mobile.", "notes": "Labelled example: good for done."}
+{"id": "done-good-2", "point": "done", "tier": "good", "text": "The implementation is complete when all tests pass and existing functionality remains intact.", "notes": "Labelled example: good for done."}
+{"id": "done-good-3", "point": "done", "tier": "good", "text": "Deliver the research as a structured report containing sources, comparisons, and recommendations.", "notes": "Labelled example: good for done."}
+{"id": "done-good-4", "point": "done", "tier": "good", "text": "The final component should allow users to filter results by date and category.", "notes": "Labelled example: good for done."}
+{"id": "done-good-5", "point": "done", "tier": "good", "text": "Ensure the final design follows the provided reference, including its typography, spacing, and layout.", "notes": "Labelled example: good for done."}
+{"id": "done-alright-1", "point": "done", "tier": "alright", "text": "The dashboard should display spending information and charts.", "notes": "Labelled example: alright for done."}
+{"id": "done-alright-2", "point": "done", "tier": "alright", "text": "Make sure the implementation works correctly.", "notes": "Labelled example: alright for done."}
+{"id": "done-alright-3", "point": "done", "tier": "alright", "text": "Give me a report summarizing the research.", "notes": "Labelled example: alright for done."}
+{"id": "done-alright-4", "point": "done", "tier": "alright", "text": "Add filters to the component.", "notes": "Labelled example: alright for done."}
+{"id": "done-alright-5", "point": "done", "tier": "alright", "text": "Make the design similar to the reference.", "notes": "Labelled example: alright for done."}
+{"id": "done-bad-1", "point": "done", "tier": "bad", "text": "Make it look good.", "notes": "Labelled example: bad for done."}
+{"id": "done-bad-2", "point": "done", "tier": "bad", "text": "Finish everything perfectly.", "notes": "Labelled example: bad for done."}
+{"id": "done-bad-3", "point": "done", "tier": "bad", "text": "Give me the best possible result.", "notes": "Labelled example: bad for done."}
+{"id": "done-bad-4", "point": "done", "tier": "bad", "text": "Make sure it works.", "notes": "Labelled example: bad for done."}
+{"id": "done-bad-5", "point": "done", "tier": "bad", "text": "Do whatever is necessary to complete it.", "notes": "Labelled example: bad for done."}
+{"id": "example-good-1", "point": "example", "tier": "good", "text": "Use this website as a reference for typography and spacing, but maintain our existing color palette.", "notes": "Labelled example: good for example."}
+{"id": "example-good-2", "point": "example", "tier": "good", "text": "Replicate the functionality of this example, not its visual design.", "notes": "Labelled example: good for example."}
+{"id": "example-good-3", "point": "example", "tier": "good", "text": "Use the attached document as a template for formatting and section structure.", "notes": "Labelled example: good for example."}
+{"id": "example-good-4", "point": "example", "tier": "good", "text": "Follow the layout of the reference image while adapting the content to our project.", "notes": "Labelled example: good for example."}
+{"id": "example-good-5", "point": "example", "tier": "good", "text": "Compare your output against the provided example and identify any structural differences.", "notes": "Labelled example: good for example."}
+{"id": "example-alright-1", "point": "example", "tier": "alright", "text": "Use this website as inspiration for the design.", "notes": "Labelled example: alright for example."}
+{"id": "example-alright-2", "point": "example", "tier": "alright", "text": "Make something similar to the attached example.", "notes": "Labelled example: alright for example."}
+{"id": "example-alright-3", "point": "example", "tier": "alright", "text": "Follow the formatting of this document.", "notes": "Labelled example: alright for example."}
+{"id": "example-alright-4", "point": "example", "tier": "alright", "text": "Use the image as a design reference.", "notes": "Labelled example: alright for example."}
+{"id": "example-alright-5", "point": "example", "tier": "alright", "text": "Try to recreate the example.", "notes": "Labelled example: alright for example."}
+{"id": "example-bad-1", "point": "example", "tier": "bad", "text": "Make it like Apple.", "notes": "Labelled example: bad for example."}
+{"id": "example-bad-2", "point": "example", "tier": "bad", "text": "Make it look professional.", "notes": "Labelled example: bad for example."}
+{"id": "example-bad-3", "point": "example", "tier": "bad", "text": "Use something similar.", "notes": "Labelled example: bad for example."}
+{"id": "example-bad-4", "point": "example", "tier": "bad", "text": "Just copy the general idea.", "notes": "Labelled example: bad for example."}
+{"id": "example-bad-5", "point": "example", "tier": "bad", "text": "Make it look like something I've seen before.", "notes": "Labelled example: bad for example."}
+{"id": "constraints-good-1", "point": "constraints", "tier": "good", "text": "Do not introduce additional dependencies unless absolutely necessary.", "notes": "Labelled example: good for constraints."}
+{"id": "constraints-good-2", "point": "constraints", "tier": "good", "text": "Maintain compatibility with the existing API and do not modify authentication functionality.", "notes": "Labelled example: good for constraints."}
+{"id": "constraints-good-3", "point": "constraints", "tier": "good", "text": "Keep the implementation under 200 lines where practical without sacrificing readability.", "notes": "Labelled example: good for constraints."}
+{"id": "constraints-good-4", "point": "constraints", "tier": "good", "text": "Prioritize performance over visual complexity.", "notes": "Labelled example: good for constraints."}
+{"id": "constraints-good-5", "point": "constraints", "tier": "good", "text": "Only use information from the provided documents when generating the report.", "notes": "Labelled example: good for constraints."}
+{"id": "constraints-alright-1", "point": "constraints", "tier": "alright", "text": "Try to avoid adding unnecessary dependencies.", "notes": "Labelled example: alright for constraints."}
+{"id": "constraints-alright-2", "point": "constraints", "tier": "alright", "text": "Keep the existing functionality where possible.", "notes": "Labelled example: alright for constraints."}
+{"id": "constraints-alright-3", "point": "constraints", "tier": "alright", "text": "Keep the code relatively short.", "notes": "Labelled example: alright for constraints."}
+{"id": "constraints-alright-4", "point": "constraints", "tier": "alright", "text": "Make sure performance is considered.", "notes": "Labelled example: alright for constraints."}
+{"id": "constraints-alright-5", "point": "constraints", "tier": "alright", "text": "Mainly use the provided documents.", "notes": "Labelled example: alright for constraints."}
+{"id": "constraints-bad-1", "point": "constraints", "tier": "bad", "text": "Don't make mistakes.", "notes": "Labelled example: bad for constraints."}
+{"id": "constraints-bad-2", "point": "constraints", "tier": "bad", "text": "Don't change too much.", "notes": "Labelled example: bad for constraints."}
+{"id": "constraints-bad-3", "point": "constraints", "tier": "bad", "text": "Keep it simple.", "notes": "Labelled example: bad for constraints."}
+{"id": "constraints-bad-4", "point": "constraints", "tier": "bad", "text": "Make sure everything is perfect.", "notes": "Labelled example: bad for constraints."}
+{"id": "constraints-bad-5", "point": "constraints", "tier": "bad", "text": "Don't do anything unnecessary.", "notes": "Labelled example: bad for constraints."}
+{"id": "plan-good-1", "point": "plan", "tier": "good", "text": "First, analyze the existing architecture. Then identify the necessary changes, implement them, and run tests before finishing.", "notes": "Labelled example: good for plan."}
+{"id": "plan-good-2", "point": "plan", "tier": "good", "text": "Break the implementation into three stages: research, development, and testing. Verify each stage before proceeding.", "notes": "Labelled example: good for plan."}
+{"id": "plan-good-3", "point": "plan", "tier": "good", "text": "Before making changes, identify potential conflicts with existing functionality.", "notes": "Labelled example: good for plan."}
+{"id": "plan-good-4", "point": "plan", "tier": "good", "text": "Start by reviewing the available data, then identify trends and summarize the findings.", "notes": "Labelled example: good for plan."}
+{"id": "plan-good-5", "point": "plan", "tier": "good", "text": "If you encounter an unexpected dependency, explain the issue and propose an alternative before changing the architecture.", "notes": "Labelled example: good for plan."}
+{"id": "plan-alright-1", "point": "plan", "tier": "alright", "text": "Review the existing code before making changes.", "notes": "Labelled example: alright for plan."}
+{"id": "plan-alright-2", "point": "plan", "tier": "alright", "text": "Create a plan and test the implementation afterward.", "notes": "Labelled example: alright for plan."}
+{"id": "plan-alright-3", "point": "plan", "tier": "alright", "text": "Identify potential issues before proceeding.", "notes": "Labelled example: alright for plan."}
+{"id": "plan-alright-4", "point": "plan", "tier": "alright", "text": "Review the data and summarize the findings.", "notes": "Labelled example: alright for plan."}
+{"id": "plan-alright-5", "point": "plan", "tier": "alright", "text": "Explain any major problems you encounter.", "notes": "Labelled example: alright for plan."}
+{"id": "plan-bad-1", "point": "plan", "tier": "bad", "text": "Just figure it out.", "notes": "Labelled example: bad for plan."}
+{"id": "plan-bad-2", "point": "plan", "tier": "bad", "text": "Do whatever you think is best.", "notes": "Labelled example: bad for plan."}
+{"id": "plan-bad-3", "point": "plan", "tier": "bad", "text": "Work as quickly as possible.", "notes": "Labelled example: bad for plan."}
+{"id": "plan-bad-4", "point": "plan", "tier": "bad", "text": "Make a plan and get it done.", "notes": "Labelled example: bad for plan."}
+{"id": "plan-bad-5", "point": "plan", "tier": "bad", "text": "Handle everything yourself.", "notes": "Labelled example: bad for plan."}

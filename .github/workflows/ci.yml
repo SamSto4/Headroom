@@ -1,0 +1,98 @@
+# Tests every change on macOS, Windows and Ubuntu.
+# Python is 3.13, the version the installers force; 3.12 is also supported.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+        python: ["3.13"]
+        include:
+          - os: windows-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      # bun runs the mod's TypeScript for the tests that check Python and the mod give the
+      # same scores (tests/test_rubric_engine.py, tests/test_path_rule_fuzz.py); without it
+      # they skip, and drift between the two scorers would go unnoticed.
+      - uses: oven-sh/setup-bun@v2
+      - name: Run the tests
+        run: uv run --python ${{ matrix.python }} --with pytest --with-editable . pytest -q
+      - name: SQLite has FTS5 (keyword search needs it)
+        run: >
+          uv run --python ${{ matrix.python }} --no-project python -c
+          "import sqlite3; c = sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(x)'); print('FTS5 ok, SQLite', sqlite3.sqlite_version)"
+
+  # The mod's own tests.
+  # `claude plugin test` runs them in Claude Code's mod runtime; it needs no sign-in.
+  mod:
+    name: mod tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    env:
+      DISABLE_AUTOUPDATER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Claude Code (macOS, Ubuntu)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install Claude Code (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          irm https://claude.ai/install.ps1 | iex
+          "$env:USERPROFILE\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Run the mod tests
+        shell: bash
+        working-directory: mod
+        run: |
+          claude --version
+          claude plugin test .
+      - name: Validate the mod manifest
+        shell: bash
+        run: claude plugin validate mod
+
+  install:
+    name: installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.sh from this checkout
+        if: runner.os == 'macOS'
+        env:
+          HEADROOM_SOURCE: ${{ github.workspace }}
+        run: sh install.sh
+      - name: install.ps1 from this checkout
+        if: runner.os == 'Windows'
+        env:
+          HEADROOM_SOURCE: ${{ github.workspace }}
+        shell: powershell
+        run: ./install.ps1
+      - name: The installed command runs
+        shell: bash
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          headroom --version
+          headroom where

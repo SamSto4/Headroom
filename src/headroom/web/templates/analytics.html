@@ -1,0 +1,623 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block main %}
+{#- A Vercel/Plausible-style analytics screen: the title and tabs;
+    a range pill on the left and a filter button on the right; a row of metric toggles; one wide
+    chart of the toggled metrics over time; the tab's cards in two columns under it. The toggles,
+    chart and cards are drawn by the script below; unbuilt components are never shown. -#}
+<div class="an">
+  <div class="an-head">
+    <h1 id="title">Analytics</h1>
+  </div>
+  <nav id="tabs" class="an-tabs" aria-label="Analytics">
+    {%- for key, label in tabs %}
+    <a href="?tab={{ key }}" data-tab="{{ key }}"{% if key == tab %} aria-current="page"{% endif %}>{{ label }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="an-bar">
+    <div class="an-range">
+      <button type="button" id="range-pill" class="an-pill" aria-expanded="false" aria-controls="range">
+        <span id="range-label">{{ ranges[default_period] }}</span>
+        <svg class="an-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6l3-3 3 3M5 10l3 3 3-3"/></svg>
+      </button>
+      <div id="range" class="range an-pop" role="group" aria-label="Timeframe" hidden>
+        {%- for key, (days, label) in periods.items() %}
+        <button type="button" data-period="{{ key }}" aria-pressed="{{ 'true' if key == default_period else 'false' }}" title="{{ label }}">{{ ranges[key] }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+    <div id="filter-chips" class="an-chips"></div>
+    <div class="an-filter">
+      <button type="button" id="filter-button" class="an-icon-button" aria-expanded="false" aria-controls="filter-pop" aria-label="Filter by project or model">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M4.5 8h7M7 12.5h2"/></svg>
+      </button>
+      <div id="filter-pop" class="an-pop an-filter-pop" hidden>
+        <div class="an-kinds" role="group" aria-label="Filter by">
+          <button type="button" data-kind="project" aria-pressed="false">Project</button>
+          <button type="button" data-kind="model" aria-pressed="false">Model</button>
+        </div>
+        <label class="visually-hidden" for="filter-search">Search the names</label>
+        <input id="filter-search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false">
+        <ul id="filter-list" class="an-options"></ul>
+      </div>
+    </div>
+  </div>
+  <div id="tiles" class="an-metrics" role="group" aria-label="Metrics in the chart"></div>
+  <section id="big" class="an-chart-area" aria-labelledby="big-title">
+    <h2 id="big-title" class="visually-hidden">Analytics</h2>
+    <p id="big-when" class="an-note" aria-live="polite"></p>
+    <p id="big-about" class="an-note"></p>
+    <div id="view"><p class="an-note">Reading Claude Code history…</p></div>
+    <div id="notes" class="an-notes"></div>
+  </section>
+  <div id="small" class="an-cards"></div>
+</div>
+<div id="tip" aria-hidden="true"></div>
+<script type="application/json" id="analytics-tabs" nonce="{{ csp_nonce }}">{{ page|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">{% raw %}
+{
+// Shared helpers for every component file (web/components/<id>.js): text, numbers, and the parts
+// each card draws with. Colours come in from the card as design-system tokens (--data-1 ...).
+// A component registers {metrics(d), note(d), cards: [{heading, views: [{view, render(el, d)}]}]}:
+// its metrics go in the toggle row and the chart, its cards under the chart.
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(n);
+const H = window.Headroom = {
+  components: {},
+  esc,
+  fmt,
+  pct: (a, b) => b ? Math.round(100 * a / b) + "%" : "0%",
+  date: (s) => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }),  // "4 Dec"
+  plural: (n, word, many) => `${n} ${n === 1 ? word : many || word + "s"}`,
+  // "No data yet": a card or a chart whose field is empty.
+  none: (text) => `<p class="an-none">${esc(text || "No data yet")}</p>`,
+  // Nothing to show: what is missing, and how to get some.
+  empty: (head, how) => `<div class="an-empty"><h3>${esc(head)}</h3><p class="an-note">${esc(how)}</p></div>`,
+  // The card of a socket: a component registered before it is built (never shown on the page).
+  notBuilt(el, d) {
+    el.innerHTML = H.empty("Not built yet", d.message || "Not built yet.");
+    return d.timeframe ? d.timeframe.label : "";
+  },
+  // A key for a chart: [{name, color}].
+  key: (items) => `<p class="an-key">${items.map((k) => `<span><i class="an-dot" style="background:${k.color}"></i>${esc(k.name)}</span>`).join("")}</p>`,
+  // Rows of horizontal bars on Sunken tracks, scaled to the largest row (or to `scale`, say 100 for
+  // percentages). rows: [{name, shown, parts: [{value, color}], note}]; the hover tip is the name and `shown`.
+  bars(rows, scale) {
+    const total = (r) => r.parts.reduce((a, p) => a + (p.value || 0), 0);
+    const top = scale || Math.max(1, ...rows.map(total));
+    return `<ul class="an-bars">${rows.map((r) => `<li data-tip="${esc(r.name)}|${esc(r.shown)}">
+      <div class="an-bar-top"><span class="an-bar-name">${esc(r.name)}</span><span class="an-bar-value">${esc(r.shown)}</span></div>
+      <div class="an-track">${r.parts.map((p) => p.value ? `<i style="width:${Math.max(0.5, 100 * p.value / top)}%;background:${p.color}"></i>` : "").join("")}</div>
+      ${r.note ? `<p class="an-note">${esc(r.note)}</p>` : ""}</li>`).join("")}</ul>`;
+  },
+  // A list: each label on a soft Sunken bar as wide as its share, the count on the
+  // right; on a tab opened the bars reveal from the left, one after another (--i, the eleventh on
+  // together). rows: [{name, value, shown, note}].
+  list(rows) {
+    const all = rows.reduce((a, r) => a + Math.max(0, r.value || 0), 0) || 1;
+    return `<ul class="an-list">${rows.map((r, i) => `<li style="--i:${Math.min(i, 10)}"><span class="an-list-bar" style="width:${(100 * Math.max(0, r.value || 0) / all).toFixed(1)}%"></span>
+      <span class="an-list-name">${esc(r.name)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</span><span class="an-list-count">${esc(r.shown)}</span></li>`).join("")}</ul>`;
+  },
+  // One bar split into shares of a whole, with a key: [{name, value, color, shown}].
+  split(parts) {
+    const all = parts.reduce((a, p) => a + (p.value || 0), 0);
+    if (!all) return H.none();
+    return `<div class="an-track an-split">${parts.map((p) => p.value ? `<i data-tip="${esc(p.name)}|${esc(p.shown)}" style="width:${100 * p.value / all}%;background:${p.color}"></i>` : "").join("")}</div>
+      <ul class="an-legend">${parts.map((p) => `<li><span><i class="an-dot" style="background:${p.color}"></i>${esc(p.name)}</span><span class="an-bar-value">${esc(p.shown)}</span></li>`).join("")}</ul>`;
+  },
+  // One number in a card, with what it means.
+  figure: (value, note) => `<p class="an-figure">${esc(value)}</p>${note ? `<p class="an-note">${esc(note)}</p>` : ""}`,
+  // The dates a series covers: "4 Dec – 10 Dec", or the day for an hourly one.
+  span(keys, hourly) {
+    if (!keys.length) return "";
+    const day = (t) => H.date(t.slice(0, 10));
+    if (hourly) return `${day(keys[0])}, hour by hour`;
+    return keys.length === 1 ? day(keys[0]) : `${day(keys[0])} – ${day(keys[keys.length - 1])}`;
+  },
+  // The change badge's text and tint: {text, tone: "up" | "down" | "flat"}, or null with no period before.
+  change(pct) {
+    if (pct == null) return null;
+    const n = Math.round(pct);
+    return { text: `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n)}%`, tone: n > 0 ? "up" : n < 0 ? "down" : "flat" };
+  },
+  // The chart: the toggled metrics over time, wide and edge to edge, as
+  // smooth lines (a monotone cubic, so a curve never overshoots its points). The first is Blue with
+  // a faint fill fading beneath it; the others Graphite or Stone, lighter and dashed. No gridlines,
+  // no axis: the start date bottom left, the end date bottom right in a Sunken pill. A thin guide
+  // rests on the latest point; hovering, touching or focusing it moves the guide and shows a small
+  // Raised tooltip with the time and each metric's value; arrow keys, Home and End move between
+  // points. Metrics in the same unit share a scale, so Cached never draws above Tokens; other units
+  // get their own. A lone point between gaps is a dot. metrics: [{label, series, unit, format, gap}]
+  // (gap: what a missing day is; 0 for counts, null for a median). Its size watcher is kept in
+  // `watchers` and stopped when the page is redrawn.
+  // Motion ("Spotlight"): `enter` is "open" (a tab opened: the Blue line draws in
+  // over 700ms) or "change" (range, filter or a metric toggle: 300ms), else "none". Only the first
+  // draw that renders animates; a redraw from the size watcher never does. Hovering, touching or
+  // the arrow keys spotlight the point: every line dims but a window around it, a tenth of the
+  // chart wide, where a lit twin of each line and lone point shows through a clipPath.
+  watchers: [],
+  charts: 0,
+  // An enter class comes off once the last animation under `el` ends or is cancelled (at once if
+  // none runs, as under reduced motion), so a later redraw draws still.
+  settling: new WeakMap(),  // el -> what takes its enter class and listeners off
+  settle(el, cls) {
+    H.still(el);
+    const running = () => el.getAnimations && el.getAnimations({ subtree: true }).some((a) => a.animationName && a.playState === "running");
+    const done = () => { if (!running()) H.still(el); };
+    H.settling.set(el, () => {
+      el.classList.remove(cls);
+      el.removeEventListener("animationend", done);
+      el.removeEventListener("animationcancel", done);
+    });
+    el.classList.add(cls);
+    el.addEventListener("animationend", done);
+    el.addEventListener("animationcancel", done);
+    done();
+  },
+  // Draw still from now on: the enter class off at once (a resize, a render that isn't an open).
+  still(el) {
+    const off = H.settling.get(el);
+    if (off) { H.settling.delete(el); off(); }
+    el.classList.remove("an-enter-open", "an-enter-change");
+  },
+  chart(el, metrics, enter = "none") {
+    const keys = [...new Set(metrics.flatMap((m) => ((m.series && m.series.points) || []).map((p) => p.t)))].sort();
+    if (!keys.length) { el.insertAdjacentHTML("beforeend", H.none()); return; }
+    const hourly = metrics.some((m) => m.series && m.series.unit === "hour");
+    const rows = metrics.map((m) => {
+      const by = new Map(((m.series && m.series.points) || []).map((p) => [p.t, p.value]));
+      const gap = m.gap === undefined ? 0 : m.gap;
+      return keys.map((k) => by.has(k) ? by.get(k) : gap);
+    });
+    const top = {};
+    metrics.forEach((m, i) => rows[i].forEach((v) => { if (v != null) top[m.unit] = Math.max(top[m.unit] || 0, v); }));
+    const at = (t) => hourly ? new Date(t) : new Date(t + "T12:00:00");
+    const tick = (t) => hourly ? t.slice(11, 16) : H.date(t);
+    const when = (t) => hourly
+      ? at(t).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+      : at(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const show = (m, v) => v == null ? "No data" : (m.format || ((x) => x.toLocaleString("en-GB")))(v);
+    // The text alternative: each metric's points up to a month, else its highest and lowest.
+    const said = metrics.map((m, i) => {
+      const known = keys.map((k, j) => [k, rows[i][j]]).filter(([, v]) => v != null);
+      if (keys.length <= 31) return `${m.label}: ${keys.map((k, j) => `${tick(k)} ${show(m, rows[i][j])}`).join(", ")}`;
+      if (!known.length) return `${m.label}: no data`;
+      const hi = known.reduce((a, b) => b[1] > a[1] ? b : a), lo = known.reduce((a, b) => b[1] < a[1] ? b : a);
+      return `${m.label}: highest ${show(m, hi[1])} on ${tick(hi[0])}, lowest ${show(m, lo[1])} on ${tick(lo[0])}`;
+    }).join(". ");
+    const fade = `an-fade-${++H.charts}`;
+    const clip = `an-clip-${H.charts}`;
+    const first = hourly ? `${H.date(keys[0].slice(0, 10))}, ${tick(keys[0])}` : H.date(keys[0]);
+    const last = hourly ? tick(keys[keys.length - 1]) : H.date(keys[keys.length - 1]);
+    el.insertAdjacentHTML("beforeend", `<div class="an-chart"><div class="an-plot"><svg tabindex="0" role="group"></svg><div class="an-line-tip" role="status"></div></div>
+      <div class="an-dates"><span>${esc(first)}</span><span class="an-end">${esc(last)}</span></div></div>`);
+    const box = el.lastElementChild.firstElementChild, svg = box.firstElementChild, tip = box.lastElementChild;
+    svg.setAttribute("aria-label", `${metrics.map((m) => m.label).join(", ")} per ${hourly ? "hour" : "day"}, ${H.span(keys, hourly)}. ${said}. Use the arrow keys to read each point.`);
+    const monotone = (P) => {  // Fritsch-Carlson: a smooth curve through the points that never overshoots
+      const n = P.length, dx = [], m = [], t = [];
+      for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+      t[0] = m[0]; t[n - 1] = m[n - 2];
+      for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+      for (let i = 0; i < n - 1; i++) {
+        if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+        const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+        if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+      }
+      const f = (v) => v.toFixed(1);
+      let d = `M${f(P[0][0])} ${f(P[0][1])}`;
+      for (let i = 0; i < n - 1; i++) {
+        const h = dx[i] / 3;
+        d += `C${f(P[i][0] + h)} ${f(P[i][1] + h * t[i])} ${f(P[i + 1][0] - h)} ${f(P[i + 1][1] - h * t[i + 1])} ${f(P[i + 1][0])} ${f(P[i + 1][1])}`;
+      }
+      return d;
+    };
+    let xs = [], ys = [], picked = -1, base = 0, drawnW = 0, drawnH = 0;
+    let entering = enter === "open" || enter === "change" ? enter : "";
+    const draw = () => {
+      const W = svg.clientWidth, Hh = svg.clientHeight, X = 6, T = 12, B = 4;
+      if (W < 120 || Hh < 80) return;  // not laid out yet
+      if (W === drawnW && Hh === drawnH) return;  // the watcher's first call, or no change in size
+      drawnW = W; drawnH = Hh;
+      if (!entering) H.still(svg);  // a resize redraws at once
+      base = Hh - B;
+      xs = keys.map((_, i) => keys.length === 1 ? W / 2 : X + i * (W - 2 * X) / (keys.length - 1));
+      ys = metrics.map((m, i) => rows[i].map((v) => v == null ? null : T + (Hh - T - B) * (1 - v / (top[m.unit] || 1))));
+      let out = `<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="an-fade-top"/><stop offset="1" class="an-fade-bottom"/></linearGradient>`
+        + `<clipPath id="${clip}"><rect class="an-window" x="0" y="-20" width="0" height="${Hh + 40}"/></clipPath></defs>`;
+      let lit = "";  // the twins go on top of every line
+      for (let i = metrics.length - 1; i >= 0; i--) {  // the first metric is drawn last, on top
+        let run = [];
+        const all = [];
+        ys[i].forEach((y, j) => { if (y == null) { if (run.length) all.push(run); run = []; } else run.push([xs[j], y]); });
+        if (run.length) all.push(run);
+        all.forEach((r) => {
+          if (r.length === 1) {
+            const at = `cx="${r[0][0]}" cy="${r[0][1]}" r="3"`;
+            out += `<circle class="an-pt an-s${i}" ${at}/>`;
+            lit += `<circle class="an-pt an-s${i} an-lit" clip-path="url(#${clip})" ${at}/>`;
+            return;
+          }
+          const d = monotone(r);
+          if (i === 0) out += `<path class="an-area" fill="url(#${fade})" d="${d}L${r[r.length - 1][0].toFixed(1)} ${base}L${r[0][0].toFixed(1)} ${base}Z"/>`;
+          out += `<path class="an-curve an-s${i}" d="${d}"/>`;
+          lit += `<path class="an-curve an-s${i} an-lit" clip-path="url(#${clip})" d="${d}"/>`;
+        });
+      }
+      out += lit + `<line class="an-guide" x1="0" x2="0" y1="${T - 8}" y2="${base}"/>`
+        + metrics.map((_, i) => `<circle class="an-hot an-s${i}" cx="0" cy="0" r="4"/>`).join("");
+      svg.innerHTML = out;
+      if (entering) {  // the line draws in from its length (a hair over, so no round cap shows at the start)
+        svg.querySelectorAll(".an-curve").forEach((p) => p.style.setProperty("--len", (p.getTotalLength() + 1).toFixed(1)));
+        H.settle(svg, `an-enter-${entering}`);
+        entering = "";
+      }
+      mark(picked >= 0 ? picked : keys.length - 1, picked >= 0);
+    };
+    function mark(j, open) {
+      if (!xs.length) return;
+      j = Math.max(0, Math.min(keys.length - 1, j));
+      const gx = xs[j];
+      const guide = svg.querySelector(".an-guide");
+      guide.setAttribute("x1", gx); guide.setAttribute("x2", gx);
+      svg.querySelectorAll(".an-hot").forEach((c, i) => {
+        const y = ys[i][j];
+        c.classList.toggle("on", y != null);
+        if (y != null) { c.setAttribute("cx", gx); c.setAttribute("cy", y); }
+      });
+      if (!open) { svg.classList.remove("an-spot"); picked = -1; tip.classList.remove("on"); return; }
+      const win = svg.querySelector(".an-window"), w = Math.max(40, drawnW / 10);
+      win.setAttribute("x", gx - w / 2); win.setAttribute("width", w);
+      svg.classList.add("an-spot");
+      picked = j;
+      tip.innerHTML = `<b>${esc(when(keys[j]))}</b>` + metrics.map((m, i) => `<span><span><i class="an-dot an-s${i}"></i>${esc(m.label)}</span><span class="an-line-value">${esc(show(m, rows[i][j]))}</span></span>`).join("");
+      tip.classList.add("on");
+      const left = gx + 14 + tip.offsetWidth > box.clientWidth ? gx - 14 - tip.offsetWidth : gx + 14;
+      tip.style.left = `${Math.max(0, left)}px`;
+      tip.style.top = "0px";
+    }
+    // Back to the latest point when the pointer leaves (even after a click focused the chart) or focus
+    // goes; a finger lifting keeps its tooltip until the next touch or tap elsewhere.
+    const rest = (e) => { if (!(e && e.pointerType === "touch")) mark(keys.length - 1, false); };
+    const nearest = (e) => {
+      const r = svg.getBoundingClientRect(), px = e.clientX - r.left;
+      let best = 0;
+      xs.forEach((xx, i) => { if (Math.abs(xx - px) < Math.abs(xs[best] - px)) best = i; });
+      if (best !== picked) mark(best, true);  // the tooltip is a status region: rewrite it only for a new point
+    };
+    svg.addEventListener("pointermove", nearest);
+    svg.addEventListener("pointerdown", nearest);
+    svg.addEventListener("pointerleave", rest);
+    svg.addEventListener("focus", () => { if (picked < 0) mark(keys.length - 1, true); });
+    svg.addEventListener("blur", rest);
+    svg.addEventListener("keydown", (e) => {
+      const from = picked < 0 ? keys.length - 1 : picked;
+      const to = { ArrowLeft: from - 1, ArrowRight: from + 1, Home: 0, End: keys.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      mark(to, true);
+    });
+    draw();  // now, if laid out; then whenever the chart changes size
+    const watch = new ResizeObserver(() => draw());
+    watch.observe(box);
+    H.watchers.push(watch);
+  },
+};
+const $ = (id) => document.getElementById(id);
+const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const loadScript = (id) => new Promise((ok, fail) => {
+  if (H.components[id]) return ok();
+  const s = document.createElement("script");
+  s.src = `/components/${encodeURIComponent(id)}.js`; s.onload = ok; s.onerror = fail;
+  document.body.append(s);
+});
+const page = JSON.parse($("analytics-tabs").textContent);
+const failed = `<p class="an-note">Couldn't read the history. Run <code>headroom analytics</code> again.</p>`;
+const TAB_NAMES = { overview: "Key numbers over time", tokens: "Token usage over time", prompts: "Prompts over time", habits: "Habits over time" };
+const KINDS = { project: "Project", model: "Model" };
+
+// Popovers (the range pill's list and the filter): Escape, a click outside, or focus moving out by
+// Tab closes them. A focus change with nowhere to go (a click on text, Safari's unfocused buttons) is not
+// leaving: the click's own handler decides.
+function openPop(button, pop, open) {
+  pop.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+}
+const pops = () => [[$("range-pill"), $("range")], [$("filter-button"), $("filter-pop")]];
+document.addEventListener("click", (e) => {
+  pops().forEach(([b, p]) => { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) openPop(b, p, false); });
+});
+// The page's main element takes focus when it is clicked (it is the skip link's target), so landing there is
+// no more "leaving" than landing nowhere: a click on the pop's own text must not close it.
+const leavesPop = (to, b, p) => !!to && to.id !== "main" && !p.contains(to) && !b.contains(to);
+pops().forEach(([b, p]) => [b, p].forEach((el) => el.addEventListener("focusout", (e) => {
+  if (!p.hidden && leavesPop(e.relatedTarget, b, p)) openPop(b, p, false);
+})));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  pops().forEach(([b, p]) => { if (!p.hidden) { openPop(b, p, false); b.focus(); } });
+});
+
+// The range pill: one period for every metric and card. Remembered in this browser only.
+const ranges = () => [...document.querySelectorAll("#range button")];
+const period = () => (ranges().find((b) => b.getAttribute("aria-pressed") === "true") || { dataset: { period: "7d" } }).dataset.period;
+const setPeriod = (key) => {
+  ranges().forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.period === key)));
+  const b = ranges().find((x) => x.dataset.period === key);
+  if (b) $("range-label").textContent = b.textContent;
+};
+try { const kept = localStorage.getItem("headroom-period"); if (kept && ranges().some((b) => b.dataset.period === kept)) setPeriod(kept); } catch (e) {}
+$("range-pill").addEventListener("click", () => {
+  const open = $("range").hidden;
+  openPop($("range-pill"), $("range"), open);
+  if (open) (ranges().find((b) => b.getAttribute("aria-pressed") === "true") || ranges()[0]).focus();
+});
+$("range").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-period]");
+  if (!b) return;
+  openPop($("range-pill"), $("range"), false);
+  $("range-pill").focus();
+  if (b.getAttribute("aria-pressed") === "true") return;
+  setPeriod(b.dataset.period);
+  try { localStorage.setItem("headroom-period", period()); } catch (e) {}
+  show();
+});
+
+// The filter: one project or one model, for the chart, the metrics and the cards that can narrow.
+let filter = null, kind = "project";
+const options = {};
+const fq = () => { const f = filter; return f ? `&${encodeURIComponent(f.kind)}=${encodeURIComponent(f.value)}` : ""; };
+function drawOptions() {
+  document.querySelectorAll("#filter-pop [data-kind]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+  $("filter-search").placeholder = kind === "project" ? "Search projects" : "Search models";
+  const names = (options[period()] || {})[kind];
+  const q = $("filter-search").value.trim().toLowerCase();
+  if (!names) { $("filter-list").innerHTML = `<li class="an-none">Reading…</li>`; return; }
+  const found = names.filter((n) => n.toLowerCase().includes(q));
+  $("filter-list").innerHTML = found.length
+    ? found.map((n) => `<li><button type="button" class="an-option" data-value="${esc(n)}">${esc(n)}</button></li>`).join("")
+    : `<li class="an-none">No ${kind === "project" ? "projects" : "models"} in this timeframe</li>`;
+}
+$("filter-button").addEventListener("click", () => {
+  const open = $("filter-pop").hidden;
+  openPop($("filter-button"), $("filter-pop"), open);
+  if (!open) return;
+  drawOptions();
+  $("filter-search").focus();
+  const p = period();
+  if (!options[p]) getJSON(`/api/analytics/filters?period=${encodeURIComponent(p)}`).then((o) => { options[p] = o; drawOptions(); }).catch(() => {
+    $("filter-list").innerHTML = `<li class="an-none">Couldn't read the names.</li>`;
+  });
+});
+$("filter-pop").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-kind]");
+  if (k) { kind = k.dataset.kind; drawOptions(); return; }
+  const o = e.target.closest(".an-option");
+  if (!o) return;
+  filter = { kind, value: o.dataset.value };
+  openPop($("filter-button"), $("filter-pop"), false);
+  $("filter-button").focus();
+  show();
+});
+$("filter-search").addEventListener("input", drawOptions);
+function drawChips() {
+  $("filter-chips").innerHTML = filter
+    ? `<span class="an-chip">${esc(KINDS[filter.kind])} is <b>${esc(filter.value)}</b><button type="button" class="an-chip-x" aria-label="Remove the filter">×</button></span>`
+    : "";
+}
+$("filter-chips").addEventListener("click", (e) => {
+  if (!e.target.closest(".an-chip-x")) return;
+  filter = null;
+  $("filter-button").focus();
+  show();
+});
+
+// What the address picks: ?tab=<key> a tab; #<id> a component, on its own tab unless the ?tab=
+// given also holds it. Its metric is turned on and its card scrolled to.
+function fromAddress() {
+  const asked = new URLSearchParams(location.search).get("tab");
+  let id = "";
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  let tab = has(page.tabs, asked) ? asked : "overview";
+  const comp = has(page.components, id) ? page.components[id] : null;
+  if (comp && !(has(page.tabs, asked) && page.tabs[asked].includes(id))) tab = comp.tab;
+  return { tab, id: comp && page.tabs[tab].includes(id) ? id : page.tabs[tab][0] };
+}
+
+// The metric toggles (the tiles): a dot in the series colour, the label, the number, and the change
+// on the period before (Green tint up, Red tint down). At least one stays on.
+function badge(pct) {
+  const c = H.change(pct);
+  if (!c) return `<span class="an-badge">–</span>`;
+  const tone = { up: "up", down: "down", flat: "flat" }[c.tone];
+  return `<span class="an-badge ${tone}">${esc(c.text)}</span>`;
+}
+const tile = (m, on, slot) => `<button type="button" class="tile" data-id="${esc(m.id)}" aria-pressed="${on}">
+  <span class="tile-label"><i class="an-dot${on ? ` an-s${slot}` : ""}"></i>${esc(m.label)}</span>
+  <span class="tile-value">${esc(m.value)}</span>${badge(m.change)}</button>`;
+let shown = 0, current = { tab: "overview", id: null }, metrics = [], data = {}, linked = "", lastTab = "";
+const onFor = {};  // tab -> the metric ids switched on
+const stopCharts = () => { H.watchers.forEach((w) => w.disconnect()); H.watchers = []; };
+
+// How the line comes in: "open" for a tab opened, "change" for a range, filter or metric change.
+// Nothing to plot: no metric has a value. A flat line along the bottom of an empty box, with zeros and
+// dashes over it, read as broken to a first-time user, so the chart says so instead.
+const hasNothing = (metrics) => !metrics.some((m) => ((m.series && m.series.points) || []).some((p) => p.value));
+function drawChart(enter = "change") {
+  const on = onFor[current.tab];
+  const visible = metrics.filter((m) => on.has(m.id));
+  const nothing = hasNothing(metrics);  // every metric, not only those switched on: the toggles stay while any has data
+  $("tiles").hidden = nothing;
+  $("tiles").innerHTML = nothing ? "" : metrics.map((m) => tile(m, on.has(m.id), visible.indexOf(m))).join("");
+  stopCharts();
+  $("view").innerHTML = "";
+  if (nothing) $("view").innerHTML = filter
+    ? H.empty("No data for this filter", "Try another filter or a longer range.")
+    : H.empty("No data yet", "Use Claude Code, then open Analytics again.");
+  else H.chart($("view"), visible, enter);
+  const keys = [...new Set(visible.flatMap((m) => ((m.series && m.series.points) || []).map((p) => p.t)))].sort();
+  const hourly = visible.some((m) => m.series && m.series.unit === "hour");
+  $("big-about").textContent = visible.length && !nothing ? page.components[visible[0].cid].summary : "";  // what the Blue line is
+  // The header: the dates (a line over everything stops at a year); the filter, and the metrics it
+  // could not narrow.
+  const parts = [visible.some((m) => m.series && m.series.capped) ? "Last 365 days" : H.span(keys, hourly)];
+  if (filter) {
+    parts.push(`${KINDS[filter.kind]} is ${filter.value}`);
+    const left = [...new Set(visible.filter((m) => !(data[m.cid].filter || {}).applied).map((m) => m.label))];
+    if (left.length) parts.push(`${left.join(", ")} not filtered`);
+  }
+  $("big-when").textContent = parts.filter(Boolean).join(" • ");
+}
+
+$("tiles").addEventListener("click", (e) => {
+  const b = e.target.closest("button.tile");
+  if (!b) return;
+  const on = onFor[current.tab], key = b.dataset.id;
+  if (on.has(key)) {
+    if (on.size === 1 && on.has(key)) return;
+    on.delete(key);
+  } else on.add(key);
+  drawChart();
+  const again = $("tiles").querySelector(`[data-id="${CSS.escape(key)}"]`);
+  if (again) again.focus();
+});
+
+// A component whose data function failed (the app logged it): no card draws "undefined" from it.
+function broken(data) {
+  if (data.status === "no data") return true;
+  return false;
+}
+
+// A card: its heading, and its views as small text tabs on the right.
+function drawCards(ids) {
+  const list = [];
+  ids.forEach((id) => {
+    const card = H.components[id], d = data[id];
+    if (!card || !d) return;
+    const own = current.tab === "overview" ? (card.cards || []).slice(0, 1) : (card.cards || []);
+    own.forEach((c) => list.push({ id, c, d }));
+  });
+  $("small").innerHTML = list.map(({ id, c, d }, i) => `<section class="an-card an-list-card" data-component="${esc(id)}" aria-labelledby="card-${i}">
+    <div class="an-card-top"><h3 id="card-${i}" class="an-small-title">${esc(c.heading)}</h3>
+      ${c.views.length > 1 ? `<div class="an-views" role="group" aria-label="${esc(c.heading)}: show">${c.views.map((v, j) => `<button type="button" class="an-view" data-view="${j}" aria-pressed="${j === 0}">${esc(v.view)}</button>`).join("")}</div>` : ""}
+    </div>
+    ${d.filter && !d.filter.applied ? `<p class="an-note">This card is not filtered by ${esc(d.filter.kind)}.</p>` : ""}
+    <div class="an-small-body"></div></section>`).join("");
+  list.forEach(({ c, d }, i) => {
+    const section = $("small").children[i], body = section.querySelector(".an-small-body");
+    const pick = (j) => {
+      section.querySelectorAll(".an-view").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.view) === j)));
+      if (broken(d)) { body.innerHTML = failed; return; }
+      try { c.views[j].render(body, d); } catch (e) { body.innerHTML = H.none(); }
+    };
+    section.addEventListener("click", (e) => {
+      const v = e.target.closest(".an-view");
+      if (v) { H.still($("small")); pick(Number(v.dataset.view)); }  // a view switch draws still
+    });
+    pick(0);
+  });
+}
+
+// The tab: every component's data (with the period and the filter) fetched at once; their metrics
+// in the toggles and the chart, their notes under it, their cards in two columns.
+async function show() {
+  const mine = ++shown;
+  current = fromAddress();
+  const ids = page.tabs[current.tab];
+  document.querySelectorAll("#tabs a").forEach((a) => a.dataset.tab === current.tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  drawChips();
+  stopCharts();
+  if (!current.id) {  // a tab with no built component: say so, never wait on "Reading…"
+    $("tiles").hidden = true;
+    $("big-title").textContent = "Nothing to show yet";
+    $("big-when").textContent = "";
+    $("big-about").textContent = "";
+    $("view").innerHTML = `<p class="an-note">Nothing to show yet.</p>`;
+    $("notes").innerHTML = "";
+    $("small").innerHTML = "";
+    lastTab = "";  // whichever tab comes next opens
+    return;
+  }
+  $("tiles").hidden = false;
+  $("big-title").textContent = TAB_NAMES[current.tab] || "Analytics";
+  document.title = `${TAB_NAMES[current.tab] || "Analytics"} · Analytics · Headroom`;
+  $("big-when").textContent = "Reading Claude Code history…";
+  const got = await Promise.all(ids.map((id) => Promise.all([
+    loadScript(id),
+    getJSON(`/api/analytics/${encodeURIComponent(id)}?period=${encodeURIComponent(period())}${fq()}`),
+  ]).then(([, d]) => d, () => ({ status: "no data" }))));
+  if (mine !== shown) return;
+  data = {};
+  ids.forEach((id, i) => { data[id] = got[i]; });
+  metrics = [];
+  ids.forEach((id) => {
+    const card = H.components[id], d = data[id];
+    if (broken(d) || !card || !card.metrics) return;
+    let own = [];
+    try { own = card.metrics(d) || []; } catch (e) { own = []; }
+    if (current.tab === "overview") own = own.slice(0, 1);
+    own.forEach((m) => metrics.push({ ...m, id: `${id}:${m.key}`, cid: id }));
+  });
+  const kept = onFor[current.tab];
+  if (!kept || ![...kept].some((k) => metrics.some((m) => m.id === k))) onFor[current.tab] = new Set(metrics.length ? [metrics[0].id] : []);
+  // A #id link turns its metric on and scrolls to its card once; a later range or filter change
+  // leaves both as the person set them. Only a new #id (hashchange, back or forward) counts again.
+  const fresh = Boolean(location.hash) && location.hash !== linked;
+  linked = location.hash;
+  const asked = metrics.find((m) => m.cid === current.id);
+  if (fresh && asked) onFor[current.tab].add(asked.id);
+  const enter = current.tab === lastTab ? "change" : "open";  // a tab opened draws in slower
+  // The notes and cards first: they make the page tall, and a scrollbar appearing after the chart
+  // would narrow it and end its draw-in before the first paint.
+  $("notes").innerHTML = ids.map((id) => {
+    const card = H.components[id], d = data[id];
+    if (!card || !card.note || broken(d)) return "";
+    try { return card.note(d) || ""; } catch (e) { return ""; }
+  }).join("");
+  if (enter !== "open") H.still($("small"));  // the bars reveal only on a tab opened
+  drawCards(ids);
+  if (enter === "open") H.settle($("small"), "an-enter-open");
+  if (!metrics.length) {
+    $("tiles").innerHTML = "";
+    $("view").innerHTML = failed;
+    $("big-when").textContent = "Couldn't read the history.";
+    lastTab = "";  // no chart drawn: the next one opens
+  } else {
+    lastTab = current.tab;
+    drawChart(enter);
+  }
+  if (fresh) {
+    const target = $("small").querySelector(`[data-component="${CSS.escape(current.id)}"]`);
+    if (target) target.scrollIntoView({ block: "nearest" });
+  }
+}
+
+// Tabs are real links; with the script they switch in place (a new history entry, no reload).
+$("tabs").addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-tab]");
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (a.dataset.tab === current.tab && !location.hash) return;
+  history.pushState(null, "", `?tab=${encodeURIComponent(a.dataset.tab)}`);
+  show();
+});
+addEventListener("popstate", show);
+addEventListener("hashchange", show);
+show();
+
+// Hover details for any element with data-tip="title|line|line" (the cards' bars).
+const tip = $("tip");
+document.addEventListener("mousemove", (e) => {
+  const g = e.target.closest && e.target.closest("[data-tip]");
+  if (!g) { tip.style.display = "none"; return; }
+  const [head, ...lines] = g.getAttribute("data-tip").split("|");
+  tip.innerHTML = `<b>${esc(head)}</b>${lines.map((l) => `<span>${esc(l)}</span>`).join("")}`;
+  tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
+});
+}
+</script>{% endraw %}
+{% endblock %}

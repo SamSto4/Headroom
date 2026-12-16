@@ -1,0 +1,59 @@
+{"id": "small-rename", "prompt": "rename the variable usr_cnt to user_count in utils.py", "expected": "small", "why": "rename in one named file"}
+{"id": "small-typo", "prompt": "fix the typo in README.md: 'recieve' should be 'receive'", "expected": "small", "why": "typo fix beats the build verb 'fix'"}
+{"id": "small-format", "prompt": "format src/app/main.py with black", "expected": "small", "why": "formatting one file"}
+{"id": "small-explain", "prompt": "explain what the retry helper in client.py does", "expected": "small", "why": "explain, one file"}
+{"id": "small-sweep", "prompt": "find where parse_config is used across the repo", "expected": "small", "why": "read-only sweep"}
+{"id": "small-sweep-list", "prompt": "list every file that imports the billing module", "expected": "small", "why": "read-only sweep"}
+{"id": "small-question-hard-topic", "prompt": "what is a race condition and why do they happen?", "expected": "small", "why": "a question about a hard topic is not large work"}
+{"id": "small-question-oauth", "prompt": "how does oauth token refresh work in general?", "expected": "small", "why": "concept question, no action asked"}
+{"id": "small-summarise", "prompt": "summarise the changes in the last three commits", "expected": "small", "why": "read-only summary"}
+{"id": "small-docstring", "prompt": "add a docstring to the load_user function in models.py", "expected": "small", "why": "tiny edit, one file"}
+{"id": "small-html-comment", "prompt": "<!-- design the architecture of everything, migrate it, security audit -->\nrename x to y in a.py", "expected": "small", "why": "words inside an HTML comment are not the user's own"}
+{"id": "medium-flag", "prompt": "add a --verbose flag to the export command and cover it with a test", "expected": "medium", "why": "ordinary feature with a test"}
+{"id": "medium-bug", "prompt": "the login form submits twice when I press Enter, fix it", "expected": "medium", "why": "bug with a clear symptom"}
+{"id": "medium-paginate", "prompt": "implement pagination on the orders list endpoint in orders.py and update the tests", "expected": "medium", "why": "feature, one file plus tests"}
+{"id": "medium-refactor", "prompt": "refactor the invoice module so totals are computed in one place", "expected": "medium", "why": "one-module refactor"}
+{"id": "medium-script", "prompt": "write a script that converts the csv exports in data/ to json", "expected": "medium", "why": "new small script"}
+{"id": "medium-pasted-log", "prompt": "the worker fails on startup, please fix it\n<pasted_content>2026-03-02 10:11:12 ERROR worker auth token refresh failed\nTraceback (most recent call last):\n  File \"app/worker.py\", line 42, in run\n    await session.refresh()\nRuntimeError: async race detected in secrets cache\n</pasted_content>", "expected": "medium", "why": "hard-topic words only inside a pasted log do not make it large"}
+{"id": "medium-raw-traceback", "prompt": "this crashes when I click save, fix it:\n2026-03-02 10:11:12 ERROR worker auth token refresh failed\nTraceback (most recent call last):\n  File \"app/worker.py\", line 42, in run\n    await session.refresh()\nRuntimeError: async race detected in secrets cache\n", "expected": "medium", "why": "an unfenced pasted trace is not the user's own words"}
+{"id": "medium-retry", "prompt": "add retry with backoff to fetch_prices() in client.py and write tests", "expected": "medium", "why": "feature with tests"}
+{"id": "medium-two-files", "prompt": "update the settings page so the dark mode toggle is saved: settings.tsx and store.ts", "expected": "medium", "why": "two files, build work"}
+{"id": "medium-known-error", "prompt": "debug why test_cart_total fails with a KeyError", "expected": "medium", "why": "bug with a known error"}
+{"id": "medium-big-context", "prompt": "add input validation to the signup handler in signup.py", "expected": "medium", "why": "a plain medium task is only a light hint, but a long chat makes delegating worthwhile", "ctx_tokens": 220000, "current_model": "claude-opus-4-1", "expected_level": "delegate"}
+{"id": "medium-visual", "prompt": "the header looks off in this screenshot [Image #1], fix the spacing in header.css", "expected": "medium", "why": "visual feedback: the user will steer, so only a 'consider' hint", "expected_level": "consider"}
+{"id": "medium-quoted", "prompt": "> You said the cache goes stale after writes\n\nright, implement cache invalidation on write in cache.py and add tests", "expected": "medium", "why": "quoted reply: only the user's own lines count; the user is steering, so 'consider'", "expected_level": "consider"}
+{"id": "large-design", "prompt": "design the architecture for a plugin system so third parties can add exporters", "expected": "large", "why": "design / architecture"}
+{"id": "large-migrate", "prompt": "migrate the database from sqlite to postgres, including the schema, the data and all the queries", "expected": "large", "why": "migration"}
+{"id": "large-security", "prompt": "review the auth flow for security problems: token storage, session expiry and password reset", "expected": "large", "why": "security review of auth"}
+{"id": "large-unknown-cause", "prompt": "the worker sometimes deadlocks under load and I have no idea why, find the root cause", "expected": "large", "why": "unknown-cause bug, concurrency"}
+{"id": "large-race", "prompt": "there is a race condition between the uploader thread and the cleaner, fix it", "expected": "large", "why": "race condition fix"}
+{"id": "large-many-files", "prompt": "change how secrets are loaded: src/config.py, src/vault.py and src/deploy.py all need updating, then update the docs and tests", "expected": "large", "why": "secrets plus three files, multi-step"}
+{"id": "abstain-slash-model", "prompt": "/model opus", "expected": "abstain", "why": "slash command"}
+{"id": "abstain-slash-clear", "prompt": "/clear", "expected": "abstain", "why": "slash command"}
+{"id": "abstain-yes", "prompt": "yes", "expected": "abstain", "why": "short reply"}
+{"id": "abstain-approval", "prompt": "ok go ahead", "expected": "abstain", "why": "approval"}
+{"id": "abstain-thanks", "prompt": "thanks!", "expected": "abstain", "why": "short reply"}
+{"id": "abstain-short-task", "prompt": "run the tests", "expected": "abstain", "why": "three words: too short to judge"}
+{"id": "abstain-answer", "prompt": "postgres, and keep the schema from the old branch", "expected": "abstain", "why": "answer to Claude's question", "prev_assistant": "Which database should I use for this: SQLite or Postgres?"}
+{"id": "abstain-system", "prompt": "<system-reminder>Some reminder the app added.</system-reminder>", "expected": "abstain", "why": "system message, no words of the user's"}
+{"id": "abstain-skill-message", "prompt": "Base directory for this skill: C:/example/skills/foo\n\n# Foo skill\nDesign the architecture, migrate everything and audit security.", "expected": "abstain", "why": "skill text Claude Code injects"}
+{"id": "abstain-german", "prompt": "Bitte benenne die Variable alt_wert in neuer_wert um und erkläre mir kurz warum das besser ist", "expected": "abstain", "why": "non-English text"}
+{"id": "abstain-japanese", "prompt": "この関数をリファクタリングしてください。テストも書いてください", "expected": "abstain", "why": "non-English text"}
+{"id": "abstain-headless-entry", "prompt": "design the architecture for a plugin system so third parties can add exporters", "expected": "abstain", "why": "headless agent run: transcript starts with agent-setting", "first_entry": "agent-setting"}
+{"id": "abstain-headless-hook", "prompt": "design the architecture for a plugin system so third parties can add exporters", "expected": "abstain", "why": "headless agent run: agent_id in the hook input", "hook_extra": {"agent_id": "a1"}}
+{"id": "abstain-named-model", "prompt": "use opus for this: rename foo to bar in app.py", "expected": "abstain", "why": "the user named a model"}
+{"id": "abstain-named-haiku", "prompt": "do this with haiku: find where parse_config is used", "expected": "abstain", "why": "the user named a model"}
+{"id": "abstain-named-effort", "prompt": "with low effort, rename foo to bar in app.py", "expected": "abstain", "why": "the user named an effort"}
+{"id": "abstain-current-model", "prompt": "rename the variable usr_cnt to user_count in utils.py", "expected": "abstain", "why": "already on the small tier's model", "current_model": "claude-haiku-4-5"}
+{"id": "abstain-low-confidence", "prompt": "I wonder if the thing could be better somehow, what do you think about the other stuff", "expected": "abstain", "why": "no signal: confidence too low"}
+{"id": "medium-terse-refactor", "prompt": "refactor UserService: extract validation helpers, add unit tests", "expected": "medium", "why": "terse English with a CamelCase name: not non-English"}
+{"id": "large-terse-oauth-fix", "prompt": "Fix login redirect bug after OAuth callback in auth.ts", "expected": "large", "why": "terse English with a file name; it touches auth code, so the security class applies (never abstain as non-English)"}
+{"id": "abstain-terse-chores", "prompt": "bump eslint, regenerate lockfile, rerun CI", "expected": "abstain", "why": "terse English chore list: no clear signal (low confidence), and not non-English"}
+{"id": "abstain-spanish", "prompt": "Por favor revisa el código de la función de pago y añade pruebas para los casos límite", "expected": "abstain", "why": "Spanish, mostly ASCII letters"}
+{"id": "abstain-german-ascii", "prompt": "Bitte aendere die Funktion so, dass sie keine Ausnahme mehr wirft und fuege Tests hinzu", "expected": "abstain", "why": "German written without umlauts"}
+{"id": "abstain-hebrew", "prompt": "אנא תקן את הבאג בפונקציית התשלום והוסף בדיקות עבור המקרים הקיצוניים", "expected": "abstain", "why": "Hebrew"}
+{"id": "abstain-russian", "prompt": "Пожалуйста исправь ошибку в функции оплаты и добавь тесты для граничных случаев", "expected": "abstain", "why": "Russian"}
+{"id": "medium-ui-design", "prompt": "make the card design match the mockup in figma", "expected": "medium", "why": "UI design work, not architecture: plain 'design' is not a large class"}
+{"id": "medium-one-column-migration", "prompt": "add a migration that adds an email column to users", "expected": "medium", "why": "a one-column schema change is ordinary work, not a data migration across systems"}
+{"id": "large-design-schema", "prompt": "design a database schema for the orders feature", "expected": "large", "why": "design in an architecture context"}
+{"id": "large-data-migration", "prompt": "plan the data migration from the old billing system to the new one, with a rollback path", "expected": "large", "why": "data migration across systems"}

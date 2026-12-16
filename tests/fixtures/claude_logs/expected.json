@@ -1,0 +1,182 @@
+{
+  "_about": "Answer key for the made-up Claude Code logs in tests/fixtures/claude_logs/projects/. Headroom's ingest must produce exactly this. Copied from Pompy and trimmed: no reply text and no tool calls are stored.",
+  "sessions": {
+    "sess-alpha": {
+      "project_name": "demo-app",
+      "entrypoint": "cli",
+      "title": "Build login page",
+      "first_ts": "2026-03-10T23:30:00.000Z",
+      "last_ts": "2026-03-11T00:05:00.000Z",
+      "subagent_files": 1
+    },
+    "sess-beta": {
+      "project_name": "notes-api",
+      "entrypoint": "claude-desktop",
+      "title": "Fix notes API bug",
+      "first_ts": "2026-04-02T14:00:00.000Z",
+      "last_ts": "2026-04-02T15:31:00.000Z",
+      "subagent_files": 0
+    }
+  },
+  "prompts": {
+    "a-u1": {
+      "kind": "typed",
+      "source": "typed"
+    },
+    "a-u9": {
+      "kind": "typed",
+      "source": "typed"
+    },
+    "a-u11": {
+      "kind": "command",
+      "text": "/compact"
+    },
+    "a-u14": {
+      "kind": "bash",
+      "text": "npm test"
+    },
+    "a-u16": {
+      "kind": "suggestion",
+      "text": "Run the tests"
+    },
+    "a-u17": {
+      "kind": "typed",
+      "source": "queued",
+      "text": "also add a forgot password link"
+    },
+    "b-u1": {
+      "kind": "typed",
+      "text": "fix the bug"
+    },
+    "b-u3": {
+      "kind": "typed",
+      "has_paste": true
+    },
+    "b-u4": {
+      "kind": "typed",
+      "has_image": true,
+      "text": "make the notes list look like this"
+    },
+    "b-u8": {
+      "kind": "typed",
+      "source": null
+    }
+  },
+  "skipped_because": {
+    "a-u5": "tool result",
+    "a-u6": "isMeta (injected reminder)",
+    "a-u7": "tool result (rejection, recorded as an event)",
+    "a-u8": "interrupt marker (recorded as an event)",
+    "a-u12": "compaction summary (recorded as an event)",
+    "a-u13": "local-command caveat (injected)",
+    "a-u15": "bash output, not input",
+    "a-u20": "sidechain (sub-agent)",
+    "a-u21": "task notification (system)",
+    "b-u6": "message from a peer agent",
+    "b-u7": "host-synthetic turn",
+    "b-u10": "wake notice (system)",
+    "x-u1": "inside subagents/ folder",
+    "b-u5": "textNotTyped: text the app inserted, not you",
+    "b-u11": "isMeta note that the usage limit was reached (kept in limit_hits)",
+    "b-u12": "auto-continuation after the limit reset (system)"
+  },
+  "events": {
+    "sess-alpha": {
+      "tool_rejected": 1,
+      "interrupt": 1,
+      "compaction": 1
+    },
+    "sess-beta": {}
+  },
+  "turns": {
+    "msg_a1": {
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "output_tokens": 85,
+      "cache_write_1h": 900
+    },
+    "msg_a2": {
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "cache_write_1h": 0
+    },
+    "msg_a3": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "cache_write_1h": 0
+    },
+    "msg_b1": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "cache_write_1h": 0
+    },
+    "msg_b2": {
+      "model": "claude-haiku-5-5",
+      "effort": null,
+      "cache_write_1h": 0
+    }
+  },
+  "replies": {
+    "_about": "Every reply the token roadmap sees, read from the store. prompt_no counts every prompt kind (typed, command, bash, suggestion) sent in the chat so far; helpers have 0.",
+    "msg_a1": {
+      "chat_id": "sess-alpha",
+      "context_id": "sess-alpha",
+      "project": "demo-app",
+      "helper": false,
+      "prompt_no": 1,
+      "cached": 0,
+      "new": 2185,
+      "cache_write_1h": 900
+    },
+    "msg_a2": {
+      "chat_id": "sess-alpha",
+      "context_id": "sess-alpha",
+      "project": "demo-app",
+      "helper": false,
+      "prompt_no": 2,
+      "cached": 2100,
+      "new": 3020,
+      "cache_write_1h": 0
+    },
+    "msg_a3": {
+      "chat_id": "sess-alpha",
+      "context_id": "sess-alpha",
+      "project": "demo-app",
+      "helper": false,
+      "prompt_no": 6,
+      "cached": 500,
+      "new": 830,
+      "cache_write_1h": 0
+    },
+    "msg_x1": {
+      "chat_id": "sess-alpha",
+      "context_id": "sess-alpha/agent-x1",
+      "project": "demo-app",
+      "helper": true,
+      "prompt_no": 0,
+      "cached": 0,
+      "new": 208,
+      "cache_write_1h": 0
+    },
+    "msg_b1": {
+      "chat_id": "sess-beta",
+      "context_id": "sess-beta",
+      "project": "notes-api",
+      "helper": false,
+      "prompt_no": 1,
+      "cached": 0,
+      "new": 912,
+      "cache_write_1h": 0
+    },
+    "msg_b2": {
+      "chat_id": "sess-beta",
+      "context_id": "sess-beta",
+      "project": "notes-api",
+      "helper": false,
+      "prompt_no": 4,
+      "cached": 0,
+      "new": 310,
+      "cache_write_1h": 0
+    }
+  }
+}

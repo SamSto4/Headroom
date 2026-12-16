@@ -1,0 +1,17 @@
+# Keep line endings right for each OS, whoever edits the file (Mac or Windows).
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.json text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.jsonl text eol=lf
+*.md   text eol=lf
+*.ps1  text eol=crlf
+*.yml  text eol=lf
+
+# Git hooks must keep LF or sh cannot run them.
+.githooks/* text eol=lf

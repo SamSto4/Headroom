@@ -1,0 +1,14 @@
+{#- Headroom's makers, side by side. Makers come from web/socials.py: a name, the
+    GitHub username linking to the profile, and a LinkedIn link only when there is one. Every
+    link opens in a new tab and sends no referrer. -#}
+<ul class="makers" aria-label="Headroom's makers">
+  {% for maker in makers %}
+  <li class="maker">
+    <p class="maker-name">{{ maker.name }}</p>
+    <a class="maker-link" href="{{ maker.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub {{ maker.github }}, {{ maker.name }}'s profile (opens in a new tab)">GitHub {{ maker.github }}</a>
+    {% if maker.linkedin_url %}
+    <a class="maker-link" href="{{ maker.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, {{ maker.name }}'s profile (opens in a new tab)">LinkedIn</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

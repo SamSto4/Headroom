@@ -1,0 +1,283 @@
+{"id": "goal-1", "point": "goal", "text": "I need a settings page with email and password fields.", "should_count": true, "why": "measured miss: 'I need' asks for something", "label_status": "agreed"}
+{"id": "goal-2", "point": "goal", "text": "Users should be able to reset their password.", "should_count": true, "why": "measured miss: a user story is a request", "label_status": "agreed"}
+{"id": "goal-3", "point": "goal", "text": "I want a dark mode switch.", "should_count": true, "why": "measured miss: 'I want' + a thing", "label_status": "agreed"}
+{"id": "goal-4", "point": "goal", "text": "Let users upload an avatar.", "should_count": true, "why": "measured miss: imperative 'let users'", "label_status": "agreed"}
+{"id": "goal-5", "point": "goal", "text": "Hook up the form to the API.", "should_count": true, "why": "measured miss: 'hook up' is a request verb", "label_status": "agreed"}
+{"id": "goal-6", "point": "goal", "text": "Wire the save button to POST /api/settings.", "should_count": true, "why": "measured miss: 'wire' is a request verb", "label_status": "agreed"}
+{"id": "goal-7", "point": "goal", "text": "Support two-factor auth.", "should_count": true, "why": "measured miss: 'support' + a feature", "label_status": "agreed"}
+{"id": "goal-8", "point": "goal", "text": "Persist the settings to the database.", "should_count": true, "why": "measured miss: 'persist' + an object", "label_status": "agreed"}
+{"id": "goal-9", "point": "goal", "text": "Enable password reset by email.", "should_count": true, "why": "measured miss: 'enable' + a feature", "label_status": "agreed"}
+{"id": "goal-10", "point": "goal", "text": "Swap the dropdown for radio buttons.", "should_count": true, "why": "measured miss: 'swap' + an object", "label_status": "agreed"}
+{"id": "goal-11", "point": "goal", "text": "Turn the modal into a full page.", "should_count": true, "why": "measured miss: 'turn X into Y'", "label_status": "agreed"}
+{"id": "goal-12", "point": "goal", "text": "Need: a form for name, email, password.", "should_count": true, "why": "measured miss: label 'Need:'", "label_status": "agreed"}
+{"id": "goal-13", "point": "goal", "text": "Add a toggle for email notifications.", "should_count": true, "why": "build verb + specific object (recognised by rules v3)", "label_status": "agreed"}
+{"id": "goal-14", "point": "goal", "text": "Fix the crash when saving the form.", "should_count": true, "why": "fix + specific bug (recognised by rules v3)", "label_status": "agreed"}
+{"id": "goal-15", "point": "goal", "text": "Create a form for display name and timezone.", "should_count": true, "why": "create + specific object", "label_status": "agreed"}
+{"id": "goal-16", "point": "goal", "text": "Implement the change-password flow.", "should_count": true, "why": "implement + specific object", "label_status": "agreed"}
+{"id": "goal-17", "point": "goal", "text": "Refactor the save handler into its own hook.", "should_count": true, "why": "refactor + specific object", "label_status": "agreed"}
+{"id": "goal-18", "point": "goal", "text": "Goal: let users change their display name.", "should_count": true, "why": "section label 'Goal:'", "label_status": "agreed"}
+{"id": "goal-19", "point": "goal", "text": "Task: add a delete-account button.", "should_count": true, "why": "section label 'Task:'", "label_status": "agreed"}
+{"id": "goal-20", "point": "goal", "text": "We need a way to change the interface language.", "should_count": true, "why": "first person 'we need a way to'", "label_status": "agreed"}
+{"id": "goal-21", "point": "goal", "text": "Get the save button working again.", "should_count": true, "why": "'get X working' asks for a fix", "label_status": "agreed"}
+{"id": "goal-22", "point": "goal", "text": "- add a name field\n- add an email field\n- add a save button", "should_count": true, "why": "dash bullets of build requests", "label_status": "agreed"}
+{"id": "goal-23", "point": "goal", "text": "1. Add a password field 2. Add a save button", "should_count": true, "why": "numbered list of build requests", "label_status": "agreed"}
+{"id": "goal-24", "point": "goal", "text": "Step 1: add the form. Step 2: send it to the API.", "should_count": true, "why": "'Step 1: ... Step 2:' requests", "label_status": "agreed"}
+{"id": "goal-25", "point": "goal", "text": "This is step 6 of our roadmap: the settings page needs a theme picker.", "should_count": true, "why": "progress framing that still names the request", "label_status": "agreed"}
+{"id": "goal-26", "point": "goal", "text": "Show a confirmation toast after saving.", "should_count": true, "why": "'show' + specific object as a request", "label_status": "agreed"}
+{"id": "goal-27", "point": "goal", "text": "Users must be able to export their data as CSV.", "should_count": true, "why": "requirement phrased as a user ability", "label_status": "agreed"}
+{"id": "goal-28", "point": "goal", "text": "Allow admins to change any user's plan.", "should_count": true, "why": "'allow' + a specific ability", "label_status": "agreed"}
+{"id": "goal-29", "point": "goal", "text": "The update button is grey.", "should_count": false, "why": "measured false hit: 'update' is a noun here, no request", "label_status": "agreed"}
+{"id": "goal-30", "point": "goal", "text": "The export menu is empty.", "should_count": false, "why": "measured false hit: 'export' is a noun here", "label_status": "agreed"}
+{"id": "goal-31", "point": "goal", "text": "The test suite is slow.", "should_count": false, "why": "measured false hit: 'test' is a noun here", "label_status": "agreed"}
+{"id": "goal-32", "point": "goal", "text": "The search results show nothing.", "should_count": false, "why": "measured false hit: 'show' describes a symptom", "label_status": "agreed"}
+{"id": "goal-33", "point": "goal", "text": "I tried to run it yesterday.", "should_count": false, "why": "measured false hit: 'run' tells a story, no request", "label_status": "agreed"}
+{"id": "goal-34", "point": "goal", "text": "The plan page is fine.", "should_count": false, "why": "measured false hit: 'plan' is a page name", "label_status": "agreed"}
+{"id": "goal-35", "point": "goal", "text": "Improve it.", "should_count": false, "why": "vague: no specific object", "label_status": "agreed"}
+{"id": "goal-36", "point": "goal", "text": "Make it better.", "should_count": false, "why": "vague: no specific object", "label_status": "agreed"}
+{"id": "goal-37", "point": "goal", "text": "Work on the settings stuff.", "should_count": false, "why": "vague: 'work on' with no specific object", "label_status": "agreed"}
+{"id": "goal-38", "point": "goal", "text": "Do something about it.", "should_count": false, "why": "vague: no request named", "label_status": "agreed"}
+{"id": "goal-39", "point": "goal", "text": "It's kind of messy.", "should_count": false, "why": "an opinion, no request", "label_status": "agreed"}
+{"id": "goal-40", "point": "goal", "text": "Make it work.", "should_count": false, "why": "vague: no specific object", "label_status": "agreed"}
+{"id": "where-1", "point": "where", "text": "in the frontend", "should_count": true, "why": "measured miss: a layer of the project", "label_status": "agreed"}
+{"id": "where-2", "point": "where", "text": "in the backend, in the auth service", "should_count": true, "why": "measured miss: layer + named service", "label_status": "agreed"}
+{"id": "where-3", "point": "where", "text": "on the /settings route", "should_count": true, "why": "measured miss: a route path", "label_status": "agreed"}
+{"id": "where-4", "point": "where", "text": "It lives under app/settings", "should_count": true, "why": "measured miss: folder path without extension", "label_status": "agreed"}
+{"id": "where-5", "point": "where", "text": "in apps/web/app/settings", "should_count": true, "why": "measured miss: folder path without extension", "label_status": "agreed"}
+{"id": "where-6", "point": "where", "text": "in the api package", "should_count": true, "why": "measured miss: a named package", "label_status": "agreed"}
+{"id": "where-7", "point": "where", "text": "in the Django app, users module", "should_count": true, "why": "measured miss: app + module", "label_status": "agreed"}
+{"id": "where-8", "point": "where", "text": "in my login controller", "should_count": true, "why": "measured miss: possessive + named controller", "label_status": "agreed"}
+{"id": "where-9", "point": "where", "text": "in the Express server", "should_count": true, "why": "measured miss: a named server", "label_status": "agreed"}
+{"id": "where-10", "point": "where", "text": "for the iOS app", "should_count": true, "why": "measured miss: the platform it is used in", "label_status": "agreed"}
+{"id": "where-11", "point": "where", "text": "in the dashboard repo", "should_count": true, "why": "measured miss: a named repo", "label_status": "agreed"}
+{"id": "where-12", "point": "where", "text": "Where: frontend, settings route", "should_count": true, "why": "measured miss: section label 'Where:'", "label_status": "agreed"}
+{"id": "where-13", "point": "where", "text": "Put it in src/pages/settings.tsx.", "should_count": true, "why": "a file path (recognised by rules v3)", "label_status": "agreed"}
+{"id": "where-14", "point": "where", "text": "The code is in src/settings/.", "should_count": true, "why": "a folder path (recognised by rules v3)", "label_status": "agreed"}
+{"id": "where-15", "point": "where", "text": "Add it to the settings page component.", "should_count": true, "why": "a named component", "label_status": "agreed"}
+{"id": "where-16", "point": "where", "text": "Use the file app/settings/page.tsx.", "should_count": true, "why": "a file path", "label_status": "agreed"}
+{"id": "where-17", "point": "where", "text": "Where: src/components/Settings.tsx", "should_count": true, "why": "label 'Where:' + file", "label_status": "agreed"}
+{"id": "where-18", "point": "where", "text": "It goes next to profile.tsx in the pages folder.", "should_count": true, "why": "a file name + folder", "label_status": "agreed"}
+{"id": "where-19", "point": "where", "text": "Edit SettingsForm.tsx and api/settings.py.", "should_count": true, "why": "two named files", "label_status": "agreed"}
+{"id": "where-20", "point": "where", "text": "Store it in the user_settings table.", "should_count": true, "why": "a named table", "label_status": "agreed"}
+{"id": "where-21", "point": "where", "text": "- frontend: src/pages/settings.tsx\n- backend: api/settings.py", "should_count": true, "why": "dash bullets naming files", "label_status": "agreed"}
+{"id": "where-22", "point": "where", "text": "Step 1: edit routes.py. Step 2: edit settings.html.", "should_count": true, "why": "'Step 1:' list naming files", "label_status": "agreed"}
+{"id": "where-23", "point": "where", "text": "This is step 6 of the roadmap; it touches the web/ folder.", "should_count": true, "why": "progress framing that names a folder", "label_status": "agreed"}
+{"id": "where-24", "point": "where", "text": "in the account section of the admin panel", "should_count": true, "why": "a named area of the app", "label_status": "agreed"}
+{"id": "where-25", "point": "where", "text": "Location: the mobile app's profile screen", "should_count": true, "why": "label 'Location:' + named screen", "label_status": "agreed"}
+{"id": "where-26", "point": "where", "text": "under the components directory", "should_count": true, "why": "a named directory", "label_status": "agreed"}
+{"id": "where-27", "point": "where", "text": "in the shared ui package", "should_count": true, "why": "a named package", "label_status": "agreed"}
+{"id": "where-28", "point": "where", "text": "on the /account/settings page", "should_count": true, "why": "a route path", "label_status": "agreed"}
+{"id": "where-29", "point": "where", "text": "inside the Settings tab of the dashboard", "should_count": true, "why": "a named tab", "label_status": "agreed"}
+{"id": "where-30", "point": "where", "text": "Use Node.js for it.", "should_count": false, "why": "measured false hit: a framework, not a place (docs/rubric.md: open item, counts today by design)", "label_status": "agreed"}
+{"id": "where-31", "point": "where", "text": "console.log the error first.", "should_count": false, "why": "measured false hit: a function call, not a file (open item in docs/rubric.md)", "label_status": "agreed"}
+{"id": "where-32", "point": "where", "text": "Read process.env values.", "should_count": false, "why": "measured false hit: a variable, not a file (open item in docs/rubric.md)", "label_status": "agreed"}
+{"id": "where-33", "point": "where", "text": "Make it feel like chatgpt.com.", "should_count": false, "why": "measured false hit: a style reference, not a place in the project", "label_status": "agreed"}
+{"id": "where-34", "point": "where", "text": "Something in the file is broken.", "should_count": false, "why": "measured false hit: 'the file' names no file", "label_status": "agreed"}
+{"id": "where-35", "point": "where", "text": "The function is too long.", "should_count": false, "why": "measured false hit: 'the function' names no function", "label_status": "agreed"}
+{"id": "where-36", "point": "where", "text": "the component re-renders a lot", "should_count": false, "why": "measured false hit: 'the component' names no component", "label_status": "agreed"}
+{"id": "where-37", "point": "where", "text": "Put it somewhere sensible.", "should_count": false, "why": "no place named", "label_status": "agreed"}
+{"id": "where-38", "point": "where", "text": "In the app.", "should_count": false, "why": "'the app' alone is not a place (docs/rubric.md)", "label_status": "agreed"}
+{"id": "where-39", "point": "where", "text": "Somewhere in the code.", "should_count": false, "why": "'the code' alone is not a place (docs/rubric.md)", "label_status": "agreed"}
+{"id": "where-40", "point": "where", "text": "Wherever makes sense.", "should_count": false, "why": "no place named", "label_status": "agreed"}
+{"id": "where-41", "point": "where", "text": "It's for the website.", "should_count": false, "why": "'the website' alone is not a place (docs/rubric.md)", "label_status": "agreed"}
+{"id": "context-1", "point": "context", "text": "This is step 6 of our roadmap; step 5 (auth) is done.", "should_count": true, "why": "measured miss: project progress", "label_status": "agreed"}
+{"id": "context-2", "point": "context", "text": "Background: we just moved from Firebase to Supabase.", "should_count": true, "why": "measured miss: label 'Background:'", "label_status": "agreed"}
+{"id": "context-3", "point": "context", "text": "For context, this is a side project for my portfolio.", "should_count": true, "why": "measured miss: 'for context' + who it is for", "label_status": "agreed"}
+{"id": "context-4", "point": "context", "text": "Users have been complaining that they get logged out.", "should_count": true, "why": "measured miss: a complaint, what happens now", "label_status": "agreed"}
+{"id": "context-5", "point": "context", "text": "The app is a React Native fitness tracker.", "should_count": true, "why": "measured miss: what the app is", "label_status": "agreed"}
+{"id": "context-6", "point": "context", "text": "I'm using Next.js 14 with the app router.", "should_count": true, "why": "measured miss: 'I'm using' + stack", "label_status": "agreed"}
+{"id": "context-7", "point": "context", "text": "It started happening last week.", "should_count": true, "why": "measured miss: since when", "label_status": "agreed"}
+{"id": "context-8", "point": "context", "text": "Login works on Chrome but not on Safari.", "should_count": true, "why": "measured miss: 'works on X but not Y'", "label_status": "agreed"}
+{"id": "context-9", "point": "context", "text": "I tried clearing the cache and it didn't help.", "should_count": true, "why": "measured miss: what was tried", "label_status": "agreed"}
+{"id": "context-10", "point": "context", "text": "Previously we stored settings in localStorage.", "should_count": true, "why": "measured miss: past state", "label_status": "agreed"}
+{"id": "context-11", "point": "context", "text": "So far the backend endpoints exist but the UI does not.", "should_count": true, "why": "measured miss: progress so far", "label_status": "agreed"}
+{"id": "context-12", "point": "context", "text": "Here's what I see: TypeError: cannot read property 'id' of undefined", "should_count": true, "why": "measured miss: a pasted error", "label_status": "agreed"}
+{"id": "context-13", "point": "context", "text": "We use Postgres and Prisma.", "should_count": true, "why": "'we use' + stack (recognised by rules v3)", "label_status": "agreed"}
+{"id": "context-14", "point": "context", "text": "Since Monday's deploy, saving fails.", "should_count": true, "why": "since when (recognised by rules v3)", "label_status": "agreed"}
+{"id": "context-15", "point": "context", "text": "Currently settings are hard-coded in config.py.", "should_count": true, "why": "what happens now (recognised by rules v3)", "label_status": "agreed"}
+{"id": "context-16", "point": "context", "text": "We're seeing 200 failed saves a day.", "should_count": true, "why": "what happens now, measured", "label_status": "agreed"}
+{"id": "context-17", "point": "context", "text": "It's for our support team, who change user plans by hand today.", "should_count": true, "why": "who it is for and why", "label_status": "agreed"}
+{"id": "context-18", "point": "context", "text": "Context: users can't change their email today.", "should_count": true, "why": "section label 'Context:'", "label_status": "agreed"}
+{"id": "context-19", "point": "context", "text": "Background: the old page was removed in the redesign.", "should_count": true, "why": "label 'Background:' + history", "label_status": "agreed"}
+{"id": "context-20", "point": "context", "text": "For context, step 5 of our roadmap (auth) is done; this is step 6.", "should_count": true, "why": "project progress with label", "label_status": "agreed"}
+{"id": "context-21", "point": "context", "text": "- we use Next.js 14\n- auth is done with Clerk", "should_count": true, "why": "dash bullets of background facts", "label_status": "agreed"}
+{"id": "context-22", "point": "context", "text": "Step 5 of our roadmap is done; this is step 6.", "should_count": true, "why": "project progress", "label_status": "agreed"}
+{"id": "context-23", "point": "context", "text": "We already have the API endpoints; only the UI is missing.", "should_count": true, "why": "what exists already", "label_status": "agreed"}
+{"id": "context-24", "point": "context", "text": "Right now users email support to change their password.", "should_count": true, "why": "what happens now", "label_status": "agreed"}
+{"id": "context-25", "point": "context", "text": "The error is: 401 Unauthorized on PUT /api/settings.", "should_count": true, "why": "a pasted error", "label_status": "agreed"}
+{"id": "context-26", "point": "context", "text": "Customers keep asking for a dark mode.", "should_count": true, "why": "why: third-person demand", "label_status": "agreed"}
+{"id": "context-27", "point": "context", "text": "The last commit added the database table for settings.", "should_count": true, "why": "project progress: last change", "label_status": "agreed"}
+{"id": "context-28", "point": "context", "text": "First we built login. Now we need settings.", "should_count": true, "why": "multi-sentence history", "label_status": "agreed"}
+{"id": "context-29", "point": "context", "text": "Our users are mostly on phones with slow connections.", "should_count": true, "why": "who it is for", "label_status": "agreed"}
+{"id": "context-30", "point": "context", "text": "Context: a two-month-old side project with a few hundred users.", "should_count": true, "why": "label 'Context:' alone + background", "label_status": "agreed"}
+{"id": "context-31", "point": "context", "text": "We're going to need a save button.", "should_count": false, "why": "measured false hit: a request, no background", "label_status": "agreed"}
+{"id": "context-32", "point": "context", "text": "It needs to be blue.", "should_count": false, "why": "measured false hit: a requirement, no background", "label_status": "agreed"}
+{"id": "context-33", "point": "context", "text": "Handle error states.", "should_count": false, "why": "measured false hit: a request, not an error message", "label_status": "agreed"}
+{"id": "context-34", "point": "context", "text": "Use a toggle instead of a checkbox.", "should_count": false, "why": "measured false hit: a requirement, no background", "label_status": "agreed"}
+{"id": "context-35", "point": "context", "text": "Do it right now.", "should_count": false, "why": "measured false hit: urgency, not what happens now", "label_status": "agreed"}
+{"id": "context-36", "point": "context", "text": "We have to finish this.", "should_count": false, "why": "measured false hit: urgency, no background", "label_status": "agreed"}
+{"id": "context-37", "point": "context", "text": "It is for sure going to be big.", "should_count": false, "why": "measured false hit: 'is for' is filler here", "label_status": "agreed"}
+{"id": "context-38", "point": "context", "text": "Make it nice.", "should_count": false, "why": "a vague wish, no background", "label_status": "agreed"}
+{"id": "context-39", "point": "context", "text": "Please hurry.", "should_count": false, "why": "urgency, no background", "label_status": "agreed"}
+{"id": "context-40", "point": "context", "text": "Thanks in advance!", "should_count": false, "why": "politeness, no background", "label_status": "agreed"}
+{"id": "context-41", "point": "context", "text": "Let me know when it's done.", "should_count": false, "why": "a request to report back, no background", "label_status": "agreed"}
+{"id": "context-42", "point": "context", "text": "Be careful.", "should_count": false, "why": "a caution, no background", "label_status": "agreed"}
+{"id": "done-1", "point": "done", "text": "It should redirect to the dashboard after login.", "should_count": true, "why": "measured miss: 'should' + expected behaviour", "label_status": "agreed"}
+{"id": "done-2", "point": "done", "text": "Expected result: redirect to /dashboard after login.", "should_count": true, "why": "measured miss: label 'Expected result:'", "label_status": "agreed"}
+{"id": "done-3", "point": "done", "text": "Definition of done: deployed to staging and reviewed.", "should_count": true, "why": "measured miss: label 'Definition of done:'", "label_status": "agreed"}
+{"id": "done-4", "point": "done", "text": "Test it by logging in with a wrong password.", "should_count": true, "why": "measured miss: how to check it", "label_status": "agreed"}
+{"id": "done-5", "point": "done", "text": "Success means no more 500 errors in the logs.", "should_count": true, "why": "measured miss: 'success means'", "label_status": "agreed"}
+{"id": "done-6", "point": "done", "text": "I'll know it works when I can log in on Safari.", "should_count": true, "why": "measured miss: first-person check", "label_status": "agreed"}
+{"id": "done-7", "point": "done", "text": "It should work on mobile.", "should_count": true, "why": "measured miss: 'should work' + where", "label_status": "agreed"}
+{"id": "done-8", "point": "done", "text": "When I click Save, the changes should persist after refresh.", "should_count": true, "why": "measured miss: expected behaviour", "label_status": "agreed"}
+{"id": "done-9", "point": "done", "text": "The user should see a confirmation message.", "should_count": true, "why": "measured miss: expected result", "label_status": "agreed"}
+{"id": "done-10", "point": "done", "text": "Add a test that covers the bug.", "should_count": true, "why": "measured miss: a test as the finish line", "label_status": "agreed"}
+{"id": "done-11", "point": "done", "text": "It needs to pass the existing e2e tests.", "should_count": true, "why": "measured miss: tests that must pass", "label_status": "agreed"}
+{"id": "done-12", "point": "done", "text": "Confirm it works by running the app and logging in.", "should_count": true, "why": "measured miss: how to check it", "label_status": "agreed"}
+{"id": "done-13", "point": "done", "text": "Done when the form saves and the tests pass.", "should_count": true, "why": "'done when' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "done-14", "point": "done", "text": "It should return 200 and show a toast.", "should_count": true, "why": "expected result", "label_status": "agreed"}
+{"id": "done-15", "point": "done", "text": "Expected: the page loads in under 1 second.", "should_count": true, "why": "label 'Expected:' + measurable result", "label_status": "agreed"}
+{"id": "done-16", "point": "done", "text": "pytest tests/test_settings.py should pass.", "should_count": true, "why": "a command that should pass", "label_status": "agreed"}
+{"id": "done-17", "point": "done", "text": "Check it by changing the email and reloading.", "should_count": true, "why": "'check it by' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "done-18", "point": "done", "text": "Done: the new email shows after a refresh.", "should_count": true, "why": "label 'Done:'", "label_status": "agreed"}
+{"id": "done-19", "point": "done", "text": "Definition of done:\n- form saves\n- tests pass", "should_count": true, "why": "label + dash bullets", "label_status": "agreed"}
+{"id": "done-20", "point": "done", "text": "Verify by running npm test.", "should_count": true, "why": "'verify by' + command", "label_status": "agreed"}
+{"id": "done-21", "point": "done", "text": "Expected result: a green 'Saved' banner.", "should_count": true, "why": "label 'Expected result:'", "label_status": "agreed"}
+{"id": "done-22", "point": "done", "text": "When it's finished, all existing tests still pass.", "should_count": true, "why": "finish line: tests pass", "label_status": "agreed"}
+{"id": "done-23", "point": "done", "text": "Step 1: build it. Step 2: run npm test until it is green.", "should_count": true, "why": "'Step 1:' list ending in a check", "label_status": "agreed"}
+{"id": "done-24", "point": "done", "text": "The goal is that a user can change their password without contacting support.", "should_count": true, "why": "a testable outcome", "label_status": "agreed"}
+{"id": "done-25", "point": "done", "text": "Acceptance criteria: 1. email can change 2. a confirmation mail is sent", "should_count": true, "why": "label + numbered criteria", "label_status": "agreed"}
+{"id": "done-26", "point": "done", "text": "Make sure the e2e test for settings passes.", "should_count": true, "why": "a test that must pass", "label_status": "agreed"}
+{"id": "done-27", "point": "done", "text": "It's done when I can toggle dark mode and it sticks after logout.", "should_count": true, "why": "first-person 'done when'", "label_status": "agreed"}
+{"id": "done-28", "point": "done", "text": "Success: zero console errors on the page.", "should_count": true, "why": "label 'Success:' + measurable result", "label_status": "agreed"}
+{"id": "done-29", "point": "done", "text": "Use a 12px font.", "should_count": false, "why": "measured false hit: a size spec, not a finish line", "label_status": "agreed"}
+{"id": "done-30", "point": "done", "text": "The API returns a list of users.", "should_count": false, "why": "measured false hit: describes current behaviour", "label_status": "agreed"}
+{"id": "done-31", "point": "done", "text": "Put it in a new file.", "should_count": false, "why": "measured false hit: a location (docs/rubric.md lists 'put it in a' as partial Done by design)", "label_status": "agreed"}
+{"id": "done-32", "point": "done", "text": "It should be in the header.", "should_count": false, "why": "measured false hit: a location, not a result to check", "label_status": "agreed"}
+{"id": "done-33", "point": "done", "text": "The logo must stay.", "should_count": false, "why": "measured false hit: a constraint, not a finish line", "label_status": "agreed"}
+{"id": "done-34", "point": "done", "text": "About 30 minutes of work.", "should_count": false, "why": "measured false hit: an estimate, not a result", "label_status": "agreed"}
+{"id": "done-35", "point": "done", "text": "Output an error if the token is missing.", "should_count": false, "why": "measured false hit: a request, not how to check it", "label_status": "agreed"}
+{"id": "done-36", "point": "done", "text": "Do your best.", "should_count": false, "why": "no finish line", "label_status": "agreed"}
+{"id": "done-37", "point": "done", "text": "I'll test it later myself.", "should_count": false, "why": "says who checks, not what done looks like", "label_status": "agreed"}
+{"id": "done-38", "point": "done", "text": "It was done by a contractor last year.", "should_count": false, "why": "'done' in a story", "label_status": "agreed"}
+{"id": "done-39", "point": "done", "text": "Finish it quickly.", "should_count": false, "why": "urgency, no finish line", "label_status": "agreed"}
+{"id": "done-40", "point": "done", "text": "The tests folder is a mess.", "should_count": false, "why": "'tests' as a place, nothing to pass", "label_status": "agreed"}
+{"id": "example-1", "point": "example", "text": "See the profile page for reference.", "should_count": true, "why": "measured miss: 'see X for reference'", "label_status": "agreed"}
+{"id": "example-2", "point": "example", "text": "Reference: https://demo-shop.test/settings", "should_count": true, "why": "measured miss (link made generic): label 'Reference:' + link", "label_status": "agreed"}
+{"id": "example-3", "point": "example", "text": "Use the same layout as the profile page.", "should_count": true, "why": "measured miss: 'same layout as'", "label_status": "agreed"}
+{"id": "example-4", "point": "example", "text": "Follow the pattern in the billing page.", "should_count": true, "why": "measured miss: 'follow the pattern in'", "label_status": "agreed"}
+{"id": "example-5", "point": "example", "text": "Copy the style of the existing Card component.", "should_count": true, "why": "measured miss: 'copy the style of'", "label_status": "agreed"}
+{"id": "example-6", "point": "example", "text": "Model it on Vercel's account page.", "should_count": true, "why": "measured miss: 'model it on'", "label_status": "agreed"}
+{"id": "example-7", "point": "example", "text": "Mirror how the signup form handles validation.", "should_count": true, "why": "measured miss: 'mirror how'", "label_status": "agreed"}
+{"id": "example-8", "point": "example", "text": "Do it the way the orders page does it.", "should_count": true, "why": "measured miss: 'the way X does it'", "label_status": "agreed"}
+{"id": "example-9", "point": "example", "text": "Input: wrong password. Output: 'Invalid credentials'.", "should_count": true, "why": "measured miss: input/output pair", "label_status": "agreed"}
+{"id": "example-10", "point": "example", "text": "Here's a mockup: [image]", "should_count": true, "why": "measured miss: a mockup", "label_status": "agreed"}
+{"id": "example-11", "point": "example", "text": "I pasted a screenshot of what I want.", "should_count": true, "why": "measured miss: a screenshot", "label_status": "agreed"}
+{"id": "example-12", "point": "example", "text": "Same look as our marketing site.", "should_count": true, "why": "measured miss: 'same look as'", "label_status": "agreed"}
+{"id": "example-13", "point": "example", "text": "Make it look like the GitHub settings page.", "should_count": true, "why": "'like' + a named reference (recognised by rules v3)", "label_status": "agreed"}
+{"id": "example-14", "point": "example", "text": "For example, a toggle like the one on the profile page.", "should_count": true, "why": "'for example' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "example-15", "point": "example", "text": "e.g. name, email and avatar fields", "should_count": true, "why": "'e.g.' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "example-16", "point": "example", "text": "Such as the sections in Stripe's dashboard.", "should_count": true, "why": "'such as' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "example-17", "point": "example", "text": "Example: name 'Test User', theme 'dark', language 'en'.", "should_count": true, "why": "label 'Example:' + sample", "label_status": "agreed"}
+{"id": "example-18", "point": "example", "text": "Reference: demo-shop.test/settings", "should_count": true, "why": "label 'Reference:' + address", "label_status": "agreed"}
+{"id": "example-19", "point": "example", "text": "Reference: the profile screen.", "should_count": true, "why": "label 'Reference:' alone + what to copy", "label_status": "agreed"}
+{"id": "example-20", "point": "example", "text": "Like this: [Account] [Security] [Notifications] tabs.", "should_count": true, "why": "an inline sketch", "label_status": "agreed"}
+{"id": "example-21", "point": "example", "text": "The orders page does this well; copy it.", "should_count": true, "why": "a named reference to copy", "label_status": "agreed"}
+{"id": "example-22", "point": "example", "text": "Here's the JSON it should save: {\"theme\": \"dark\", \"lang\": \"en\"}", "should_count": true, "why": "a sample output", "label_status": "agreed"}
+{"id": "example-23", "point": "example", "text": "Sample output: 'Settings saved at 10:42'.", "should_count": true, "why": "label 'Sample output:'", "label_status": "agreed"}
+{"id": "example-24", "point": "example", "text": "Use the design in the Figma file I attached.", "should_count": true, "why": "an attached design", "label_status": "agreed"}
+{"id": "example-25", "point": "example", "text": "- see ProfilePage.tsx for the layout\n- reuse its Card styles", "should_count": true, "why": "dash bullets pointing at a reference", "label_status": "agreed"}
+{"id": "example-26", "point": "example", "text": "Step 1: look at billing.tsx as the model. Step 2: build settings the same way.", "should_count": true, "why": "'Step 1:' list naming a model", "label_status": "agreed"}
+{"id": "example-27", "point": "example", "text": "Match the look of the existing login page.", "should_count": true, "why": "'match the look of'", "label_status": "agreed"}
+{"id": "example-28", "point": "example", "text": "Base it on the notifications page we built in step 4.", "should_count": true, "why": "'base it on' + earlier project work", "label_status": "agreed"}
+{"id": "example-29", "point": "example", "text": "Something like Linear's preferences screen.", "should_count": true, "why": "'something like' + a named reference", "label_status": "agreed"}
+{"id": "example-30", "point": "example", "text": "I like the current design.", "should_count": false, "why": "measured false hit: 'like' is a verb of opinion", "label_status": "agreed"}
+{"id": "example-31", "point": "example", "text": "It looks like the login is broken.", "should_count": false, "why": "measured false hit: 'looks like' describes a symptom", "label_status": "agreed"}
+{"id": "example-32", "point": "example", "text": "It seems like a cache issue.", "should_count": false, "why": "measured false hit: 'seems like' is a guess", "label_status": "agreed"}
+{"id": "example-33", "point": "example", "text": "There are like 5 users.", "should_count": false, "why": "measured false hit: filler 'like'", "label_status": "agreed"}
+{"id": "example-34", "point": "example", "text": "Add examples to the docs.", "should_count": false, "why": "measured false hit: 'examples' is the thing to build", "label_status": "agreed"}
+{"id": "example-35", "point": "example", "text": "Fix the sample rate setting.", "should_count": false, "why": "measured false hit: 'sample' is a setting name", "label_status": "agreed"}
+{"id": "example-36", "point": "example", "text": "It fails the same way every time.", "should_count": false, "why": "measured false hit: 'the same way' describes a bug", "label_status": "agreed"}
+{"id": "example-37", "point": "example", "text": "I would like it soon.", "should_count": false, "why": "'would like' (docs/rubric.md known false positive)", "label_status": "agreed"}
+{"id": "example-38", "point": "example", "text": "I'd like a settings page.", "should_count": false, "why": "'I'd like' (docs/rubric.md known false positive)", "label_status": "agreed"}
+{"id": "example-39", "point": "example", "text": "Do whatever you think is best.", "should_count": false, "why": "no sample or reference", "label_status": "agreed"}
+{"id": "example-40", "point": "example", "text": "It feels slow.", "should_count": false, "why": "an impression, no reference", "label_status": "agreed"}
+{"id": "example-41", "point": "example", "text": "Like I said, it's urgent.", "should_count": false, "why": "'like I said' is filler", "label_status": "agreed"}
+{"id": "constraints-1", "point": "constraints", "text": "Avoid touching the database schema.", "should_count": true, "why": "measured miss: 'avoid'", "label_status": "agreed"}
+{"id": "constraints-2", "point": "constraints", "text": "Avoid any new npm packages.", "should_count": true, "why": "measured miss: 'avoid' + new packages", "label_status": "agreed"}
+{"id": "constraints-3", "point": "constraints", "text": "No external libraries.", "should_count": true, "why": "measured miss: 'no external'", "label_status": "agreed"}
+{"id": "constraints-4", "point": "constraints", "text": "No breaking changes.", "should_count": true, "why": "measured miss: 'no breaking changes'", "label_status": "agreed"}
+{"id": "constraints-5", "point": "constraints", "text": "Stick to the existing component library.", "should_count": true, "why": "measured miss: 'stick to'", "label_status": "agreed"}
+{"id": "constraints-6", "point": "constraints", "text": "Leave the auth flow alone.", "should_count": true, "why": "measured miss: 'leave X alone'", "label_status": "agreed"}
+{"id": "constraints-7", "point": "constraints", "text": "Use TypeScript.", "should_count": true, "why": "measured miss: 'use' + a required tool", "label_status": "agreed"}
+{"id": "constraints-8", "point": "constraints", "text": "Use React Hook Form for the form.", "should_count": true, "why": "measured miss: 'use' + a required library", "label_status": "agreed"}
+{"id": "constraints-9", "point": "constraints", "text": "Prefer server components over client components.", "should_count": true, "why": "measured miss: 'prefer X over Y'", "label_status": "agreed"}
+{"id": "constraints-10", "point": "constraints", "text": "Should not require a migration.", "should_count": true, "why": "measured miss: 'should not'", "label_status": "agreed"}
+{"id": "constraints-11", "point": "constraints", "text": "Limit it to the settings page.", "should_count": true, "why": "measured miss: 'limit it to'", "label_status": "agreed"}
+{"id": "constraints-12", "point": "constraints", "text": "We can't use any paid services.", "should_count": true, "why": "measured miss: 'can't use'", "label_status": "agreed"}
+{"id": "constraints-13", "point": "constraints", "text": "Don't touch the auth code.", "should_count": true, "why": "'don't touch' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "constraints-14", "point": "constraints", "text": "No new dependencies.", "should_count": true, "why": "'no new' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "constraints-15", "point": "constraints", "text": "Keep it under 200 lines.", "should_count": true, "why": "'keep ... under' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "constraints-16", "point": "constraints", "text": "Only change files in src/settings/.", "should_count": true, "why": "'only change'", "label_status": "agreed"}
+{"id": "constraints-17", "point": "constraints", "text": "Must work on mobile.", "should_count": true, "why": "'must work on'", "label_status": "agreed"}
+{"id": "constraints-18", "point": "constraints", "text": "Use Tailwind, no custom CSS.", "should_count": true, "why": "'use Tailwind' + 'no custom'", "label_status": "agreed"}
+{"id": "constraints-19", "point": "constraints", "text": "Do not change the database schema.", "should_count": true, "why": "'do not change'", "label_status": "agreed"}
+{"id": "constraints-20", "point": "constraints", "text": "Constraints: no new packages, keep the current API.", "should_count": true, "why": "section label 'Constraints:'", "label_status": "agreed"}
+{"id": "constraints-21", "point": "constraints", "text": "Without breaking the existing tests.", "should_count": true, "why": "'without breaking'", "label_status": "agreed"}
+{"id": "constraints-22", "point": "constraints", "text": "- no new libraries\n- don't rename any routes", "should_count": true, "why": "dash bullets of limits", "label_status": "agreed"}
+{"id": "constraints-23", "point": "constraints", "text": "Step 6 of the roadmap: keep the same API as step 5.", "should_count": true, "why": "progress framing + a limit", "label_status": "agreed"}
+{"id": "constraints-24", "point": "constraints", "text": "Never store the password in plain text.", "should_count": true, "why": "'never' + a rule", "label_status": "agreed"}
+{"id": "constraints-25", "point": "constraints", "text": "It has to stay compatible with Python 3.12.", "should_count": true, "why": "'has to stay compatible'", "label_status": "agreed"}
+{"id": "constraints-26", "point": "constraints", "text": "Rules: 1. no inline styles 2. no global state", "should_count": true, "why": "label + numbered limits", "label_status": "agreed"}
+{"id": "constraints-27", "point": "constraints", "text": "Make sure it stays accessible (WCAG AA).", "should_count": true, "why": "a required standard", "label_status": "agreed"}
+{"id": "constraints-28", "point": "constraints", "text": "Constraints: TypeScript, existing components.", "should_count": true, "why": "label 'Constraints:' alone + limits", "label_status": "agreed"}
+{"id": "constraints-29", "point": "constraints", "text": "It only happens on Safari.", "should_count": false, "why": "measured false hit: 'only' describes a bug", "label_status": "agreed"}
+{"id": "constraints-30", "point": "constraints", "text": "I don't know why it breaks.", "should_count": false, "why": "measured false hit: 'don't' in a bug story", "label_status": "agreed"}
+{"id": "constraints-31", "point": "constraints", "text": "I keep getting logged out.", "should_count": false, "why": "measured false hit: 'keep' describes a symptom", "label_status": "agreed"}
+{"id": "constraints-32", "point": "constraints", "text": "The page loads without the header.", "should_count": false, "why": "measured false hit: 'without' describes a symptom", "label_status": "agreed"}
+{"id": "constraints-33", "point": "constraints", "text": "There must be a bug somewhere.", "should_count": false, "why": "measured false hit: 'must' is a guess", "label_status": "agreed"}
+{"id": "constraints-34", "point": "constraints", "text": "It never loads.", "should_count": false, "why": "measured false hit: 'never' describes a symptom", "label_status": "agreed"}
+{"id": "constraints-35", "point": "constraints", "text": "Users using Safari see it.", "should_count": false, "why": "measured false hit: 'using' describes who", "label_status": "agreed"}
+{"id": "constraints-36", "point": "constraints", "text": "Only one user reported it.", "should_count": false, "why": "'only' counts reports, no limit", "label_status": "agreed"}
+{"id": "constraints-37", "point": "constraints", "text": "The page keeps reloading.", "should_count": false, "why": "'keeps' describes a symptom", "label_status": "agreed"}
+{"id": "constraints-38", "point": "constraints", "text": "It works without problems on Chrome.", "should_count": false, "why": "'without' describes current behaviour", "label_status": "agreed"}
+{"id": "constraints-39", "point": "constraints", "text": "Do it however you like.", "should_count": false, "why": "explicitly no limits", "label_status": "agreed"}
+{"id": "plan-1", "point": "plan", "text": "First, read the code. Then add the page.", "should_count": true, "why": "measured miss: 'first ... then' across a full stop", "label_status": "agreed"}
+{"id": "plan-2", "point": "plan", "text": "Plan:\n- add route\n- add form\n- connect API", "should_count": true, "why": "measured miss: label 'Plan:' + dash bullets", "label_status": "agreed"}
+{"id": "plan-3", "point": "plan", "text": "- read auth.ts\n- find why the session expires\n- fix it", "should_count": true, "why": "measured miss: dash-bullet steps", "label_status": "agreed"}
+{"id": "plan-4", "point": "plan", "text": "Step 1: reproduce the bug. Step 2: write a failing test. Step 3: fix it.", "should_count": true, "why": "measured miss: 'Step 1: ... Step 2:'", "label_status": "agreed"}
+{"id": "plan-5", "point": "plan", "text": "Let's plan this out before implementing.", "should_count": true, "why": "measured miss: 'let's plan'", "label_status": "agreed"}
+{"id": "plan-6", "point": "plan", "text": "Write a plan, don't code yet.", "should_count": true, "why": "measured miss: 'write a plan'", "label_status": "agreed"}
+{"id": "plan-7", "point": "plan", "text": "I want a plan, then the code.", "should_count": true, "why": "measured miss: first-person 'I want a plan'", "label_status": "agreed"}
+{"id": "plan-8", "point": "plan", "text": "Outline the approach first.", "should_count": true, "why": "measured miss: 'outline the approach first'", "label_status": "agreed"}
+{"id": "plan-9", "point": "plan", "text": "Write the plan in PLAN.md first.", "should_count": true, "why": "measured miss: 'write the plan ... first'", "label_status": "agreed"}
+{"id": "plan-10", "point": "plan", "text": "Draft a step-by-step plan, then implement it.", "should_count": true, "why": "measured miss: 'draft a plan, then'", "label_status": "agreed"}
+{"id": "plan-11", "point": "plan", "text": "Break it into small tasks.", "should_count": true, "why": "measured miss: 'break it into tasks'", "label_status": "agreed"}
+{"id": "plan-12", "point": "plan", "text": "Phase 1 is the UI; phase 2 is persistence.", "should_count": true, "why": "measured miss: 'Phase 1 ... phase 2'", "label_status": "agreed"}
+{"id": "plan-13", "point": "plan", "text": "Begin with the form, after that the API call.", "should_count": true, "why": "measured miss: 'begin with ... after that'", "label_status": "agreed"}
+{"id": "plan-14", "point": "plan", "text": "Use plan mode.", "should_count": true, "why": "measured miss: 'plan mode'", "label_status": "agreed"}
+{"id": "plan-15", "point": "plan", "text": "First list the files you'll change, then build it.", "should_count": true, "why": "'first ... then' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "plan-16", "point": "plan", "text": "Outline first.", "should_count": true, "why": "'outline first' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "plan-17", "point": "plan", "text": "Wait for my OK before writing code.", "should_count": true, "why": "'wait for my OK' (recognised by rules v3)", "label_status": "agreed"}
+{"id": "plan-18", "point": "plan", "text": "Show me the steps first.", "should_count": true, "why": "'show me the steps'", "label_status": "agreed"}
+{"id": "plan-19", "point": "plan", "text": "1. add the route 2. add the form 3. add tests", "should_count": true, "why": "numbered steps (recognised by rules v3)", "label_status": "agreed"}
+{"id": "plan-20", "point": "plan", "text": "First show me a short plan.", "should_count": true, "why": "'first show me a short plan'", "label_status": "agreed"}
+{"id": "plan-21", "point": "plan", "text": "Plan: add the route, then the form, then the API call.", "should_count": true, "why": "label 'Plan:' + order", "label_status": "agreed"}
+{"id": "plan-22", "point": "plan", "text": "Walk me through the steps before coding.", "should_count": true, "why": "'walk me through the steps'", "label_status": "agreed"}
+{"id": "plan-23", "point": "plan", "text": "Before changing anything, explain the approach.", "should_count": true, "why": "'before changing' + approach", "label_status": "agreed"}
+{"id": "plan-24", "point": "plan", "text": "This is step 6 of the roadmap. First re-read step 5's code, then extend it.", "should_count": true, "why": "progress framing + order", "label_status": "agreed"}
+{"id": "plan-25", "point": "plan", "text": "Steps:\n1) read settings.py\n2) add the form\n3) test it", "should_count": true, "why": "label 'Steps:' + numbered list", "label_status": "agreed"}
+{"id": "plan-26", "point": "plan", "text": "Check with me after each step.", "should_count": true, "why": "'check with me after each'", "label_status": "agreed"}
+{"id": "plan-27", "point": "plan", "text": "Break it into steps and do them one by one.", "should_count": true, "why": "'break it into steps'", "label_status": "agreed"}
+{"id": "plan-28", "point": "plan", "text": "Propose a plan and wait for my approval.", "should_count": true, "why": "'propose a plan and wait'", "label_status": "agreed"}
+{"id": "plan-29", "point": "plan", "text": "First the page loads, then it goes blank.", "should_count": false, "why": "measured false hit: a bug story, not an order of work", "label_status": "agreed"}
+{"id": "plan-30", "point": "plan", "text": "Users can propose changes.", "should_count": false, "why": "measured false hit: 'propose' is a feature", "label_status": "agreed"}
+{"id": "plan-31", "point": "plan", "text": "Before you log in, the page flashes.", "should_count": false, "why": "measured false hit: 'before you' in a bug story", "label_status": "agreed"}
+{"id": "plan-32", "point": "plan", "text": "Upload files one at a time.", "should_count": false, "why": "measured false hit: a feature rule, not a plan", "label_status": "agreed"}
+{"id": "plan-33", "point": "plan", "text": "Add a step by step onboarding wizard.", "should_count": false, "why": "measured false hit: 'step by step' is the thing to build", "label_status": "agreed"}
+{"id": "plan-34", "point": "plan", "text": "Fields: 1. name 2. email 3. password", "should_count": false, "why": "measured false hit: a numbered list of requirements", "label_status": "agreed"}
+{"id": "plan-35", "point": "plan", "text": "Start by default on the General tab.", "should_count": false, "why": "measured false hit: 'start by' describes a default", "label_status": "agreed"}
+{"id": "plan-36", "point": "plan", "text": "Show me the plan page.", "should_count": false, "why": "'the plan page' (docs/rubric.md known false positive)", "label_status": "agreed"}
+{"id": "plan-37", "point": "plan", "text": "The steps remaining are unclear.", "should_count": false, "why": "'the steps remaining' (docs/rubric.md known false positive)", "label_status": "agreed"}
+{"id": "plan-38", "point": "plan", "text": "Check the pricing plans table.", "should_count": false, "why": "'plans' as a thing", "label_status": "agreed"}
+{"id": "plan-39", "point": "plan", "text": "The first time I opened it, it crashed.", "should_count": false, "why": "'first time' (docs/rubric.md known false positive)", "label_status": "agreed"}
+{"id": "plan-40", "point": "plan", "text": "Enter the first name and last name.", "should_count": false, "why": "'first name' (docs/rubric.md known false positive)", "label_status": "agreed"}

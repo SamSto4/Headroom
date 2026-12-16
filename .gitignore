@@ -1,0 +1,39 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Secrets: never committed. Templates stay tracked.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+# Ralph loop state (the ralph-loop plugin writes it in .claude/)
+.claude/ralph-loop.local.md
+.claude/.ralph-loop.local.md
+# Local Claude Code files (per machine; .claude/settings.json stays tracked)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/launch.json
+# Real data never goes in the repo (synthetic fixtures only): Headroom's folder and stray copies
+.headroom/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+mod-log/
+/snapshot.json
+/nudges.json
+/app.json
+# Filled-in feedback forms (FEEDBACK.md copies): never committed
+feedback-*.md
+
+# uv writes this on every `uv run`; the project does not pin with it.
+uv.lock

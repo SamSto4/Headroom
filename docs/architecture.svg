@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Headroom architecture, checked against the code. If a name or number drawn here changes, redraw this.
+     The Model Router carries a PLANNED tag until it is on main: remove the tag then. -->
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-title arch-desc" viewBox="0 0 1120 790" width="1120" height="790">
+  <title id="arch-title">How Headroom fits together</title>
+  <desc id="arch-desc">Three layers and one loop. Inside Claude Code, the Headroom mod (Prompt Coach, Token Optimizer, and a planned Model Router) runs when you press Enter in under 300 ms with no network and no AI. The Prompt Coach reads one pre-built snapshot file. In the background, Python reads Claude Code's logs, ingests them into the local data folder (a SQLite file plus the mod's own logs), builds a memory profile from it, and writes the snapshot file from that profile; so the mod's own results shape the next snapshot. The Flask app on 127.0.0.1 reads the same data folder. Plan and write and the Advisor can use your own Claude Code only if you opt in.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0C0D0A"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5A5E55"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#F3F4F1"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="790" fill="#F3F4F1"/>
+
+  <g font-family="Geist, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="44" y="38" font-size="22" font-weight="700" fill="#0C0D0A">How Headroom fits together</text>
+    <text x="44" y="60" font-size="13.5" fill="#5A5E55">At Enter the mod reads one pre-built snapshot file and never waits for Python. The heavy work runs in the background.</text>
+
+    <!-- Layer 1: the mod, inside Claude Code (the hot path) -->
+    <rect x="20" y="80" width="1080" height="212" rx="14" fill="#0C0D0A"/>
+    <text x="44" y="108" font-size="11.5" font-weight="700" letter-spacing="1" fill="#A3A898">INSIDE CLAUDE CODE · THE HEADROOM MOD · RUNS WHEN YOU PRESS ENTER</text>
+    <text x="44" y="128" font-size="13" fill="#F3F4F1">Under 300 ms, no network, no AI model. If a step fails, your prompt still goes through.</text>
+
+    <rect x="44" y="186" width="96" height="48" rx="24" fill="#F3F4F1"/>
+    <text x="92" y="207" font-size="13" font-weight="700" fill="#0C0D0A" text-anchor="middle">You press</text>
+    <text x="92" y="224" font-size="13" font-weight="700" fill="#0C0D0A" text-anchor="middle">Enter</text>
+    <path d="M143 210 L161 210" stroke="#F3F4F1" stroke-width="1.6" fill="none" marker-end="url(#arrow-light)"/>
+
+    <rect x="164" y="148" width="292" height="124" rx="10" fill="#1F211B" stroke="#2A2D25"/>
+    <text x="180" y="176" font-size="15" font-weight="700" fill="#C8FF3E">Prompt Coach</text>
+    <g font-size="13" fill="#F3F4F1">
+      <text x="180" y="198">7-point rubric, scored out of 10</text>
+      <text x="180" y="217">Under 3 points: held once</text>
+      <text x="180" y="236">3–4: a tip. 5 or more: quiet.</text>
+      <text x="180" y="255">Never rewrites your prompt.</text>
+    </g>
+
+    <rect x="474" y="148" width="292" height="124" rx="10" fill="#1F211B" stroke="#2A2D25"/>
+    <text x="490" y="176" font-size="15" font-weight="700" fill="#C8FF3E">Token Optimizer</text>
+    <g font-size="13" fill="#F3F4F1">
+      <text x="490" y="198">Reads your 5-hour usage and context</text>
+      <text x="490" y="217">Shows one skill nudge, like /caveman</text>
+      <text x="490" y="236">at 80%. Rules: skills/nudges.json</text>
+      <text x="490" y="255">10% of nudges held back to measure</text>
+    </g>
+
+    <rect x="784" y="148" width="292" height="124" rx="10" fill="#1F211B" stroke="#2A2D25"/>
+    <text x="800" y="176" font-size="15" font-weight="700" fill="#C8FF3E">Model Router</text>
+    <rect x="968" y="160" width="92" height="22" rx="11" fill="none" stroke="#A3A898" stroke-width="1"/>
+    <text x="1014" y="175" font-size="10.5" font-weight="700" letter-spacing="1" fill="#A3A898" text-anchor="middle">PLANNED</text>
+    <g font-size="13" fill="#F3F4F1">
+      <text x="800" y="198">Picks a tier by simple rules:</text>
+      <text x="800" y="217">small, medium or large agent.</text>
+      <text x="800" y="236">ESCALATE moves a job up one tier.</text>
+      <text x="800" y="255">Your own model choice always wins.</text>
+    </g>
+
+    <!-- Layer 2: background Python. The chain runs right to left and closes the loop at the Prompt Coach. -->
+    <rect x="20" y="340" width="1080" height="192" rx="14" fill="#FFFFFF" stroke="#0C0D0A" stroke-width="1.5"/>
+    <text x="230" y="368" font-size="11.5" font-weight="700" letter-spacing="1" fill="#5A5E55">IN THE BACKGROUND · PYTHON</text>
+    <text x="230" y="388" font-size="13" fill="#0C0D0A">Never at Enter, so the mod never waits for it.</text>
+
+    <rect x="904" y="408" width="172" height="104" rx="10" fill="#F3F4F1" stroke="#5A5E55" stroke-width="1.2"/>
+    <text x="920" y="438" font-size="14" font-weight="700" fill="#0C0D0A">Claude Code logs</text>
+    <text x="920" y="460" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0C0D0A">~/.claude/projects</text>
+    <text x="920" y="479" font-size="13" fill="#5A5E55">read-only</text>
+
+    <rect x="689" y="408" width="172" height="104" rx="10" fill="#F3F4F1" stroke="#0C0D0A" stroke-width="1.2"/>
+    <text x="705" y="438" font-size="14" font-weight="700" fill="#0C0D0A">Ingest + analytics</text>
+    <text x="705" y="460" font-size="13" fill="#0C0D0A">counts each reply once</text>
+    <text x="705" y="479" font-size="13" fill="#0C0D0A">tags project and chat</text>
+
+    <path d="M474 418 A86 10 0 0 1 646 418 L646 502 A86 10 0 0 1 474 502 Z" fill="#F3F4F1" stroke="#0C0D0A" stroke-width="2"/>
+    <ellipse cx="560" cy="418" rx="86" ry="10" fill="#E4E6DF" stroke="#0C0D0A" stroke-width="2"/>
+    <text x="490" y="445" font-size="14" font-weight="700" fill="#0C0D0A">Data folder</text>
+    <text x="490" y="465" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#0C0D0A">~/.headroom</text>
+    <text x="490" y="484" font-size="13" fill="#0C0D0A">SQLite file + mod logs</text>
+
+    <rect x="259" y="408" width="172" height="104" rx="10" fill="#F3F4F1" stroke="#0C0D0A" stroke-width="1.2"/>
+    <text x="275" y="434" font-size="14" font-weight="700" fill="#0C0D0A">Memory</text>
+    <text x="275" y="455" font-size="13" fill="#0C0D0A">profile: your habits</text>
+    <path d="M275 464 L415 464" stroke="#C9CCC2" stroke-width="1" fill="none"/>
+    <text x="275" y="483" font-size="13" fill="#5A5E55">past prompts +</text>
+    <text x="275" y="501" font-size="13" fill="#5A5E55">hybrid search</text>
+
+    <rect x="44" y="408" width="172" height="104" rx="10" fill="#C8FF3E" stroke="#0C0D0A" stroke-width="2"/>
+    <text x="60" y="438" font-size="14" font-weight="700" fill="#0C0D0A">Snapshot file</text>
+    <text x="60" y="460" font-size="13" fill="#0C0D0A">your usual misses</text>
+    <text x="60" y="479" font-size="13" fill="#0C0D0A">this project's misses</text>
+
+    <g stroke="#0C0D0A" stroke-width="1.6" fill="none">
+      <path d="M901 460 L864 460" marker-end="url(#arrow)"/>
+      <path d="M686 460 L649 460" marker-end="url(#arrow)"/>
+      <path d="M471 460 L434 460" marker-end="url(#arrow)"/>
+      <path d="M256 460 L219 460" marker-end="url(#arrow)"/>
+    </g>
+    <g font-size="12" fill="#5A5E55" text-anchor="middle">
+      <text x="882.5" y="451">reads</text>
+      <text x="667.5" y="451">stores</text>
+      <text x="452.5" y="451">feeds</text>
+      <text x="237.5" y="451">profile</text>
+    </g>
+
+    <path d="M560 512 L560 577" stroke="#0C0D0A" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="570" y="561" font-size="12" fill="#0C0D0A">read by the app</text>
+
+    <!-- Links between the mod and the background layer (drawn after both panels so neither hides them) -->
+    <path d="M190 405 L190 295" stroke="#0C0D0A" stroke-width="2.4" fill="none" marker-end="url(#arrow)"/>
+    <text x="202" y="324" font-size="12" font-weight="700" fill="#0C0D0A">snapshot, read at Enter by the Prompt Coach</text>
+
+    <path d="M560 292 L560 405" stroke="#0C0D0A" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <text x="570" y="324" font-size="12" fill="#0C0D0A">writes its hold + nudge logs</text>
+
+    <path d="M1000 292 L1000 405" stroke="#5A5E55" stroke-width="1.6" fill="none" marker-end="url(#arrow-muted)"/>
+    <text x="990" y="324" font-size="12" fill="#5A5E55" text-anchor="end">Claude Code writes its own logs</text>
+
+    <!-- Layer 3: the app -->
+    <rect x="20" y="580" width="1080" height="164" rx="14" fill="#FFFFFF" stroke="#0C0D0A" stroke-width="1.5"/>
+    <text x="44" y="608" font-size="11.5" font-weight="700" letter-spacing="1" fill="#5A5E55">THE APP · LOCAL ONLY</text>
+    <text x="44" y="628" font-size="13" fill="#0C0D0A">Flask on 127.0.0.1, opened from the mod's title. No other computer can reach it.</text>
+
+    <g stroke="#0C0D0A" stroke-width="1.2" fill="#F3F4F1">
+      <rect x="44" y="658" width="100" height="56" rx="9"/>
+      <rect x="156" y="658" width="140" height="56" rx="9"/>
+      <rect x="308" y="658" width="110" height="56" rx="9"/>
+      <rect x="454" y="658" width="150" height="56" rx="9"/>
+      <rect x="616" y="658" width="110" height="56" rx="9"/>
+    </g>
+    <g font-size="13.5" font-weight="700" fill="#0C0D0A">
+      <text x="56" y="682">Home</text>
+      <text x="168" y="682">Analytics</text>
+      <text x="320" y="682">Profile</text>
+      <text x="466" y="682">Plan and write</text>
+      <text x="628" y="682">Advisor</text>
+    </g>
+    <g font-size="11.5" fill="#5A5E55">
+      <text x="56" y="701">five cards</text>
+      <text x="168" y="701">scores and tokens</text>
+      <text x="320" y="701">your habits</text>
+      <text x="466" y="701">form to prompt</text>
+      <text x="628" y="701">ranked tips</text>
+    </g>
+
+    <rect x="440" y="646" width="300" height="80" rx="12" fill="none" stroke="#0C0D0A" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M743 686 L797 686" stroke="#0C0D0A" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+    <text x="770" y="677" font-size="12" fill="#0C0D0A" text-anchor="middle">opt-in</text>
+
+    <rect x="800" y="646" width="276" height="80" rx="12" fill="#FFFFFF" stroke="#0C0D0A" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="816" y="672" font-size="14" font-weight="700" fill="#0C0D0A">Your own Claude Code</text>
+    <text x="816" y="692" font-size="13" fill="#0C0D0A">Used only if you opt in. Sends</text>
+    <text x="816" y="710" font-size="13" fill="#0C0D0A">summaries, not prompts. Daily cap.</text>
+
+    <text x="44" y="772" font-size="12.5" fill="#5A5E55">Everything here stays on your computer. Nothing is sent anywhere unless you switch on an opt-in feature (dashed).</text>
+  </g>
+</svg>

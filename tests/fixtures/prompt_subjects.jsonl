@@ -1,0 +1,19 @@
+{"prompt": "fix the login page bug where users get logged out after refreshing", "subject": "the login page bug"}
+{"prompt": "build a dashboard that tracks monthly expenses for my small team", "subject": "the dashboard"}
+{"prompt": "refactor the payment service to use the new stripe client", "subject": "the payment service"}
+{"prompt": "make the onboarding emails sound friendlier", "subject": "the onboarding emails"}
+{"prompt": "add dark mode to the settings screen in src/app/settings.tsx", "subject": "dark mode"}
+{"prompt": "Build my portfolio site.", "subject": "your portfolio site"}
+{"prompt": "create our pricing page, with three tiers", "subject": "your pricing page"}
+{"prompt": "fix this bug", "subject": "this bug"}
+{"prompt": "write tests", "subject": "tests"}
+{"prompt": "fix src/app/page.tsx so the header is sticky", "subject": "src/app/page.tsx"}
+{"prompt": "fix `src/api/client.ts`: it times out", "subject": "src/api/client.ts"}
+{"prompt": "fix it so that the tests pass", "subject": ""}
+{"prompt": "make sure you build a landing page for my bakery", "subject": "the landing page"}
+{"prompt": "build a really nice looking modern landing page for us", "subject": ""}
+{"prompt": "build something cool", "subject": ""}
+{"prompt": "can you help me with my essay", "subject": ""}
+{"prompt": "set up a staging server on fly.io", "subject": "the staging server"}
+{"prompt": "Fix the “checkout” button", "subject": "the checkout button"}
+{"prompt": "😀 build the 🚀 rocket page", "subject": "the 🚀 rocket page"}

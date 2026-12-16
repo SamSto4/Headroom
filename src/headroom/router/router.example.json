@@ -1,0 +1,9 @@
+{
+  "_comment": "MADE-UP example. Copy to <Headroom data folder>/router.json and edit. Models are aliases (haiku, sonnet, opus), never model IDs; effort is low, medium, high, xhigh or max; agent is the name of the tier agent file Headroom installs in ~/.claude/agents/. The router only SUGGESTS: it never switches your model.",
+  "enabled": true,
+  "tiers": {
+    "small": {"model": "haiku", "effort": "low", "agent": "headroom-small"},
+    "medium": {"model": "sonnet", "effort": "medium", "agent": "headroom-medium"},
+    "large": {"model": "opus", "effort": "high", "agent": "headroom-large"}
+  }
+}

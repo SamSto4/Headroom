@@ -1,0 +1,6 @@
+{
+  "name": "headroom",
+  "version": "0.1.0",
+  "description": "Headroom prompt coach: scores a build prompt on 7 points at Enter, holds a weak one once and shows what to add.",
+  "types": "./types/index.d.ts"
+}
