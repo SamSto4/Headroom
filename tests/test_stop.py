@@ -2,6 +2,8 @@
 it says so and exits 0; `headroom` starts a fresh app after a stop."""
 
 import json
+import os
+import socket
 import stat
 import subprocess
 import sys
@@ -24,6 +26,53 @@ def _serve_in_a_thread(data):
         time.sleep(0.05)
     assert server.running_url(data), "the app did not start"
     return thread
+
+
+def _why_not_started(data, began, child=None, output=None, later=45):
+    """What a failed start looked like, for the assertion message. A CI machine can only be read
+    through its log, so a bare `assert None` there explains nothing. It tells apart an app that
+    never wrote its record, one that wrote it but cannot be reached, one that answers something
+    else, and one that is only slow (it keeps watching `later` more seconds and says when, if
+    ever, the app came up). Only called when the test has already failed."""
+    lines = [f"no healthy app after {time.monotonic() - began:.1f} s"]
+    body = _record_or_none(data / server.APP_FILE)
+    # Port and pid only: the record also holds the stop token, and CI logs can be public.
+    lines.append(f"app.json: port {body['port']}, pid {body.get('pid')}" if body else "app.json: not written")
+    if body:
+        port = int(body["port"])
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=5).close()
+            lines.append(f"port {port}: accepts connections")
+        except OSError as error:
+            lines.append(f"port {port}: {error!r}")
+        asked = time.monotonic()
+        try:
+            with server._LOCAL.open(f"http://127.0.0.1:{port}/api/health", timeout=5) as answer:
+                said = f"{answer.status} {answer.read(200)!r}"
+        except Exception as error:  # noqa: BLE001 (any failure is what we want to see)
+            said = repr(error)
+        # running_url gives up after 2 s, so a right answer that took longer still counts as down.
+        lines.append(f"/api/health: {said} in {time.monotonic() - asked:.1f} s")
+    waited = time.monotonic()
+    while server.running_url(data) is None and time.monotonic() < waited + later:
+        time.sleep(0.5)
+    total = time.monotonic() - began
+    lines.append(f"came up after {total:.1f} s" if server.running_url(data) else f"still not up after {total:.1f} s")
+    if child is not None:  # read after the wait, so a crash during it is not reported as running
+        code = child.poll()
+        lines.append("process: still running" if code is None else f"process: ended with code {code}")
+    if output is not None and output.exists():
+        lines.append("output:\n" + output.read_text(errors="replace")[-4000:])
+    return "\n".join(lines)
+
+
+def _record_or_none(path):
+    try:
+        body = json.loads(path.read_text())
+        int(body["port"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return body
 
 
 def test_serve_writes_its_port_pid_and_a_stop_token_for_this_user_only(tmp_path):
@@ -71,24 +120,39 @@ def test_the_stop_route_needs_the_token(tmp_path):
 
 def test_an_app_that_does_not_stop_itself_is_ended_by_its_id(tmp_path, monkeypatch):
     """An app with no stop route (an older Headroom) is ended through `platform.stop_process`."""
+    # Each step prints its time since the test launched it (the clock is shared by both
+    # processes), and the stack is dumped every 5 s while it runs, so a start that stalls on a CI
+    # machine shows in child.log where the time went, including before its first line.
     script = textwrap.dedent(
         f"""
+        import faulthandler, sys, time
+        faulthandler.dump_traceback_later(5, repeat=True)
+        def step(name):
+            print(f"{{time.monotonic() - float(sys.argv[1]):6.2f}} s  {{name}}", flush=True)
+        step("python started")
         import json, os
         from pathlib import Path
-        from werkzeug.serving import make_server
+        from headroom.web import server
         from headroom.web.app import create_app
-        s = make_server("127.0.0.1", 0, create_app(Path({str(tmp_path)!r}), Path({str(tmp_path)!r})))
+        step("imported")
+        app = create_app(Path({str(tmp_path)!r}), Path({str(tmp_path)!r}))
+        step("app made")
+        s = server.make_local_server(0, app)
+        step("listening")
         Path({str(tmp_path / server.APP_FILE)!r}).write_text(
             json.dumps({{"port": s.server_port, "pid": os.getpid(), "token": "t"}}))
+        step("record written")
         s.serve_forever()
         """
     )
-    child = subprocess.Popen([sys.executable, "-c", script])
+    output = tmp_path / "child.log"
+    began = time.monotonic()
+    with open(output, "wb") as out:
+        child = subprocess.Popen([sys.executable, "-c", script, str(began)], stdout=out, stderr=subprocess.STDOUT)
     try:
-        deadline = time.monotonic() + 15
-        while server.running_url(tmp_path) is None and time.monotonic() < deadline:
+        while server.running_url(tmp_path) is None and time.monotonic() < began + 15:
             time.sleep(0.1)
-        assert server.running_url(tmp_path)
+        assert server.running_url(tmp_path), _why_not_started(tmp_path, began, child, output)
         monkeypatch.setattr(server, "STOP_WAIT_SECONDS", 1)
         assert server.stop_platform(tmp_path) == "stopped"
         assert child.wait(timeout=10) is not None
@@ -133,17 +197,23 @@ def test_headroom_starts_a_fresh_app_after_a_stop(tmp_path, monkeypatch):
     monkeypatch.setenv("HEADROOM_DATA", str(data))  # the background app inherits it
     pids = []
     try:
+        began = time.monotonic()
         first = server.open_platform(data, open_browser=False)
-        assert first is not None
+        assert first is not None, _why_not_started(data, began, output=data / "app.log")
         pids.append(json.loads((data / server.APP_FILE).read_text())["pid"])
         assert server.stop_platform(data) == "stopped"
         assert server.running_url(data) is None
 
+        began = time.monotonic()
         second = server.open_platform(data, open_browser=False)
-        assert second is not None
+        assert second is not None, _why_not_started(data, began, output=data / "app.log")
         pids.append(json.loads((data / server.APP_FILE).read_text())["pid"])
         assert pids[1] != pids[0]
         assert server.stop_platform(data) == "stopped"
     finally:
         if server.running_url(data):  # never leave an app behind after a failed test
             server.stop_platform(data)
+        else:  # one that wrote its record but never answered (read safely: it may be going)
+            pid = (_record_or_none(data / server.APP_FILE) or {}).get("pid")
+            if isinstance(pid, int) and pid != os.getpid():
+                server.platform.stop_process(pid)

@@ -18,7 +18,15 @@
   <h2 id="learned-title" class="pf-card-title">What it has learned</h2>
   {% if p.status == "ok" %}
     {% set d = p.data %}
-    <p class="pf-note">From {{ d.tasks }} task{{ "" if d.tasks == 1 else "s" }}{% if d.average is not none %}, average {{ d.average }}/10{% endif %}. Recent tasks count more: a task's weight halves every {{ d.half_life_days|int }} days.</p>
+    {#- The average score of tasks, in the look of Home's score card. It is weighted the same way
+        as everything else in this card, so recent tasks count more. -#}
+    {% if d.average is not none %}
+    <p class="pf-average" data-average>
+      <span class="stat-label">Average prompt score</span>
+      <span class="stat-value">{{ "%.1f"|format(d.average) }}<span class="stat-unit"> / 10</span></span>
+    </p>
+    {% endif %}
+    <p class="pf-note">From {{ d.tasks }} task{{ "" if d.tasks == 1 else "s" }}. Recent tasks count more: a task's weight halves every {{ d.half_life_days|int }} days.</p>
     {% if not d.enough_data %}
     <p class="pf-note" data-few>Headroom learns habits from 10 tasks; until then the mod uses its built-in order.</p>
     {% endif %}

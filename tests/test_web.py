@@ -841,6 +841,31 @@ def test_running_url_finds_only_a_live_headroom_app(folders):
     assert server.running_url(data) is None
 
 
+def test_the_apps_server_starts_without_asking_dns(tmp_path, monkeypatch):
+    """`HTTPServer` would look up a name for 127.0.0.1 (`socket.getfqdn`); where reverse DNS is
+    slow that holds the app for seconds. The app's server never asks, and still answers."""
+    import socket
+    import threading
+
+    def no_dns(*args):
+        raise AssertionError("the app's server asked DNS for a name")
+
+    monkeypatch.setattr(socket, "getfqdn", no_dns)
+    source, data = tmp_path / "source", tmp_path / "data"
+    source.mkdir()
+    data.mkdir()
+    httpd = server.make_local_server(0, create_app(source, data))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{httpd.server_port}/api/health"
+        with server._LOCAL.open(url, timeout=5) as answer:  # noqa: S310 (local)
+            assert json.loads(answer.read())["app"] == "headroom"
+        assert httpd.multithread  # one thread per request, as werkzeug's threaded server
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
 class _FakeServer:
     """Stands for werkzeug's server: serving returns at once, after the test looks at app.json."""
 
@@ -860,7 +885,7 @@ class _FakeServer:
 
 def test_headroom_analytics_opens_the_app_at_the_component(tmp_path, monkeypatch, capsys):
     data, seen, opened = tmp_path / "data", [], []
-    monkeypatch.setattr(server, "make_server", lambda host, port, app, threaded: _FakeServer(data, seen))
+    monkeypatch.setattr(server, "make_local_server", lambda port, app: _FakeServer(data, seen))
     monkeypatch.setattr(server.platform, "open_url", opened.append)
     monkeypatch.setattr(server, "running_url", lambda data=None: None)
     server.serve(start="token-roadmap", data=data)
@@ -874,7 +899,7 @@ def test_a_second_app_leaves_the_running_apps_record_alone(tmp_path, monkeypatch
     data, seen = tmp_path / "data", []
     data.mkdir()
     (data / server.APP_FILE).write_text(json.dumps({"port": 5555, "pid": 1}))
-    monkeypatch.setattr(server, "make_server", lambda host, port, app, threaded: _FakeServer(data, seen))
+    monkeypatch.setattr(server, "make_local_server", lambda port, app: _FakeServer(data, seen))
     monkeypatch.setattr(server, "running_url", lambda data=None: "http://127.0.0.1:5555/")
     server.serve(open_browser=False, data=data)
     assert json.loads((data / server.APP_FILE).read_text())["port"] == 5555

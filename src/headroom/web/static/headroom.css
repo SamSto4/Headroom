@@ -494,6 +494,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .pf-label { margin-top: var(--space-2); font: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--graphite); }
 .pf-text { font: var(--text-body); }
 .pf-note, .pf-empty { font: var(--text-small); color: var(--graphite); }
+.pf-average { display: flex; flex-direction: column; gap: var(--space-1); }
 .pf-hint { font: 400 13px/18px var(--font-text); color: var(--graphite); }
 .pf-example { font: 400 13px/18px var(--font-text); color: var(--ink); }
 .pf-data, .pf-code { font: var(--text-data); }

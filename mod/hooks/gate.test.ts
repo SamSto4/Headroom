@@ -3,6 +3,7 @@ import type { TestBody } from 'claude-code/testing'
 
 import { addLine, asksQuestion, decide, endGoalQuestion, hash, isComplex } from './gate'
 import { GOLDEN } from './golden-cases'
+import { ENTER_BUDGET_MS, LOG_READ_MS } from './register'
 import { POINTS, paths, score } from './rubric'
 
 const TYPED = { origin: { kind: 'composer' }, wait: false } as const
@@ -232,7 +233,7 @@ test('the path rule stays fast on long runs of path characters (the Enter check 
   expect(paths('open http://localhost:5173/settings')).toEqual(['localhost:5173/settings'])
 })
 
-test('scoring stays fast on a long pasted log (the Enter check has 250 ms)', async () => {
+test("scoring stays fast on a long pasted log (within its share of the Enter check's 250 ms)", async () => {
   const texts = [
     'first '.repeat(5000),
     'first read it, then add it. ' + 'first '.repeat(5000),
@@ -243,10 +244,19 @@ test('scoring stays fast on a long pasted log (the Enter check has 250 ms)', asy
     'x'.repeat(30000),
     'add it. '.repeat(2500) + 'make it better',
   ]
+  // Scoring's share of the Enter check: its whole budget less the longest the hold log may take
+  // to read (150 ms). Each text takes about 10 ms on a laptop and grows in step with its length,
+  // so this passes on a slow CI machine and still fails a rule that blows up. The best of three
+  // runs, because the first run of new code is slower while the engine warms up.
+  const share = ENTER_BUDGET_MS - LOG_READ_MS
   for (const text of texts) {
-    const start = performance.now()
-    decide(text)
-    expect(`${text.slice(0, 12)}: ${performance.now() - start < 100}`).toBe(`${text.slice(0, 12)}: true`)
+    let best = Infinity
+    for (let run = 0; run < 3; run++) {
+      const start = performance.now()
+      decide(text)
+      best = Math.min(best, performance.now() - start)
+    }
+    expect(`${text.slice(0, 12)}: ${best < share ? 'in time' : `${best.toFixed(0)} ms`}`).toBe(`${text.slice(0, 12)}: in time`)
   }
 })
 

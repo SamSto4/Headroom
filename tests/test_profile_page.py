@@ -51,6 +51,25 @@ def test_the_page_shows_what_was_learned_with_an_example_of_each_missed_point(fu
     assert PROMPT_TEXT not in page
 
 
+def test_the_average_prompt_score_leads_what_was_learned(full):  # noqa: F811
+    c = client_for(full)
+    average = c.get("/api/profile").get_json()["profile"]["data"]["average"]
+    page = c.get("/profile").get_data(as_text=True)
+    block = re.search(r"<p class=\"pf-average\" data-average>(.*?)</p>", page, re.S)
+    assert block, "the average shows as its own block"
+    text = re.sub(r"<[^>]+>", "", block.group(1))
+    assert "Average prompt score" in text and f"{average:.1f}" in text and "/ 10" in text
+    # It comes first in the card, before the task count and the points missed.
+    assert page.index("data-average") < page.index("From 12 tasks") < page.index("The points you usually miss")
+    # Said once: the note under it no longer repeats the number.
+    assert ", average " not in page
+
+
+def test_no_average_block_before_anything_is_scored(data):
+    page = client_for(data).get("/profile").get_data(as_text=True)
+    assert "data-average" not in page and "Average prompt score" not in page
+
+
 def test_the_page_with_nothing_kept_says_no_data_yet_for_every_layer(data):
     page = client_for(data).get("/profile").get_data(as_text=True)
     for layer in ("profile", "snapshot", "episodes", "limit_hits"):

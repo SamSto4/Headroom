@@ -18,13 +18,14 @@ import json
 import logging
 import os
 import secrets
+import socketserver
 import sys
 import threading
 import time
 import urllib.request
 from pathlib import Path
 
-from werkzeug.serving import make_server
+from werkzeug.serving import ThreadedWSGIServer
 
 from headroom import platform
 from headroom.web.app import component_json, component_script, create_app
@@ -47,6 +48,22 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 # Calls to the app on 127.0.0.1 never go through a proxy: urllib would otherwise send them, and
 # the stop token, to HTTP_PROXY or the system proxy, which has no loopback exception.
 _LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+class _LoopbackServer(ThreadedWSGIServer):
+    """werkzeug's threaded server, minus one DNS lookup. `HTTPServer.server_bind` binds the socket
+    and then asks DNS for the name of the address (`socket.getfqdn`). For 127.0.0.1 that answer is
+    useless (werkzeug never reads it), and where reverse DNS is slow or blocked it holds the app
+    for seconds before it can answer. This binds the same way and names the address as it is."""
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+def make_local_server(port: int, app) -> ThreadedWSGIServer:  # noqa: ANN001 (a WSGI app)
+    """The app's server on 127.0.0.1 at `port` (0: any free port), one thread per request."""
+    return _LoopbackServer("127.0.0.1", port, app)
 
 
 def _data() -> Path:
@@ -111,7 +128,7 @@ def serve(
 
     # One line per request would fill app.log; errors still show.
     logging.getLogger("werkzeug").setLevel(logging.WARNING)
-    server = make_server("127.0.0.1", port, app, threaded=True)
+    server = make_local_server(port, app)
     stopping.append(server.shutdown)
     port = server.server_port
     page = f"analytics#{start}" if start else ""
