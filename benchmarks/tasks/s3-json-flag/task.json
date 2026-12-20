@@ -1,0 +1,6 @@
+{
+  "id": "s3-json-flag",
+  "kind": "specific",
+  "title": "Add --json to the counter CLI",
+  "module": "wc"
+}

@@ -1,0 +1,1 @@
+In cache.py, implement memoize(maxsize=128) as its docstring says: a decorator factory that caches results by positional arguments, evicts the least recently used entry when over maxsize (a hit counts as a use), and adds cache_info() returning {"hits": int, "misses": int} to the wrapped function. Keep the signature.

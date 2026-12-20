@@ -1,0 +1,6 @@
+{
+  "id": "s2-chunk",
+  "kind": "specific",
+  "title": "Chunk keeps the remainder",
+  "module": "chunks"
+}

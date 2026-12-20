@@ -1,0 +1,6 @@
+{
+  "id": "v6-cache",
+  "kind": "vague",
+  "title": "Add caching",
+  "module": "cache"
+}

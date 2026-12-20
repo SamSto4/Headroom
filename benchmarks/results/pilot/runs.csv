@@ -1,0 +1,19 @@
+arm,task,kind,rep,seed,model_pinned,claude_version,models_seen,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,total_tokens,cost_estimate_usd,turns,seconds,holds,passed,excluded,flags,started
+B,v6-cache,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1551,16079,102552,120190,0.090097,6,20.7,0,True,False,,2026-12-14T13:24:45Z
+B,v3-paginate,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,796,15341,102388,118533,0.079579,4,15.3,0,True,False,,2026-12-14T13:25:06Z
+B,s4-semver,specific,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,6,2427,17034,74094,93561,0.099827,4,20.0,0,True,False,,2026-12-14T13:25:22Z
+B,s4-semver,specific,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,10,2459,17246,135321,155036,0.107126,7,22.1,0,True,False,,2026-12-14T13:25:43Z
+A2,v6-cache,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1527,15632,101109,118276,0.087925,6,20.4,0,True,False,,2026-12-14T13:26:05Z
+A,v3-paginate,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,816,14959,101112,116895,0.078123,4,13.1,0,True,False,,2026-12-14T13:26:26Z
+A2,s4-semver,specific,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,6,1624,15924,72342,89896,0.087182,3,15.8,0,True,False,,2026-12-14T13:26:40Z
+A2,s4-semver,specific,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,6,2069,16119,72781,90975,0.092456,4,16.9,0,True,False,,2026-12-14T13:26:56Z
+A2,v3-paginate,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,807,14952,101160,116927,0.07801,4,10.9,0,False,False,,2026-12-14T13:27:13Z
+A,v6-cache,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1210,15448,101031,117697,0.084011,6,19.0,0,True,False,,2026-12-14T13:27:24Z
+B,v6-cache,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1348,15969,102568,119893,0.087629,6,17.2,0,True,False,,2026-12-14T13:27:44Z
+A,s4-semver,specific,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,4,1452,15638,41659,58753,0.081246,3,14.7,0,True,False,,2026-12-14T13:28:01Z
+A,s4-semver,specific,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,2134,16315,101646,120103,0.096781,6,20.2,0,True,False,,2026-12-14T13:28:17Z
+A,v6-cache,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1149,15351,101019,117527,0.083012,6,12.8,0,True,False,,2026-12-14T13:28:37Z
+A,v3-paginate,vague,2,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,715,14817,100962,116502,0.07653,4,10.5,0,True,False,,2026-12-14T13:28:50Z
+A2,v6-cache,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,1124,15913,100390,117435,0.084947,6,12.9,0,True,False,,2026-12-14T13:29:01Z
+A2,v3-paginate,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,805,14992,101112,116917,0.078145,4,10.9,0,True,False,,2026-12-14T13:29:15Z
+B,v3-paginate,vague,1,1,claude-sonnet-5-5,2.1.346 (Claude Code),claude-sonnet-5-5,8,685,15259,102356,118308,0.078138,4,11.8,0,True,False,,2026-12-14T13:29:26Z

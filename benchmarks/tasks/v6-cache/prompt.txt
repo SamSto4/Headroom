@@ -1,0 +1,1 @@
+Add caching so repeated calls are faster.

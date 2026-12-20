@@ -1,0 +1,6 @@
+{
+  "id": "s5-inventory",
+  "kind": "specific",
+  "title": "Inventory remove",
+  "module": "inventory"
+}
