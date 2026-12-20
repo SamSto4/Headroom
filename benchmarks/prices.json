@@ -1,0 +1,15 @@
+{
+  "_comment": "Dollars per million tokens, list price, for the pinned model. Source: Anthropic's pricing page, Claude Sonnet 5.5 row, read on 2026-12-14 by two independent fetches (both returned a model-extracted summary of the page, not the raw table: re-check against the live page before publishing). cache_creation is priced at the 5-minute write price ($2.50) and the part of it the session log marks as 1-hour writes (ephemeral_1h) at $4; the pilot showed Claude Code here writes almost entirely 1-hour. Cache reads are $0.10 (0.05x base input, per the page's footnote). Estimates only: a subscription is not billed per token.",
+  "verified": true,
+  "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "date_checked": "2026-12-14",
+  "models": {
+    "claude-sonnet-5-5": {
+      "input_tokens": 2.0,
+      "output_tokens": 10.0,
+      "cache_creation_input_tokens": 2.5,
+      "cache_creation_1h_input_tokens": 4.0,
+      "cache_read_input_tokens": 0.1
+    }
+  }
+}

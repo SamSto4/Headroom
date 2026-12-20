@@ -1,0 +1,6 @@
+{
+  "id": "v2-top-words",
+  "kind": "vague",
+  "title": "Most common words",
+  "module": "words"
+}

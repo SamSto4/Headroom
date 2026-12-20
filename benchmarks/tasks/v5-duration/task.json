@@ -1,0 +1,6 @@
+{
+  "id": "v5-duration",
+  "kind": "vague",
+  "title": "Duration parsing fails",
+  "module": "duration"
+}

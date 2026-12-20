@@ -1,0 +1,1 @@
+slugify gives bad slugs for some titles. Can you fix it?

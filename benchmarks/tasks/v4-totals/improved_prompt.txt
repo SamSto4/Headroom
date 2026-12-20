@@ -1,0 +1,1 @@
+In report.py, implement totals_by_category(rows) as its docstring says: sum each row's amount (a number or a string like "12.50") per category, a missing or blank category goes under "uncategorised", sums rounded to 2 decimals with no floating-point noise (0.1 + 0.2 must give 0.3), returned as a dict. Keep the signature.

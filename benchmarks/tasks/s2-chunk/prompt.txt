@@ -1,0 +1,1 @@
+In chunks.py, chunk(seq, size) drops the final short chunk (chunk([1, 2, 3, 4, 5], 2) returns [[1, 2], [3, 4]] but should return [[1, 2], [3, 4], [5]]). Fix it so the last chunk may be shorter, and make it raise ValueError when size is below 1. Keep the signature and return lists of lists.

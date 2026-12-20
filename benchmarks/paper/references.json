@@ -1,0 +1,67 @@
+[
+ {
+  "citation": "Anthropic. Hooks reference. Claude Code documentation.",
+  "url": "https://code.claude.com/docs/en/hooks",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Anthropic. Run Claude Code programmatically. Claude Code documentation.",
+  "url": "https://code.claude.com/docs/en/headless",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Anthropic. Explore the .claude directory. Claude Code documentation.",
+  "url": "https://code.claude.com/docs/en/claude-directory",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Anthropic. Plugins overview. Claude Code documentation.",
+  "url": "https://code.claude.com/docs/en/plugins",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Anthropic. Pricing. Claude API documentation.",
+  "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Anthropic. Prompt caching. Claude API documentation.",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "ccusage: usage analysis for coding-agent CLIs (GitHub repository).",
+  "url": "https://github.com/ryoppippi/ccusage",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Chen, L., Zaharia, M., Zou, J. FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. arXiv, 2023.",
+  "url": "https://arxiv.org/abs/2305.05176",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J. E., Kadous, M. W., Stoica, I. RouteLLM: Learning to Route LLMs with Preference Data. arXiv, 2024.",
+  "url": "https://arxiv.org/abs/2406.18665",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Yang, C., Shi, Y., Ma, Q., Liu, M. X., Kastner, C., Wu, T. What Prompts Don't Say: Understanding and Managing Underspecification in LLM Prompts. arXiv, 2025.",
+  "url": "https://arxiv.org/abs/2505.13360",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Akli, A., Papadakis, M., Cordy, M., Le Traon, Y. When Prompt Under-Specification Improves Code Correctness. arXiv, 2026.",
+  "url": "https://arxiv.org/abs/2604.24712",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., Narasimhan, K. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR 2024 (arXiv 2023).",
+  "url": "https://arxiv.org/abs/2310.06770",
+  "accessed": "2026-12-14"
+ },
+ {
+  "citation": "Miller, E. Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv, 2024.",
+  "url": "https://arxiv.org/abs/2411.00640",
+  "accessed": "2026-12-14"
+ }
+]

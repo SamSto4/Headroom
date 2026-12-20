@@ -1,0 +1,1 @@
+In slugify.py, fix slugify(text) so it follows its docstring: lowercase ASCII letters and digits only, one hyphen between words, accents stripped (Café -> cafe), punctuation as a separator, no leading or trailing hyphen, and an empty string when nothing is left. Do not change the function name or signature.

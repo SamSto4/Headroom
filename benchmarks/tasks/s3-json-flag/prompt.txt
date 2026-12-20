@@ -1,0 +1,1 @@
+In wc.py, add a --json flag to main(argv). With --json (before or after the file path) it should print the counts as one JSON object, {"lines": L, "words": W}, and return 0. Without the flag the output must stay exactly as it is now. Use only the standard library.

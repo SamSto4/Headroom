@@ -1,0 +1,6 @@
+{
+  "id": "s1-intervals",
+  "kind": "specific",
+  "title": "Merge intervals",
+  "module": "intervals"
+}

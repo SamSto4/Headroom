@@ -1,0 +1,1 @@
+In pager.py, fix paginate(items, page, per_page) so pages count from 1 (page 1 is the first per_page items), a page past the end returns [], page 0 returns [], and per_page below 1 raises ValueError. Keep the signature.

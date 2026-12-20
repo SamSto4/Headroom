@@ -1,0 +1,6 @@
+{
+  "id": "s6-token-bucket",
+  "kind": "specific",
+  "title": "Token bucket rate limiter",
+  "module": "bucket"
+}

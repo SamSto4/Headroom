@@ -1,0 +1,279 @@
+{
+  "n_runs": 18,
+  "excluded": [],
+  "synthetic": false,
+  "arms": {
+    "A": {
+      "runs": 6,
+      "passed": 6,
+      "pass": {
+        "rate": 1.0,
+        "lo": 0.6096569663469354,
+        "hi": 1.0,
+        "k": 6,
+        "n": 6
+      },
+      "median_total_tokens_passing": 117211.0,
+      "holds": 0
+    },
+    "A2": {
+      "runs": 6,
+      "passed": 5,
+      "pass": {
+        "rate": 0.8333333333333334,
+        "lo": 0.43649056343635395,
+        "hi": 0.9699474141282697,
+        "k": 5,
+        "n": 6
+      },
+      "median_total_tokens_passing": 116917,
+      "holds": 0
+    },
+    "B": {
+      "runs": 6,
+      "passed": 6,
+      "pass": {
+        "rate": 1.0,
+        "lo": 0.6096569663469354,
+        "hi": 1.0,
+        "k": 6,
+        "n": 6
+      },
+      "median_total_tokens_passing": 119213.0,
+      "holds": 0
+    }
+  },
+  "kinds": {
+    "all": {
+      "B_minus_A": {
+        "estimate": 2429.5,
+        "lo": 1609.5,
+        "hi": 65545.5,
+        "inside": true,
+        "tasks": 3
+      },
+      "B_minus_A_pct": {
+        "estimate": 2.065690575791586,
+        "lo": 1.3791951053355442,
+        "hi": 73.36404705461376,
+        "inside": true,
+        "tasks": 3
+      },
+      "C_minus_A": null,
+      "A2_minus_A": {
+        "estimate": 243.5,
+        "lo": -262.0,
+        "hi": 1547.0,
+        "inside": true,
+        "tasks": 3
+      },
+      "pass": {
+        "A": {
+          "rate": 1.0,
+          "lo": 0.6096569663469354,
+          "hi": 1.0,
+          "k": 6,
+          "n": 6
+        },
+        "A2": {
+          "rate": 0.8333333333333334,
+          "lo": 0.43649056343635395,
+          "hi": 0.9699474141282697,
+          "k": 5,
+          "n": 6
+        },
+        "B": {
+          "rate": 1.0,
+          "lo": 0.6096569663469354,
+          "hi": 1.0,
+          "k": 6,
+          "n": 6
+        }
+      },
+      "verdict_B": "not interpretable: only 3 tasks have passing runs in both arms (the rule needs at least 6)",
+      "verdict_C_upper_bound": "not estimable: no task has passing runs in both arms",
+      "B_minus_A_output_tokens": {
+        "estimate": 270.0,
+        "lo": -75.5,
+        "hi": 666.0,
+        "inside": true,
+        "tasks": 3
+      },
+      "B_minus_A_cache_read_input_tokens": {
+        "estimate": 1535.0,
+        "lo": 1276.0,
+        "hi": 63048.5,
+        "inside": true,
+        "tasks": 3
+      },
+      "B_minus_A_cache_creation_input_tokens": {
+        "estimate": 624.5,
+        "lo": 371.0,
+        "hi": 1269.5,
+        "inside": true,
+        "tasks": 3
+      },
+      "B_minus_A_input_tokens": {
+        "estimate": 0.0,
+        "lo": 0.0,
+        "hi": 4.0,
+        "inside": true,
+        "tasks": 3
+      }
+    },
+    "vague": {
+      "B_minus_A": {
+        "estimate": 2075.75,
+        "lo": 1567.5,
+        "hi": 2546.25,
+        "inside": true,
+        "tasks": 2
+      },
+      "B_minus_A_pct": {
+        "estimate": 1.7706439742542295,
+        "lo": 1.342187240188797,
+        "hi": 2.165730785172026,
+        "inside": true,
+        "tasks": 2
+      },
+      "C_minus_A": null,
+      "A2_minus_A": {
+        "estimate": 231.0,
+        "lo": -77.5,
+        "hi": 579.0,
+        "inside": true,
+        "tasks": 2
+      },
+      "pass": {
+        "A": {
+          "rate": 1.0,
+          "lo": 0.5100999795960008,
+          "hi": 1.0,
+          "k": 4,
+          "n": 4
+        },
+        "A2": {
+          "rate": 0.75,
+          "lo": 0.3006360524426366,
+          "hi": 0.9544139373553637,
+          "k": 3,
+          "n": 4
+        },
+        "B": {
+          "rate": 1.0,
+          "lo": 0.5100999795960008,
+          "hi": 1.0,
+          "k": 4,
+          "n": 4
+        }
+      },
+      "verdict_B": "not interpretable: only 2 tasks have passing runs in both arms (the rule needs at least 6)",
+      "verdict_C_upper_bound": "not estimable: no task has passing runs in both arms",
+      "B_minus_A_output_tokens": {
+        "estimate": 122.5,
+        "lo": -75.5,
+        "hi": 336.0,
+        "inside": true,
+        "tasks": 2
+      },
+      "B_minus_A_cache_read_input_tokens": {
+        "estimate": 1435.0,
+        "lo": 1289.5,
+        "hi": 1542.0,
+        "inside": true,
+        "tasks": 2
+      },
+      "B_minus_A_cache_creation_input_tokens": {
+        "estimate": 518.25,
+        "lo": 356.0,
+        "hi": 676.25,
+        "inside": true,
+        "tasks": 2
+      },
+      "B_minus_A_input_tokens": {
+        "estimate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "inside": true,
+        "tasks": 2
+      }
+    },
+    "specific": {
+      "B_minus_A": {
+        "estimate": 34870.5,
+        "lo": -26542.0,
+        "hi": 96283.0,
+        "inside": true,
+        "tasks": 1
+      },
+      "B_minus_A_pct": {
+        "estimate": 38.992821040390034,
+        "lo": -22.099364711955573,
+        "hi": 163.87758922948615,
+        "inside": true,
+        "tasks": 1
+      },
+      "C_minus_A": null,
+      "A2_minus_A": {
+        "estimate": 1007.5,
+        "lo": -30207.0,
+        "hi": 32222.0,
+        "inside": true,
+        "tasks": 1
+      },
+      "pass": {
+        "A": {
+          "rate": 1.0,
+          "lo": 0.34237195288961925,
+          "hi": 1.0,
+          "k": 2,
+          "n": 2
+        },
+        "A2": {
+          "rate": 1.0,
+          "lo": 0.34237195288961925,
+          "hi": 1.0,
+          "k": 2,
+          "n": 2
+        },
+        "B": {
+          "rate": 1.0,
+          "lo": 0.34237195288961925,
+          "hi": 1.0,
+          "k": 2,
+          "n": 2
+        }
+      },
+      "verdict_B": "not interpretable: only 1 tasks have passing runs in both arms (the rule needs at least 6)",
+      "verdict_C_upper_bound": "not estimable: no task has passing runs in both arms",
+      "B_minus_A_output_tokens": {
+        "estimate": 650.0,
+        "lo": 293.0,
+        "hi": 1007.0,
+        "inside": true,
+        "tasks": 1
+      },
+      "B_minus_A_cache_read_input_tokens": {
+        "estimate": 33055.0,
+        "lo": -27552.0,
+        "hi": 93662.0,
+        "inside": true,
+        "tasks": 1
+      },
+      "B_minus_A_cache_creation_input_tokens": {
+        "estimate": 1163.5,
+        "lo": 719.0,
+        "hi": 1608.0,
+        "inside": true,
+        "tasks": 1
+      },
+      "B_minus_A_input_tokens": {
+        "estimate": 2.0,
+        "lo": -2.0,
+        "hi": 6.0,
+        "inside": true,
+        "tasks": 1
+      }
+    }
+  }
+}

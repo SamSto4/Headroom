@@ -1,0 +1,6 @@
+{
+  "id": "v1-slugify",
+  "kind": "vague",
+  "title": "Slugify gives bad slugs",
+  "module": "slugify"
+}

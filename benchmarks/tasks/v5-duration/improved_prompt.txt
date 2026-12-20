@@ -1,0 +1,1 @@
+In duration.py, fix parse_duration(text) so it follows its docstring: it accepts number+unit parts (d, h, m, s) in any order with optional spaces ("1h30m" = 5400, "2d 4h" = 187200), and raises ValueError for empty text, a number with no unit, or unknown units. Keep the signature.
